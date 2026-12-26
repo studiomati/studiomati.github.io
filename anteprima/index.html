@@ -20,17 +20,13 @@ header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding:20px max
 .brand b{display:block;font-weight:600}
 .brand span{display:block;color:var(--mute);font-weight:400;font-size:13px}
 .fiore{justify-self:center;display:block;color:var(--ink);line-height:0}
-.fiore svg{display:block;width:100px;height:50px;overflow:visible}
-.fiore path{fill:var(--bg);stroke:currentColor;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
-.fiore .ln{fill:none}
-.fiore .wv{fill:none;opacity:.4}
-.fiore .p{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a)) scale(var(--s));animation:bloom 10s ease-in-out infinite;animation-delay:var(--d)}
-.fiore .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 8s ease-in-out infinite alternate}
-.fiore .sw2{animation-duration:11s;animation-delay:-4s}
-@keyframes bloom{0%,10%{transform:rotate(calc(var(--a)*.1)) scale(calc(var(--s)*.8),calc(var(--s)*.85))}50%,62%{transform:rotate(var(--a)) scale(var(--s))}100%{transform:rotate(calc(var(--a)*.1)) scale(calc(var(--s)*.8),calc(var(--s)*.85))}}
-@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.fiore svg{display:block;width:34px;height:34px;overflow:visible}
+.fiore .p{fill:var(--bg);stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a));animation:bloom 9s ease-in-out infinite;animation-delay:var(--d)}
+.fiore .s{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.fiore .c{fill:currentColor}
+@keyframes bloom{0%,12%{transform:rotate(calc(var(--a)*.06)) scaleY(.82)}50%,62%{transform:rotate(var(--a)) scaleY(1)}100%{transform:rotate(calc(var(--a)*.06)) scaleY(.82)}}
 .brand .fiore{display:none}
-@media(prefers-reduced-motion:reduce){.fiore .p,.fiore .sw{animation:none}}
+@media(prefers-reduced-motion:reduce){.fiore .p{animation:none}}
 nav{justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:6px clamp(16px,2vw,32px);font-weight:400;font-size:14px;color:var(--mute)}
 nav a{color:var(--ink)}nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 nav a:hover,.lang a:hover{color:var(--mute)}
@@ -65,7 +61,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .is-list .grid{display:none}.is-list .list{display:block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute);margin-top:48px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-8px;margin-left:8px}.brand .fiore svg{width:56px;height:28px}.bar{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-6px;margin-left:6px}.brand .fiore svg{width:24px;height:24px}.bar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s}
