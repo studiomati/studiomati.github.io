@@ -8,11 +8,10 @@
   const bud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="p" style="--a:-14deg;--s:.9;--d:0s" d="${P}"/><path class="p" style="--a:14deg;--s:.9;--d:-1s" d="${P}"/><path class="p" style="--a:0deg;--s:1;--d:-2s" d="${P}"/></g>`;
   const ripples = [[40,61,4],[52,64,6],[66,61,3],[78,64,5],[88,61,3],[60,67,4],[46,67,3],[74,67,3]];
   const flower = `<svg viewBox="0 0 120 70">
-    <path class="wv" d="M14 58 C26 56.5 38 59 52 57.5 C66 56 78 59 92 57.5 C100 56.8 104 57.5 106 57.8"/>
+    <path class="wv" d="M24 59 C34 58 42 60 52 59.2 C62 58.5 72 60.2 84 59.2 C90 58.8 94 59.3 98 59.6"/>
     ${ripples.map(([x, y, w], i) => `<ellipse class="wl" style="--d:-${(i * .6).toFixed(1)}s" cx="${x}" cy="${y}" rx="${w}" ry=".7"/>`).join('')}
-    <path class="st" d="M62 58 C62 48 60 40 60 30"/>
-    <path class="ld" d="M36 51 C46 56 66 57 84 52 C78 56 64 58 50 57 C42 56 38 54 36 51Z"/>
-    <path class="lf" d="M32 48 C35 43 41 45 46 42 C51 39 57 44 63 42 C69 40 74 44 80 43 C85 42 88 46 87 49 C84 52 86 52 84 52 C70 55 52 55 40 52 C35 51 32 50 32 48Z"/><path class="vn" d="M60 52 L38 47 M60 52 L48 43 M60 52 L62 42 M60 52 L74 43 M60 52 L85 48"/>
+    <path class="st" d="M61 57 C61.5 48 60 40 60 30"/>
+    <path class="lf" d="M56 56.5 L63.98 59.68 A17 3.6 0 1 0 59.53 60.02 Z"/><path class="vn" d="M56 56.5 L50.19 59.88 M56 56.5 L41.28 58.3 M56 56.5 L39.26 55.87 M56 56.5 L45.07 53.74 M56 56.5 L56.0 52.9 M56 56.5 L66.93 53.74 M56 56.5 L72.74 55.87 M56 56.5 L71.97 57.73"/>
     <g class="sw">${lotus(60, 30, 1.25, 0)}</g>
   </svg>`;
   document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
