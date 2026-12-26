@@ -17,6 +17,8 @@
 .facts{display:grid;grid-template-columns:7em 1fr;gap:8px 16px;font-size:13px;margin:0 0 28px}
 .facts dt{color:var(--mute)}.facts dd{margin:0}
 .info p{font-size:15px;line-height:1.55;max-width:56ch;margin:0 0 12px}
+.go{display:inline-block;margin-top:16px;font-size:11px;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.go:hover{color:var(--mute)}
 .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(1.2vw,12px);margin-top:max(4vw,40px)}
 .views>div:not(.lbl){aspect-ratio:3/2;background:var(--ph)}
 .views .lbl{grid-column:1/-1}
@@ -48,6 +50,7 @@
             <dt>Tipo</dt><dd>Mostra personale</dd>
           </dl>
           <p>Qui va il testo della mostra: da dove nasce il progetto, cosa racconta, come è stato allestito. Bastano poche righe, il testo vero lo inseriamo quando me lo mandi.</p>
+          <a class="go" href="progetto.html">Vedi il progetto Reincanto →</a>
         </div>
       </article>
       <div class="views">
@@ -57,7 +60,7 @@
       <div class="past">
         <div><span>Prossime mostre</span><span>Qui compariranno le mostre future</span><span></span></div>
       </div>
-      <p class="note">Anteprima: luogo, date, testo, locandina e foto dell'allestimento arrivano dal file info.txt e dalla cartella "mostra reincanto".</p>
+      <p class="note">Anteprima: luogo, date, testo, locandina e foto dell'allestimento arrivano dal file info.txt e dalla cartella "mostra reincanto". Le foto della serie restano nel progetto Reincanto in Lavori.</p>
     </div>
   </div>
 </main>
