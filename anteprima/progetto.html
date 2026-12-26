@@ -43,6 +43,20 @@ main{padding:0 max(2vw,16px) 64px}
 .next span{color:var(--mute)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute);margin-top:48px}
+.ph{cursor:zoom-in;border:0;padding:0;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:10;background:var(--bg);display:none;grid-template-rows:auto 1fr auto;padding:16px max(2vw,16px)}
+.lb.on{display:grid}
+.lb .top,.lb .bot{display:flex;justify-content:space-between;align-items:center;font-size:11px;text-transform:uppercase;min-height:44px}
+.lb .top span,.lb .bot span{color:var(--mute)}
+.lb .stage{position:relative;display:grid;place-items:center;padding:8px 0}
+.lb .big{background:var(--ph);max-width:100%;max-height:100%}
+.lb .big.h{width:min(100%,calc((100vh - 140px)*1.5));aspect-ratio:3/2}
+.lb .big.v{height:min(100%,calc((100vw - 32px)*1.25));aspect-ratio:4/5}
+.lb .zone{position:absolute;top:0;bottom:0;width:50%}
+.lb .l{left:0;cursor:w-resize}.lb .r{right:0;cursor:e-resize}
+body.lock{overflow:hidden}
 @media(max-width:900px){header{grid-template-columns:1fr 1fr}.clock{display:none}.head{grid-template-columns:1fr}.photos{gap:48px}}
 </style>
 </head>
@@ -68,8 +82,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <span>Progetto successivo</span>
     <div class="title" style="text-align:right"><b>Orizzonti fertili →</b><span>Viaggio, Argentina</span></div>
   </a>
-  <p class="note">Anteprima: i rettangoli grigi sono il posto delle foto, con le proporzioni tipiche (orizzontali, verticali, verticali in coppia).</p>
+  <p class="note">Anteprima: i rettangoli grigi sono il posto delle foto, con le proporzioni tipiche (orizzontali, verticali, verticali in coppia). Clicca una foto per aprirla a schermo intero: frecce o swipe per scorrere, Esc per chiudere.</p>
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto a schermo intero">
+  <div class="top"><span>Quarto di luna</span><button id="lbClose">Chiudi ×</button></div>
+  <div class="stage"><div class="big" id="big"></div><button class="zone l" id="zPrev" aria-label="Foto precedente"></button><button class="zone r" id="zNext" aria-label="Foto successiva"></button></div>
+  <div class="bot"><button id="lbPrev">← Precedente</button><span id="lbCount">1 / 1</span><button id="lbNext">Successiva →</button></div>
+</div>
 
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 
@@ -77,9 +97,27 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 {
   const seq = ['h','v','pair','h','v','v','pair','h'];
   const $ = id => document.getElementById(id);
+  const shots = [];
+  const ph = s => { const i = shots.push(s) - 1; return `<button class="ph ${s==='p'?'':s}" data-i="${i}" aria-label="Apri foto ${i+1} a schermo intero"></button>`; };
   $('photos').innerHTML = seq.map(t => t==='pair'
-    ? '<div class="pair"><div class="ph"></div><div class="ph"></div></div>'
-    : `<div class="ph ${t}"></div>`).join('');
+    ? `<div class="pair">${ph('p')}${ph('p')}</div>`
+    : ph(t)).join('');
+
+  let cur = 0;
+  const show = () => { $('big').className = 'big ' + (shots[cur]==='h' ? 'h' : 'v'); $('lbCount').textContent = `${cur+1} / ${shots.length}`; };
+  const open = i => { cur = i; show(); $('lb').classList.add('on'); document.body.classList.add('lock'); $('lbClose').focus(); };
+  const close = () => { $('lb').classList.remove('on'); document.body.classList.remove('lock'); document.querySelector(`[data-i="${cur}"]`)?.focus(); };
+  const step = d => { cur = (cur + d + shots.length) % shots.length; show(); };
+  $('photos').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
+  $('lbClose').addEventListener('click', close);
+  $('lbPrev').addEventListener('click', () => step(-1));
+  $('lbNext').addEventListener('click', () => step(1));
+  $('zPrev').addEventListener('click', () => step(-1));
+  $('zNext').addEventListener('click', () => step(1));
+  addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return; if (e.key==='Escape') close(); if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); });
+  let x0 = null;
+  $('lb').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+  $('lb').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); x0 = null; });
   const fmt = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
   const tick = () => { $('clock').textContent = `(${fmt.format(new Date())})`; };
   tick(); setInterval(tick, 1000);
