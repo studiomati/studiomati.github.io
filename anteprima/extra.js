@@ -20,7 +20,7 @@
   if (matchMedia('(pointer:fine)').matches) {
     const cur = document.createElement('div');
     cur.className = 'finder';
-    cur.innerHTML = '<i></i><i></i><i></i><i></i><span></span>';
+    cur.innerHTML = '<svg viewBox="0 0 44 36" aria-hidden="true"><g class="w"><path d="M22 17 C17 6 6 3 5 10 C4.5 15 12 18 22 18.5"/><path d="M22 18.5 C14 20 9 25 11.5 29 C14 32 19.5 26 22 21"/></g><g class="w w2"><g transform="translate(44 0) scale(-1 1)"><path d="M22 17 C17 6 6 3 5 10 C4.5 15 12 18 22 18.5"/><path d="M22 18.5 C14 20 9 25 11.5 29 C14 32 19.5 26 22 21"/></g></g><path d="M22 12 L22 25"/><path d="M21.6 12.5 C20 8 18 6.5 16.5 6"/><path d="M22.4 12.5 C24 8 26 6.5 27.5 6"/></svg><span></span>';
     document.body.append(cur);
     let x = 0, y = 0, raf = 0;
     const move = () => { cur.style.transform = `translate(${x}px,${y}px)`; raf = 0; };
