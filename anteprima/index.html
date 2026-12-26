@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#9a9a9a;--ph:#efefef;--tag:rgba(60,60,60,.78);--tagink:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#9a9a9a,#7d7d7d);--ph:light-dark(#efefef,#1c1c1c);--tag:light-dark(rgba(60,60,60,.78),rgba(240,240,240,.85));--tagink:light-dark(#fff,#111);--shade:light-dark(#2a2a2a,#3a3a3a);--lit:light-dark(#ffffff,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.35 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -18,7 +19,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding:20px max(2vw,16px);font-weight:500}
 .brand b{display:block;font-weight:600}
 .brand span{display:block;color:var(--mute);font-weight:400;font-size:13px}
-.clock{font-weight:400}.clock time{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:16px}
+.luna{justify-self:center;display:grid;justify-items:center;gap:6px;font-weight:400}
+.phases{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.phases svg{display:block;opacity:.42}
+.phases svg.now{opacity:1;width:22px;height:22px}
+.luna p{margin:0;font-size:12px;color:var(--mute);text-align:center}
+.luna p b{font-weight:500;color:var(--ink)}
 nav{justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:6px clamp(16px,2vw,32px);font-weight:400;font-size:14px;color:var(--mute)}
 nav a{color:var(--ink)}nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 nav a:hover,.lang a:hover{color:var(--mute)}
@@ -53,10 +59,9 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .is-list .grid{display:none}.is-list .list{display:block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute);margin-top:48px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}.clock{order:3;grid-column:1/-1;font-size:13px}.bar{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}.luna{order:3;grid-column:1/-1;justify-self:start;justify-items:start}.luna p{text-align:left}.bar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.moon{display:inline-block;vertical-align:-2px;margin-left:8px;line-height:0}
 .finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s}
 .finder.on{opacity:1}
 .finder i{position:absolute;width:12px;height:12px;border:1px solid #fff;mix-blend-mode:difference}
@@ -72,7 +77,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 <body>
 <header>
   <a class="brand" href="#"><b>studiomati</b><span>Matilde Brioschi</span></a>
-  <div class="clock">Milano, IT <time id="clock">(00:00:00)</time><span class="moon"></span></div>
+  <div class="luna" id="luna"><div class="phases" id="phases"></div><p id="lunaTxt"></p></div>
   <nav>
     <a href="#" aria-current="page">Lavori</a><a href="#">Mostre</a><a href="#">Bio</a><a href="#">Contatti</a><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a>
     <span class="lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
@@ -127,9 +132,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   $('v-grid').addEventListener('click', () => setView(false));
   $('v-list').addEventListener('click', () => setView(true));
 
-  const fmt = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-  const tick = () => { $('clock').textContent = `(${fmt.format(new Date())})`; };
-  tick(); setInterval(tick, 1000);
 
   // Copertine che si sfogliano al passaggio del mouse
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
