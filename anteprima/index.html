@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studiomati anteprima</title>
+<meta name="claude:search" content="Anteprima della homepage del portfolio fotografico studiomati. Barra sottile in alto con nome, città e orologio, poi la griglia di tutti i progetti in cinque rettangoli verticali con titolo e categoria, filtri per categoria e vista a lista. Stile minimale, bianco, carattere sans-serif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#9a9a9a,#7d7d7d);--ph:light-dark(#efefef,#1c1c1c);--tag:light-dark(rgba(60,60,60,.78),rgba(240,240,240,.85));--tagink:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+header{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:20px max(2vw,16px);font-weight:500}
+.brand b{display:block;font-weight:600}
+.brand span{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.clock time{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:16px}
+nav{justify-self:end;text-align:right}
+nav a:hover,.lang a:hover{color:var(--mute)}
+.lang{color:var(--mute);font-size:13px;font-weight:400;margin-top:2px}
+.lang .on{color:var(--ink)}
+main{padding:0 max(2vw,16px) 64px}
+h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 48px;letter-spacing:-.01em}
+h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
+.bar{display:grid;grid-template-columns:1fr 4fr;gap:16px;font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);margin-bottom:40px}
+.view{display:flex;align-items:center;gap:10px}
+.view button,.filters button{min-height:32px;color:var(--mute)}
+.view button[aria-pressed=true],.filters button[aria-pressed=true],.filters button:hover,.view button:hover{color:var(--ink)}
+.view svg{display:block;width:12px;height:12px}
+.filters{display:flex;flex-wrap:wrap;gap:4px 22px}
+button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:max(1.2vw,12px) max(1.2vw,12px)}
+.card{display:block}
+.img{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
+.img .fill{position:absolute;inset:0;transition:opacity .4s}
+a.card:hover .fill{opacity:.85}
+.tag{position:absolute;top:12px;left:12px;background:var(--tag);color:var(--tagink);font-size:10px;font-weight:500;text-transform:uppercase;padding:3px 7px}
+.hint{position:absolute;inset:auto 0 12px;text-align:center;font-size:11px;color:var(--mute)}
+.cap{margin-top:14px;font-size:11px;text-transform:uppercase;line-height:1.25}
+.cap b{display:block;font-weight:600}
+.cap span{color:var(--mute)}
+.soon{cursor:default}
+.soon .cap b{color:var(--mute)}
+.list{display:none;border-top:1px solid var(--ph)}
+.list a,.list div{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--ph);font-size:13px}
+.list a:hover{color:var(--mute)}
+.list span{color:var(--mute)}
+.is-list .grid{display:none}.is-list .list{display:block}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:48px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}.clock{display:none}.bar{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><b>studiomati</b><span>Matilde Brioschi</span></a>
+  <div class="clock">Milano, IT <time id="clock">(00:00:00)</time></div>
+  <div>
+    <nav><a href="#">Lavori</a>, <a href="#">Mostre</a>, <a href="#">Bio</a>, <a href="#">Contatti</a>, <a href="https://www.instagram.com/studiomatiiii/">Instagram</a></nav>
+    <div class="lang" style="text-align:right"><a class="on" href="#">IT</a> / <a href="#">EN</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <h1><i>↳</i>Tutti i progetti (<span id="count">5</span>)</h1>
+  <div class="bar">
+    <div class="view">View
+      <button id="v-grid" aria-pressed="true" aria-label="Vista griglia"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="0" y="0" width="5" height="5"/><rect x="7" y="0" width="5" height="5"/><rect x="0" y="7" width="5" height="5"/><rect x="7" y="7" width="5" height="5"/></svg></button>
+      <button id="v-list" aria-pressed="false" aria-label="Vista lista"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="0" y="1" width="12" height="1.5"/><rect x="0" y="5.25" width="12" height="1.5"/><rect x="0" y="9.5" width="12" height="1.5"/></svg></button>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="list" id="list"></div>
+  <p class="note">Anteprima: le foto vere arrivano quando carichi la cartella fotosito. I colori dei rettangoli sono solo segnaposto.</p>
+</main>
+
+<footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
+
+<script>
+{
+  const projects = [
+    {t:'Quarto di luna', c:'Moda', y:'2025', g:'linear-gradient(160deg,#d9c7d2,#8e7a8f)'},
+    {t:'Orizzonti fertili', c:'Viaggio', sub:'Viaggio, Argentina', y:'2025', g:'linear-gradient(170deg,#e9d7b4,#a7865a)'},
+    {t:'Reincanto', c:'Mostre', sub:'Mostra', y:'2025', tag:'Mostra', g:'linear-gradient(165deg,#c9d3d6,#6f8790)'},
+    {t:'Verdon', c:'Viaggio', y:'2026', soon:true},
+    {t:'Marocco', c:'Viaggio', y:'20XX', soon:true}
+  ];
+  const cats = ['Tutti','Moda','Ritratti','Viaggio','Mostre'];
+  let cat = 'Tutti';
+  const $ = id => document.getElementById(id);
+
+  const card = p => p.soon
+    ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></div>`
+    : `<a class="card" href="#"><div class="img"><div class="fill" style="background:${p.g}"></div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></a>`;
+  const row = p => p.soon
+    ? `<div><b>${p.t}</b><span>${p.sub||p.c}</span><span>In arrivo</span></div>`
+    : `<a href="#"><b>${p.t}</b><span>${p.sub||p.c}</span><span>${p.y}</span></a>`;
+
+  function render(){
+    const list = projects.filter(p => cat==='Tutti' || p.c===cat);
+    $('grid').innerHTML = list.map(card).join('');
+    $('list').innerHTML = list.map(row).join('');
+    $('count').textContent = list.length;
+    $('filters').innerHTML = cats.map(c => `<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+  }
+  $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cat = b.dataset.c; render(); });
+  const setView = list => { $('main').classList.toggle('is-list', list); $('v-grid').setAttribute('aria-pressed', !list); $('v-list').setAttribute('aria-pressed', list); };
+  $('v-grid').addEventListener('click', () => setView(false));
+  $('v-list').addEventListener('click', () => setView(true));
+
+  const fmt = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  const tick = () => { $('clock').textContent = `(${fmt.format(new Date())})`; };
+  tick(); setInterval(tick, 1000);
+  render();
+}
+</script>
+</body>
+</html>
