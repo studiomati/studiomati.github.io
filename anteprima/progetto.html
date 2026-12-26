@@ -48,10 +48,11 @@ main{padding:0 max(2vw,16px) 64px}
 .title span{color:var(--mute)}
 .photos{display:grid;gap:clamp(64px,12vh,160px);justify-items:center}
 .ph{background:var(--ph);width:100%}
-.h{max-width:1100px;aspect-ratio:3/2}
-.v{max-width:640px;aspect-ratio:4/5}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.h{max-width:1100px}
+.v{max-width:640px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(1.2vw,12px);width:100%;max-width:1100px}
-.pair .ph{aspect-ratio:4/5}
+
 .num{font-size:11px;color:var(--mute);text-align:right;margin-top:8px;width:100%;max-width:inherit}
 .next{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:clamp(96px,16vh,200px);padding-top:16px;border-top:1px solid var(--ph);font-size:11px;text-transform:uppercase}
 .next b{font-weight:600}
@@ -67,9 +68,8 @@ button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .lb .top span,.lb .bot span{color:#8d8d8d}
 .lb button:focus-visible{outline-color:#f2f2f2}
 .lb .stage{position:relative;display:grid;place-items:center;padding:8px 0}
-.lb .big{background:#262626;max-width:100%;max-height:100%}
-.lb .big.h{width:min(100%,calc((100vh - 140px)*1.5));aspect-ratio:3/2}
-.lb .big.v{height:min(100%,calc((100vw - 32px)*1.25));aspect-ratio:4/5}
+.lb .stage{min-height:0}
+.lb .big{display:block;max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);object-fit:contain}
 .lb .zone{position:absolute;top:0;bottom:0;width:50%}
 .lb .l{left:0;cursor:w-resize}.lb .r{right:0;cursor:e-resize}
 body.lock{overflow:hidden}
@@ -100,41 +100,53 @@ body.lock{overflow:hidden}
 <main>
   <div class="head">
     <a class="back" href="index.html">← Tutti i progetti</a>
-    <div class="title"><b>Quarto di luna</b><span>Moda, 2025</span></div>
+    <div class="title" id="title"></div>
   </div>
 
   <div class="photos" id="photos"></div>
 
-  <a class="next" href="index.html">
-    <span>Progetto successivo</span>
-    <div class="title" style="text-align:right"><b>Orizzonti fertili →</b><span>Viaggio, Argentina</span></div>
-  </a>
-  <p class="note">Anteprima: i rettangoli grigi sono il posto delle foto, con le proporzioni tipiche (orizzontali, verticali, verticali in coppia). Clicca una foto per aprirla a schermo intero: frecce o swipe per scorrere, Esc per chiudere.</p>
+  <a class="next" id="next" href="index.html"></a>
+  <p class="note">Anteprima: clicca una foto per aprirla a schermo intero. Frecce o swipe per scorrere, Esc per chiudere.</p>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto a schermo intero">
-  <div class="top"><span>Quarto di luna</span><button id="lbClose">Chiudi ×</button></div>
-  <div class="stage"><div class="big" id="big"></div><button class="zone l" id="zPrev" data-finder="←" aria-label="Foto precedente"></button><button class="zone r" id="zNext" data-finder="→" aria-label="Foto successiva"></button></div>
+  <div class="top"><span id="lbTitle"></span><button id="lbClose">Chiudi ×</button></div>
+  <div class="stage"><img class="big" id="big" alt=""><button class="zone l" id="zPrev" data-finder="←" aria-label="Foto precedente"></button><button class="zone r" id="zNext" data-finder="→" aria-label="Foto successiva"></button></div>
   <div class="bot"><button id="lbPrev">← Precedente</button><span id="lbCount">1 / 1</span><button id="lbNext">Successiva →</button></div>
 </div>
 
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 
+<script src="progetti.js"></script>
 <script>
 {
-  const seq = ['h','v','pair','h','v','v','pair','h'];
   const $ = id => document.getElementById(id);
-  const shots = [];
-  const ph = s => { const i = shots.push(s) - 1; return `<button class="ph ${s==='p'?'':s}" data-i="${i}" data-finder="Apri" aria-label="Apri foto ${i+1} a schermo intero"></button>`; };
-  $('photos').innerHTML = seq.map(t => t==='pair'
-    ? `<div class="pair">${ph('p')}${ph('p')}</div>`
-    : ph(t)).join('');
+  const list = PROGETTI.filter(p => !p.soon && !p.href);
+  const k = new URLSearchParams(location.search).get('p');
+  const p = list.find(x => x.k === k) || list[0];
+  const nx = list[(list.indexOf(p) + 1) % list.length];
+  document.title = `${p.t} studiomati`;
+  $('title').innerHTML = `<b>${p.t}</b><span>${p.sub}, ${p.y}</span>`;
+  $('lbTitle').textContent = p.t;
+  $('next').href = `progetto.html?p=${nx.k}`;
+  $('next').innerHTML = `<span>Progetto successivo</span><div class="title" style="text-align:right"><b>${nx.t} →</b><span>${nx.sub}</span></div>`;
+
+  // impaginazione: le verticali vanno a coppie, alternate a foto singole
+  const src = n => `foto/${p.dir}/${n}.jpg`;
+  const ph = (f, i) => `<button class="ph ${f[1] > f[2] ? 'h' : 'v'}" data-i="${i}" data-finder="Apri" aria-label="Apri foto ${i+1} a schermo intero" style="aspect-ratio:${f[1]}/${f[2]}"><img src="${src(f[0])}" alt="${p.t}, foto ${i+1}" loading="${i < 2 ? 'eager' : 'lazy'}" width="${f[1]}" height="${f[2]}"></button>`;
+  let html = '', lastPair = false;
+  for (let i = 0; i < p.ph.length; i++) {
+    const f = p.ph[i], g = p.ph[i+1], vert = x => x && x[2] > x[1];
+    if (vert(f) && vert(g) && !lastPair) { html += `<div class="pair">${ph(f,i)}${ph(g,i+1)}</div>`; i++; lastPair = true; }
+    else { html += ph(f, i); lastPair = false; }
+  }
+  $('photos').innerHTML = html;
 
   let cur = 0;
-  const show = () => { $('big').className = 'big ' + (shots[cur]==='h' ? 'h' : 'v'); $('lbCount').textContent = `${cur+1} / ${shots.length}`; };
+  const show = () => { $('big').src = src(p.ph[cur][0]); $('big').alt = `${p.t}, foto ${cur+1}`; $('lbCount').textContent = `${cur+1} / ${p.ph.length}`; };
   const open = i => { cur = i; show(); $('lb').classList.add('on'); document.body.classList.add('lock'); $('lbClose').focus(); };
   const close = () => { $('lb').classList.remove('on'); document.body.classList.remove('lock'); document.querySelector(`[data-i="${cur}"]`)?.focus(); };
-  const step = d => { cur = (cur + d + shots.length) % shots.length; show(); };
+  const step = d => { cur = (cur + d + p.ph.length) % p.ph.length; show(); };
   $('photos').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
   $('lbClose').addEventListener('click', close);
   $('lbPrev').addEventListener('click', () => step(-1));

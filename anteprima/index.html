@@ -54,7 +54,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:max(1.2vw,12px) max(1.2vw,12px)}
 .card{display:block}
 .img{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
-.img .fill{position:absolute;inset:0}
+.img .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;top:12px;left:12px;background:var(--tag);color:var(--tagink);font-size:10px;font-weight:500;text-transform:uppercase;padding:3px 7px}
 .hint{position:absolute;inset:auto 0 12px;text-align:center;font-size:11px;color:var(--mute)}
 .cap{margin-top:14px;font-size:11px;text-transform:uppercase;line-height:1.25}
@@ -105,31 +105,27 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   </div>
   <div class="grid" id="grid"></div>
   <div class="list" id="list"></div>
-  <p class="note">Anteprima: le foto vere arrivano quando carichi la cartella fotosito. I colori dei rettangoli sono solo segnaposto.</p>
+  <p class="note">Anteprima: titoli, categorie e anni di Ritratti e Fondazione Prada sono provvisori. Reincanto porta alla pagina Mostre finché non arrivano le foto della serie.</p>
 </main>
 
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 
+<script src="progetti.js"></script>
 <script>
 {
-  const projects = [
-    {t:'Quarto di luna', c:'Moda', y:'2025', f:['#d9c7d2,#8e7a8f','#c6b3c9,#6d5a72','#e6d6dc,#a58fa3','#b9a3b4,#5e4d60']},
-    {t:'Orizzonti fertili', c:'Viaggio', sub:'Viaggio, Argentina', y:'2025', f:['#e9d7b4,#a7865a','#d9c39a,#7f6a45','#f0e2c4,#b89a6c','#cdb48a,#6e5a3a']},
-    {t:'Reincanto', c:'Mostre', sub:'Mostra', y:'2025', tag:'Mostra', f:['#c9d3d6,#6f8790','#b5c3c7,#566e77','#d8e0e2,#88a0a8','#a9b8bd,#4c626b']},
-    {t:'Verdon', c:'Viaggio', y:'2026', soon:true},
-    {t:'Marocco', c:'Viaggio', y:'20XX', soon:true}
-  ];
-  const grad = g => `linear-gradient(160deg,${g})`;
-  const cats = ['Tutti','Moda','Ritratti','Viaggio','Mostre'];
+  const projects = PROGETTI;
+  const img = (p, n) => `foto/${p.dir}/${n}-s.jpg`;
+  const cats = ['Tutti', ...new Set(projects.map(p => p.c))];
   let cat = 'Tutti';
   const $ = id => document.getElementById(id);
+  const link = p => p.href || `progetto.html?p=${p.k}`;
 
   const card = p => p.soon
-    ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></div>`
-    : `<a class="card" href="progetto.html" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><div class="fill" style="background:${grad(p.f[0])}"></div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></a>`;
+    ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></div>`
+    : `<a class="card" href="${link(p)}" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><img class="fill" src="${img(p,p.cover)}" alt="${p.t}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></a>`;
   const row = p => p.soon
-    ? `<div><b>${p.t}</b><span>${p.sub||p.c}</span><span>In arrivo</span></div>`
-    : `<a href="progetto.html"><b>${p.t}</b><span>${p.sub||p.c}</span><span>${p.y}</span></a>`;
+    ? `<div><b>${p.t}</b><span>${p.sub}</span><span>In arrivo</span></div>`
+    : `<a href="${link(p)}"><b>${p.t}</b><span>${p.sub}</span><span>${p.y}</span></a>`;
 
   function render(){
     const list = projects.filter(p => cat==='Tutti' || p.c===cat);
@@ -142,15 +138,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   $('v-grid').addEventListener('click', () => setView(false));
   $('v-list').addEventListener('click', () => setView(true));
 
-
   // Copertine che si sfogliano al passaggio del mouse
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  projects.forEach(p => (p.flip||[]).forEach(n => { new Image().src = img(p, n); }));
   let flipT = 0;
   $('grid').addEventListener('mouseover', e => {
     const a = e.target.closest('a.card'); if (!a || still || a.dataset.on) return;
     a.dataset.on = 1; const p = projects[+a.dataset.k], fill = a.querySelector('.fill'); let i = 0;
-    clearInterval(flipT); flipT = setInterval(() => { i = (i + 1) % p.f.length; fill.style.background = grad(p.f[i]); }, 320);
-    a.addEventListener('mouseleave', () => { clearInterval(flipT); delete a.dataset.on; fill.style.background = grad(p.f[0]); }, {once:true});
+    clearInterval(flipT); flipT = setInterval(() => { i = (i + 1) % p.flip.length; fill.src = img(p, p.flip[i]); }, 380);
+    a.addEventListener('mouseleave', () => { clearInterval(flipT); delete a.dataset.on; fill.src = img(p, p.cover); }, {once:true});
   });
   render();
 }

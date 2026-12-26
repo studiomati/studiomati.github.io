@@ -1,0 +1,438 @@
+{
+ "quarto-di-luna": [
+  {
+   "n": "01",
+   "src": "QuartoDiLuna_MatildeBrioschi_01.jpg",
+   "w": 5504,
+   "h": 6880
+  },
+  {
+   "n": "02",
+   "src": "QuartoDiLuna_MatildeBrioschi_02.jpg",
+   "w": 5198,
+   "h": 6498
+  },
+  {
+   "n": "03",
+   "src": "QuartoDiLuna_MatildeBrioschi_03.jpg",
+   "w": 5504,
+   "h": 6880
+  },
+  {
+   "n": "04",
+   "src": "QuartoDiLuna_MatildeBrioschi_04.jpg",
+   "w": 5145,
+   "h": 6431
+  },
+  {
+   "n": "05",
+   "src": "QuartoDiLuna_MatildeBrioschi_05.jpg",
+   "w": 5116,
+   "h": 6395
+  },
+  {
+   "n": "06",
+   "src": "QuartoDiLuna_MatildeBrioschi_06.jpg",
+   "w": 4279,
+   "h": 5349
+  },
+  {
+   "n": "07",
+   "src": "QuartoDiLuna_MatildeBrioschi_07.jpg",
+   "w": 5087,
+   "h": 6358
+  },
+  {
+   "n": "08",
+   "src": "QuartoDiLuna_MatildeBrioschi_08.jpg",
+   "w": 5032,
+   "h": 6290
+  },
+  {
+   "n": "09",
+   "src": "QuartoDiLuna_MatildeBrioschi_09.jpg",
+   "w": 6848,
+   "h": 4280
+  },
+  {
+   "n": "10",
+   "src": "QuartoDiLuna_MatildeBrioschi_10.jpg",
+   "w": 5504,
+   "h": 6880
+  },
+  {
+   "n": "11",
+   "src": "QuartoDiLuna_MatildeBrioschi_11.jpg",
+   "w": 5504,
+   "h": 6880
+  },
+  {
+   "n": "12",
+   "src": "QuartoDiLuna_MatildeBrioschi_12.jpg",
+   "w": 5504,
+   "h": 6880
+  },
+  {
+   "n": "13",
+   "src": "QuartoDiLuna_MatildeBrioschi_13.jpg",
+   "w": 8256,
+   "h": 5504
+  },
+  {
+   "n": "14",
+   "src": "QuartoDiLuna_MatildeBrioschi_14.jpg",
+   "w": 4415,
+   "h": 5519
+  },
+  {
+   "n": "15",
+   "src": "QuartoDiLuna_MatildeBrioschi_15.jpg",
+   "w": 7387,
+   "h": 4617
+  },
+  {
+   "n": "16",
+   "src": "QuartoDiLuna_MatildeBrioschi_16.jpg",
+   "w": 8256,
+   "h": 5160
+  },
+  {
+   "n": "17",
+   "src": "QuartoDiLuna_MatildeBrioschi_17.jpg",
+   "w": 8256,
+   "h": 5160
+  },
+  {
+   "n": "18",
+   "src": "QuartoDiLuna_MatildeBrioschi_18.jpg",
+   "w": 2692,
+   "h": 3365
+  },
+  {
+   "n": "19",
+   "src": "QuartoDiLuna_MatildeBrioschi_19.jpg",
+   "w": 5504,
+   "h": 6880
+  }
+ ],
+ "orizzonti-fertili": [
+  {
+   "n": "01",
+   "src": "IMG_0618.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "02",
+   "src": "IMG_0710.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "03",
+   "src": "IMG_0884.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "04",
+   "src": "IMG_1083 2-2-2.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "05",
+   "src": "IMG_1083 2-2.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "06",
+   "src": "IMG_1150.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "07",
+   "src": "IMG_1257-2-2.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "08",
+   "src": "IMG_1261.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "09",
+   "src": "IMG_1326.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "10",
+   "src": "IMG_1501.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "11",
+   "src": "IMG_1569.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "12",
+   "src": "IMG_1826.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "13",
+   "src": "IMG_1833.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "14",
+   "src": "IMG_1868.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "15",
+   "src": "IMG_1872.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "16",
+   "src": "IMG_1992.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "17",
+   "src": "IMG_2003.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "18",
+   "src": "IMG_2009.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "19",
+   "src": "IMG_2011.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "20",
+   "src": "IMG_2025.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "21",
+   "src": "IMG_2127.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "22",
+   "src": "IMG_2165.jpg",
+   "w": 3500,
+   "h": 2333
+  },
+  {
+   "n": "23",
+   "src": "IMG_2212.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "24",
+   "src": "IMG_2239.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "25",
+   "src": "IMG_2242.jpg",
+   "w": 2500,
+   "h": 1676
+  },
+  {
+   "n": "26",
+   "src": "IMG_2295.jpg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "n": "27",
+   "src": "IMG_2391.jpg",
+   "w": 2500,
+   "h": 1667
+  }
+ ],
+ "reincanto-allestimento": [
+  {
+   "n": "01",
+   "src": "DSC03386-已增强-降噪.jpg",
+   "w": 4672,
+   "h": 7008
+  },
+  {
+   "n": "02",
+   "src": "DSC03422.jpg",
+   "w": 7008,
+   "h": 4672
+  },
+  {
+   "n": "03",
+   "src": "DSC03434-已增强-降噪.jpg",
+   "w": 6914,
+   "h": 4439
+  },
+  {
+   "n": "04",
+   "src": "DSC03450-已增强-降噪.jpg",
+   "w": 7008,
+   "h": 4672
+  },
+  {
+   "n": "05",
+   "src": "DSC03492.jpg",
+   "w": 7008,
+   "h": 4672
+  }
+ ],
+ "ritratti": [
+  {
+   "n": "01",
+   "src": "IMG_2257.jpg",
+   "w": 1184,
+   "h": 1578
+  },
+  {
+   "n": "02",
+   "src": "IMG_5132_anteprima_non_editata.jpg",
+   "w": 3000,
+   "h": 2000
+  },
+  {
+   "n": "03",
+   "src": "IMG_5185_anteprima_non_editata.jpg",
+   "w": 3000,
+   "h": 2000
+  },
+  {
+   "n": "04",
+   "src": "IMG_5203_anteprima_non_editata.jpg",
+   "w": 3000,
+   "h": 2000
+  },
+  {
+   "n": "05",
+   "src": "IMG_5234.jpg",
+   "w": 5472,
+   "h": 3648
+  },
+  {
+   "n": "06",
+   "src": "IMG_5244.jpg",
+   "w": 5472,
+   "h": 3648
+  },
+  {
+   "n": "07",
+   "src": "IMG_7108.JPG",
+   "w": 2048,
+   "h": 1365
+  },
+  {
+   "n": "08",
+   "src": "IMG_7747 3.JPG",
+   "w": 1970,
+   "h": 1306
+  },
+  {
+   "n": "09",
+   "src": "IMG_7951 2.JPG",
+   "w": 3648,
+   "h": 5472
+  },
+  {
+   "n": "10",
+   "src": "IMG_9127.jpg",
+   "w": 2048,
+   "h": 1365
+  },
+  {
+   "n": "11",
+   "src": "IMG_9142.jpg",
+   "w": 2367,
+   "h": 1578
+  },
+  {
+   "n": "12",
+   "src": "IMG_9855 copia.JPG",
+   "w": 5472,
+   "h": 3648
+  }
+ ],
+ "fondazione-prada": [
+  {
+   "n": "01",
+   "src": "09.jpg",
+   "w": 2000,
+   "h": 2500
+  },
+  {
+   "n": "02",
+   "src": "10.jpg",
+   "w": 2000,
+   "h": 2500
+  },
+  {
+   "n": "03",
+   "src": "11.jpg",
+   "w": 2500,
+   "h": 1666
+  },
+  {
+   "n": "04",
+   "src": "12.jpg",
+   "w": 2000,
+   "h": 2500
+  },
+  {
+   "n": "05",
+   "src": "13.jpg",
+   "w": 2500,
+   "h": 1666
+  },
+  {
+   "n": "06",
+   "src": "14.jpg",
+   "w": 2500,
+   "h": 1666
+  },
+  {
+   "n": "07",
+   "src": "15.jpg",
+   "w": 2500,
+   "h": 1666
+  },
+  {
+   "n": "08",
+   "src": "16.jpg",
+   "w": 2500,
+   "h": 1666
+  }
+ ]
+}
