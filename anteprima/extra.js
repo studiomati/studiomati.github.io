@@ -8,8 +8,7 @@
   const bud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="p" style="--a:-14deg;--s:.9;--d:0s" d="${P}"/><path class="p" style="--a:14deg;--s:.9;--d:-1s" d="${P}"/><path class="p" style="--a:0deg;--s:1;--d:-2s" d="${P}"/></g>`;
   const ripples = [[14,61,4],[24,64,6],[38,61,4],[50,66,5],[64,60,3],[80,64,6],[94,61,4],[104,64,4],[32,67,3],[70,67,4],[90,67,3],[56,58,3]];
   const flower = `<svg viewBox="0 0 120 70">
-    <defs><linearGradient id="pg" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" style="stop-color:var(--pk)"/><stop offset="1" style="stop-color:var(--tip)"/></linearGradient><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wt);stop-opacity:0"/><stop offset=".18" style="stop-color:var(--wt)"/><stop offset=".82" style="stop-color:var(--wt)"/><stop offset="1" style="stop-color:var(--wt);stop-opacity:0"/></linearGradient></defs>
-    <path fill="url(#wg)" d="M-6 61 C10 54.5 40 55 60 55.5 C82 55 110 54.5 126 61 C110 68.5 82 70 60 70 C38 70 10 68.5 -6 61Z"/>
+    <path class="wv" d="M2 58 C14 56.5 26 59 40 57.5 C54 56 66 59 80 57.5 C94 56 106 58.5 118 57.5"/>
     ${ripples.map(([x, y, w], i) => `<ellipse class="wl" style="--d:-${(i * .6).toFixed(1)}s" cx="${x}" cy="${y}" rx="${w}" ry=".7"/>`).join('')}
     <path class="st" d="M44 62 C44 50 42 36 43 22"/><path class="st" d="M26 60 C26 50 25.5 42 26 35"/><path class="st" d="M104 60 C104 56 103 53 103 50"/>
     <path class="ld" d="M22 40 C30 44 44 45 58 41 C54 44 44 47 32 46 C27 45 24 43 22 40Z"/>
@@ -24,7 +23,7 @@
     <path class="lf2" d="M52 54 C55 49 61 51 66 48 C71 45 77 50 83 48 C89 46 94 50 100 49 C105 48 108 52 107 55 C104 58 106 58 104 58 C90 61 72 61 60 58 C55 57 52 56 52 54Z"/><path class="vn" d="M80 58 L58 53 M80 58 L68 49 M80 58 L82 48 M80 58 L94 49 M80 58 L105 54"/>
     <g transform="translate(103 50) scale(.55)">${ring.slice(0, 8).map(([a, s], i) => `<path class="p" style="--a:${a * .7}deg;--s:${s};--d:-${i * .2}s" d="${P}"/>`).join('')}<ellipse class="ye" cx="0" cy="-9" rx="4.5" ry="1.6"/></g>
   </svg>`;
-  document.querySelectorAll('.fiore').forEach((el, n) => { el.innerHTML = flower.replace('id="pg"', `id="pg${n}"`).replace('id="wg"', `id="wg${n}"`).replace('url(#wg)', `url(#wg${n})`); el.querySelectorAll('.p').forEach(p => { p.style.fill = `url(#pg${n})`; }); });
+  document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
 
   // Cursore a mirino: solo con mouse, e non se l'utente preferisce meno movimento
   if (matchMedia('(pointer:fine)').matches) {
