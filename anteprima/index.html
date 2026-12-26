@@ -100,10 +100,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 
   const card = p => p.soon
     ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></div>`
-    : `<a class="card" href="#"><div class="img"><div class="fill" style="background:${p.g}"></div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></a>`;
+    : `<a class="card" href="progetto.html"><div class="img"><div class="fill" style="background:${p.g}"></div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></a>`;
   const row = p => p.soon
     ? `<div><b>${p.t}</b><span>${p.sub||p.c}</span><span>In arrivo</span></div>`
-    : `<a href="#"><b>${p.t}</b><span>${p.sub||p.c}</span><span>${p.y}</span></a>`;
+    : `<a href="progetto.html"><b>${p.t}</b><span>${p.sub||p.c}</span><span>${p.y}</span></a>`;
 
   function render(){
     const list = projects.filter(p => cat==='Tutti' || p.c===cat);
