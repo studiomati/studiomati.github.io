@@ -1,17 +1,19 @@
-// Stagno di loti animato + cursore a mirino. Condiviso da tutte le pagine.
+// Loto disegnato a linea + cursore a mirino. Condiviso da tutte le pagine.
 {
-  // Stagno di loti: un fiore che si schiude e si richiude, due boccioli e le grandi foglie che ondeggiano
-  const petals = [[-72, .6], [72, .6], [-48, .78], [48, .78], [-24, .92], [24, .92], [0, 1]];
-  const petal = ([a, k]) => `<path class="p${Math.abs(a) < 30 ? ' in' : ''}" style="--a:${a}deg;--s:${k};--d:-${(Math.abs(a) / 72 * .7).toFixed(2)}s" d="M0 0 C-5 -4 -4.6 -10.5 0 -15 C4.6 -10.5 5 -4 0 0Z"/>`;
-  const bud = (x, y, k) => `<path class="bud" transform="translate(${x} ${y}) scale(${k})" d="M0 0 C-3.6 -2.5 -3.4 -8 0 -12 C3.4 -8 3.6 -2.5 0 0Z"/><path class="st" transform="translate(${x} ${y}) scale(${k})" d="M-2.2 -1.2 C-1 -3 1 -3 2.2 -1.2"/>`;
-  // foglia vista di lato: una coppa larga con il bordo ondulato e le nervature
-  const leaf = (cls, d, veins) => `<path class="${cls}" d="${d}"/><path class="vn" d="${veins}"/>`;
-  const flower = `<svg viewBox="0 0 92 46">
-    <g class="sw sw2"><path class="st" d="M30 46 C30.5 38 30 30 31 21"/>${bud(31, 21, .9)}</g>
-    <g class="sw sw3"><path class="st" d="M68 46 C68 40 68.5 33 68 27"/>${bud(68, 27, .7)}</g>
-    <g class="sw"><path class="st" d="M46 46 C46.5 36 45 26 46 16"/><g transform="translate(46 16)">${petals.map(petal).join('')}</g></g>
-    ${leaf('lf', 'M3 33 C6 29.5 9 31.5 12 29.5 C15 27.5 18 31 21.5 29 C25 27 28 30.5 31 29.5 C34 28.5 36 31 38 33 C33 38.5 25 40 20.5 40 C13 40 6 38 3 33Z', 'M20.5 39 L9 31 M20.5 39 L16 29.5 M20.5 39 L22 29.3 M20.5 39 L29 29.8 M20.5 39 L35 31.5 M20.5 40 L20.5 46')}
-    ${leaf('lf2', 'M52 31 C55 27 59 29.5 62.5 27 C66 24.5 69.5 28.5 73 26.5 C76.5 24.5 80 28 83 27.5 C86 27 88 29.5 89 31.5 C84 37.5 75 39 70 39 C62 39 55 36 52 31Z', 'M70 38 L57 29 M70 38 L64 27.3 M70 38 L71.5 27 M70 38 L79 27.5 M70 38 L86 30 M70 39 L70 46')}
+  // Loto disegnato a matita, solo linea: petali larghi a strati che si schiudono, il bocciolo sullo stelo, la foglia ondulata dietro
+  const P = 'M0 0 C-6.5 -2.5 -7 -10 0 -16 C7 -10 6.5 -2.5 0 0Z M0 -2 C-.6 -6 -.6 -10 0 -13';
+  // [angolo, misura] dal fondo al davanti: fila dietro, fila di mezzo, petali esterni aperti, petalo frontale
+  const rows = [[-20, .78], [20, .78], [0, .85], [-46, .92], [46, .92], [-24, .98], [24, .98], [-82, .8], [82, .8]];
+  const petal = ([a, k]) => `<path class="p" style="--a:${a}deg;--s:${k};--d:-${(Math.abs(a) / 82 * .8).toFixed(2)}s" d="${P}"/>`;
+  const front = `<path class="p" style="--a:0deg;--s:.6;--d:0s" d="M0 0 C-9 0 -10 -8 -4 -11 C-2 -12 2 -12 4 -11 C10 -8 9 0 0 0Z"/>`;
+  const pod = `<path class="p" style="--a:0deg;--s:1;--d:0s" d="M-3.2 -8.5 L3.2 -8.5 L2.4 -5.5 L-2.4 -5.5Z"/>`;
+  const flower = `<svg viewBox="0 0 100 50">
+    <path class="wv" d="M8 44 C6 39 10 36 8 32 C7 28 12 26 13 23 C15 20 19 22 22 19 C25 17 28 20 31 18"/>
+    <path class="wv" d="M58 14 C62 12 64 16 68 14 C72 12 75 16 79 15 C83 14 84 19 88 20 C91 22 89 26 92 29 C94 32 91 35 93 39"/>
+    <path class="ln" d="M40 50 C40.5 44 39.5 39 40 35"/>
+    <g transform="translate(40 35) scale(1.3)">${rows.slice(0, 3).map(petal).join('')}${pod}${rows.slice(3).map(petal).join('')}${front}</g>
+    <g class="sw sw2"><path class="ln" d="M68 50 C68 42 67 34 68.5 27"/>
+      <g transform="translate(68.5 27) scale(.85)"><path d="M0 0 C-5 -3 -5.5 -11 1.5 -18 C5.5 -11 5 -3 0 0Z"/><path class="ln" d="M0 -6 C-1.5 -9 -.5 -13 1.5 -15"/><path d="M0 0 C-4 -1.5 -5 -5 -3.5 -8 C-2 -5 -1 -3 0 0Z"/><path d="M0 0 C4 -1.5 5 -5 3.8 -8.5 C2.2 -5 1 -3 0 0Z"/></g></g>
   </svg>`;
   document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
 
