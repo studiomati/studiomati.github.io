@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio studiomati</title>
+<meta name="claude:search" content="Pagina biografia del portfolio fotografico studiomati. Una foto ritratto, poche righe di presentazione e una cronologia a due colonne con anno e voce: formazione, mostre, pubblicazioni. Stile minimale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:max(3vw,24px);align-items:start}
+.ritratto{aspect-ratio:4/5;background:var(--ph);display:grid;place-items:center}
+.ritratto span{font-size:11px;text-transform:uppercase;color:var(--mute)}
+.intro{font-size:clamp(18px,1.6vw,22px);line-height:1.45;letter-spacing:-.005em;max-width:38ch;margin:0 0 clamp(48px,8vh,96px)}
+.cv h3{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:400;margin:0 0 12px}
+.cv dl{display:grid;grid-template-columns:6em 1fr;gap:10px 16px;margin:0 0 40px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.cv dt{color:var(--mute)}.cv dd{margin:0}
+.cv .blank{color:var(--mute)}
+@media(max-width:900px){.bio{grid-template-columns:1fr}.ritratto{max-width:360px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><b>studiomati<span class="fiore" aria-hidden="true"></span></b><span>Matilde Brioschi</span></a>
+  <div class="fiore" aria-hidden="true"></div>
+  <nav>
+    <a href="index.html">Lavori</a><a href="mostre.html">Mostre</a><a href="bio.html" aria-current="page">Bio</a><a href="contatti.html">Contatti</a><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a>
+    <span class="lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
+  </nav>
+</header>
+<main>
+  <div class="page">
+    <div class="lbl">Bio</div>
+    <div class="bio">
+      <div class="ritratto"><span>Ritratto</span></div>
+      <div>
+        <p class="intro">Matilde Brioschi è una fotografa che vive e lavora a Milano. Qui vanno due o tre righe su di te: cosa fotografi, cosa cerchi nelle immagini, da dove vieni.</p>
+        <div class="cv">
+          <h3>Formazione</h3>
+          <dl><dt>20XX</dt><dd class="blank">Studi: da completare</dd></dl>
+          <h3>Mostre</h3>
+          <dl><dt>20XX</dt><dd>Reincanto, mostra personale <span class="blank">— luogo da completare</span></dd></dl>
+          <h3>Progetti</h3>
+          <dl>
+            <dt>2026</dt><dd>Verdon</dd>
+            <dt>20XX</dt><dd>Orizzonti fertili, Argentina</dd>
+            <dt>20XX</dt><dd>Quarto di luna, moda</dd>
+            <dt>20XX</dt><dd>Marocco</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Anteprima: testo e date sono provvisori. Li sostituisco con quello che mi mandi per la bio.</p>
+</main>
+<footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
+<script src="extra.js"></script>
+</body>
+</html>

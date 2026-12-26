@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostre studiomati</title>
+<meta name="claude:search" content="Pagina mostre del portfolio fotografico studiomati. Per ogni mostra la locandina, titolo, luogo e date, un breve testo e le foto dell'allestimento in fila. Stile minimale, molto spazio bianco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.expo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:max(2vw,20px);align-items:start}
+.poster{aspect-ratio:2/3;background:var(--ph);display:grid;place-items:center}
+.poster span{font-size:11px;text-transform:uppercase;color:var(--mute)}
+.info h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 20px}
+.facts{display:grid;grid-template-columns:7em 1fr;gap:8px 16px;font-size:13px;margin:0 0 28px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.info p{font-size:15px;line-height:1.55;max-width:56ch;margin:0 0 12px}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(1.2vw,12px);margin-top:max(4vw,40px)}
+.views>div:not(.lbl){aspect-ratio:3/2;background:var(--ph)}
+.views .lbl{grid-column:1/-1}
+.past{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line)}
+.past div{display:grid;grid-template-columns:1fr 2fr 2fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:900px){.expo{grid-template-columns:1fr}.views{grid-template-columns:repeat(2,minmax(0,1fr))}.past div{grid-template-columns:1fr 2fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><b>studiomati<span class="fiore" aria-hidden="true"></span></b><span>Matilde Brioschi</span></a>
+  <div class="fiore" aria-hidden="true"></div>
+  <nav>
+    <a href="index.html">Lavori</a><a href="mostre.html" aria-current="page">Mostre</a><a href="bio.html">Bio</a><a href="contatti.html">Contatti</a><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a>
+    <span class="lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
+  </nav>
+</header>
+<main>
+  <div class="page">
+    <div class="lbl">Mostre</div>
+    <div>
+      <article class="expo">
+        <div class="poster" data-finder="Locandina"><span>Locandina</span></div>
+        <div class="info">
+          <h2>Reincanto</h2>
+          <dl class="facts">
+            <dt>Luogo</dt><dd>da completare</dd>
+            <dt>Date</dt><dd>da completare</dd>
+            <dt>Tipo</dt><dd>Mostra personale</dd>
+          </dl>
+          <p>Qui va il testo della mostra: da dove nasce il progetto, cosa racconta, come è stato allestito. Bastano poche righe, il testo vero lo inseriamo quando me lo mandi.</p>
+        </div>
+      </article>
+      <div class="views">
+        <div class="lbl">Allestimento</div>
+        <div></div><div></div><div></div>
+      </div>
+      <div class="past">
+        <div><span>Prossime mostre</span><span>Qui compariranno le mostre future</span><span></span></div>
+      </div>
+      <p class="note">Anteprima: luogo, date, testo, locandina e foto dell'allestimento arrivano dal file info.txt e dalla cartella "mostra reincanto".</p>
+    </div>
+  </div>
+</main>
+<footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
+<script src="extra.js"></script>
+</body>
+</html>
