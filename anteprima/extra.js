@@ -1,30 +1,10 @@
-// Luna con la fase reale + cursore a mirino. Condiviso da tutte le pagine.
+// Fiore animato + cursore a mirino. Condiviso da tutte le pagine.
 {
-  // Fase lunare: frazione del ciclo sinodico a partire da una luna nuova nota (6 gen 2000, 18:14 UTC)
-  const SYN = 29.530588853;
-  const f = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / SYN) % 1 + 1) % 1;
-  const names = ['Luna nuova', 'Luna crescente', 'Primo quarto', 'Gibbosa crescente', 'Luna piena', 'Gibbosa calante', 'Ultimo quarto', 'Luna calante'];
-  const idx = Math.round(f * 8) % 8;
-
-  // Disegna la luna per una frazione del ciclo: disco in ombra + parte illuminata
-  const moon = (ph, size, cls = '') => {
-    const r = 6, c = 7, rx = (r * Math.abs(Math.cos(2 * Math.PI * ph))).toFixed(2);
-    const wax = ph < .5, gib = (1 - Math.cos(2 * Math.PI * ph)) / 2 > .5;
-    const s1 = wax ? 1 : 0, s2 = wax ? (gib ? 1 : 0) : (gib ? 0 : 1);
-    const lit = ph < .005 || ph > .995 ? '' : `<path d="M${c} ${c - r} A${r} ${r} 0 0 ${s1} ${c} ${c + r} A${rx} ${r} 0 0 ${s2} ${c} ${c - r}Z" style="fill:var(--lit)"/>`;
-    return `<svg class="${cls}" viewBox="0 0 14 14" width="${size}" height="${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" style="fill:var(--shade)"/>${lit}<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="currentColor" stroke-width=".6"/></svg>`;
-  };
-
-  const ph = document.getElementById('phases'), txt = document.getElementById('lunaTxt');
-  if (ph && txt) {
-    // Le 8 fasi del ciclo; quella di oggi è grande e piena, le altre in trasparenza
-    ph.innerHTML = names.map((n, i) => i === idx ? moon(f, 22, 'now') : moon(i / 8, 13)).join('');
-    const illum = Math.round((1 - Math.cos(2 * Math.PI * f)) / 2 * 100);
-    const toFull = Math.round(((.5 - f + 1) % 1) * SYN), toNew = Math.round((1 - f) * SYN);
-    const next = toFull <= toNew ? (toFull ? `piena tra ${toFull} ${toFull === 1 ? 'giorno' : 'giorni'}` : 'piena oggi') : (toNew ? `nuova tra ${toNew} ${toNew === 1 ? 'giorno' : 'giorni'}` : 'nuova oggi');
-    txt.innerHTML = `<b>${names[idx]}</b> · ${illum}% · ${next}`;
-    document.getElementById('luna').setAttribute('aria-label', `Fase lunare di oggi: ${names[idx]}, illuminata al ${illum}%, ${next}`);
-  }
+  // Fiore disegnato a linee che si schiude e si richiude lentamente
+  const petals = [-64, -42, -21, 64, 42, 21, 0];
+  const petal = a => `<path class="p" style="--a:${a}deg;--d:-${(Math.abs(a) / 64 * .5).toFixed(2)}s" d="M0 0 C-4.5 -4 -4.5 -11 0 -14.5 C4.5 -11 4.5 -4 0 0Z"/>`;
+  const flower = `<svg viewBox="-20 -20 40 40"><path class="s" d="M0 0 C0.5 6 -1 12 0.5 19"/><path class="s" d="M0.2 11 C3 8.5 7 8.5 9 10 C6.5 12.5 3 12.8 0.2 11Z"/>${petals.map(petal).join('')}<circle class="c" cx="0" cy="-0.5" r="1.3"/></svg>`;
+  document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
 
   // Cursore a mirino: solo con mouse, e non se l'utente preferisce meno movimento
   if (matchMedia('(pointer:fine)').matches) {
