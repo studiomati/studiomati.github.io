@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#9a9a9a,#7d7d7d);--ph:light-dark(#efefef,#1c1c1c);--tag:light-dark(rgba(60,60,60,.78),rgba(240,240,240,.85));--tagink:light-dark(#fff,#111)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#9a9a9a;--ph:#efefef;--tag:rgba(60,60,60,.78);--tagink:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.35 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,8 +38,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:max(1.2vw,12px) max(1.2vw,12px)}
 .card{display:block}
 .img{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
-.img .fill{position:absolute;inset:0;transition:opacity .4s}
-a.card:hover .fill{opacity:.85}
+.img .fill{position:absolute;inset:0}
 .tag{position:absolute;top:12px;left:12px;background:var(--tag);color:var(--tagink);font-size:10px;font-weight:500;text-transform:uppercase;padding:3px 7px}
 .hint{position:absolute;inset:auto 0 12px;text-align:center;font-size:11px;color:var(--mute)}
 .cap{margin-top:14px;font-size:11px;text-transform:uppercase;line-height:1.25}
@@ -55,14 +53,26 @@ a.card:hover .fill{opacity:.85}
 .is-list .grid{display:none}.is-list .list{display:block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute);margin-top:48px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}.clock{display:none}.bar{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}.clock{order:3;grid-column:1/-1;font-size:13px}.bar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.moon{display:inline-block;vertical-align:-2px;margin-left:8px;line-height:0}
+.finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s}
+.finder.on{opacity:1}
+.finder i{position:absolute;width:12px;height:12px;border:1px solid #fff;mix-blend-mode:difference}
+.finder i:nth-child(1){left:-30px;top:-30px;border-width:1px 0 0 1px}
+.finder i:nth-child(2){left:18px;top:-30px;border-width:1px 1px 0 0}
+.finder i:nth-child(3){left:-30px;top:18px;border-width:0 0 1px 1px}
+.finder i:nth-child(4){left:18px;top:18px;border-width:0 1px 1px 0}
+.finder span{position:absolute;left:-40px;width:80px;top:38px;text-align:center;font-size:10px;text-transform:uppercase;color:#fff;mix-blend-mode:difference;white-space:nowrap}
+@media(pointer:fine){[data-finder]{cursor:none}}
+@media(prefers-reduced-motion:reduce){.finder{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="#"><b>studiomati</b><span>Matilde Brioschi</span></a>
-  <div class="clock">Milano, IT <time id="clock">(00:00:00)</time></div>
+  <div class="clock">Milano, IT <time id="clock">(00:00:00)</time><span class="moon"></span></div>
   <nav>
     <a href="#" aria-current="page">Lavori</a><a href="#">Mostre</a><a href="#">Bio</a><a href="#">Contatti</a><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a>
     <span class="lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
@@ -88,19 +98,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 <script>
 {
   const projects = [
-    {t:'Quarto di luna', c:'Moda', y:'2025', g:'linear-gradient(160deg,#d9c7d2,#8e7a8f)'},
-    {t:'Orizzonti fertili', c:'Viaggio', sub:'Viaggio, Argentina', y:'2025', g:'linear-gradient(170deg,#e9d7b4,#a7865a)'},
-    {t:'Reincanto', c:'Mostre', sub:'Mostra', y:'2025', tag:'Mostra', g:'linear-gradient(165deg,#c9d3d6,#6f8790)'},
+    {t:'Quarto di luna', c:'Moda', y:'2025', f:['#d9c7d2,#8e7a8f','#c6b3c9,#6d5a72','#e6d6dc,#a58fa3','#b9a3b4,#5e4d60']},
+    {t:'Orizzonti fertili', c:'Viaggio', sub:'Viaggio, Argentina', y:'2025', f:['#e9d7b4,#a7865a','#d9c39a,#7f6a45','#f0e2c4,#b89a6c','#cdb48a,#6e5a3a']},
+    {t:'Reincanto', c:'Mostre', sub:'Mostra', y:'2025', tag:'Mostra', f:['#c9d3d6,#6f8790','#b5c3c7,#566e77','#d8e0e2,#88a0a8','#a9b8bd,#4c626b']},
     {t:'Verdon', c:'Viaggio', y:'2026', soon:true},
     {t:'Marocco', c:'Viaggio', y:'20XX', soon:true}
   ];
+  const grad = g => `linear-gradient(160deg,${g})`;
   const cats = ['Tutti','Moda','Ritratti','Viaggio','Mostre'];
   let cat = 'Tutti';
   const $ = id => document.getElementById(id);
 
   const card = p => p.soon
     ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></div>`
-    : `<a class="card" href="progetto.html"><div class="img"><div class="fill" style="background:${p.g}"></div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></a>`;
+    : `<a class="card" href="progetto.html" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><div class="fill" style="background:${grad(p.f[0])}"></div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub||p.c}</span></div></a>`;
   const row = p => p.soon
     ? `<div><b>${p.t}</b><span>${p.sub||p.c}</span><span>In arrivo</span></div>`
     : `<a href="progetto.html"><b>${p.t}</b><span>${p.sub||p.c}</span><span>${p.y}</span></a>`;
@@ -119,8 +130,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   const fmt = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
   const tick = () => { $('clock').textContent = `(${fmt.format(new Date())})`; };
   tick(); setInterval(tick, 1000);
+
+  // Copertine che si sfogliano al passaggio del mouse
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let flipT = 0;
+  $('grid').addEventListener('mouseover', e => {
+    const a = e.target.closest('a.card'); if (!a || still || a.dataset.on) return;
+    a.dataset.on = 1; const p = projects[+a.dataset.k], fill = a.querySelector('.fill'); let i = 0;
+    clearInterval(flipT); flipT = setInterval(() => { i = (i + 1) % p.f.length; fill.style.background = grad(p.f[i]); }, 320);
+    a.addEventListener('mouseleave', () => { clearInterval(flipT); delete a.dataset.on; fill.style.background = grad(p.f[0]); }, {once:true});
+  });
   render();
 }
 </script>
+<script src="extra.js"></script>
 </body>
 </html>
