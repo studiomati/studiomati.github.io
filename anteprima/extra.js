@@ -1,9 +1,15 @@
-// Fiore animato + cursore a mirino. Condiviso da tutte le pagine.
+// Loto animato + cursore a mirino. Condiviso da tutte le pagine.
 {
-  // Fiore disegnato a linee che si schiude e si richiude lentamente
-  const petals = [-64, -42, -21, 64, 42, 21, 0];
-  const petal = a => `<path class="p" style="--a:${a}deg;--d:-${(Math.abs(a) / 64 * .5).toFixed(2)}s" d="M0 0 C-4.5 -4 -4.5 -11 0 -14.5 C4.5 -11 4.5 -4 0 0Z"/>`;
-  const flower = `<svg viewBox="-20 -20 40 40"><path class="s" d="M0 0 C0.5 6 -1 12 0.5 19"/><path class="s" d="M0.2 11 C3 8.5 7 8.5 9 10 C6.5 12.5 3 12.8 0.2 11Z"/>${petals.map(petal).join('')}<circle class="c" cx="0" cy="-0.5" r="1.3"/></svg>`;
+  // Loto disegnato a linee: si schiude e si richiude sul suo laghetto, accanto alla foglia
+  const petals = [[-76, .62], [76, .62], [-50, .8], [50, .8], [-25, .93], [25, .93], [0, 1]];
+  const petal = ([a, k]) => `<path class="p" style="--a:${a}deg;--s:${k};--d:-${(Math.abs(a) / 76 * .6).toFixed(2)}s" d="M0 0 C-5 -4 -4.6 -10.5 0 -15 C4.6 -10.5 5 -4 0 0Z"/>`;
+  const flower = `<svg viewBox="-38 -19 76 38">
+    <ellipse class="r" cx="4" cy="6" rx="30" ry="4.5"/><ellipse class="r r2" cx="4" cy="6" rx="30" ry="4.5"/>
+    <path class="s w" d="M-36 9 C-30 8 -24 10 -18 9 M10 10 C16 9 22 11 30 10"/>
+    <path class="pad" d="M-16 6 L-5.24 5.29 A11 3.4 0 1 0 -5.24 6.71 Z"/>
+    <path class="s" d="M4 6 L4 2"/>
+    <g transform="translate(4 2)">${petals.map(petal).join('')}<circle class="c" cx="0" cy="-1" r="1.2"/></g>
+  </svg>`;
   document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
 
   // Cursore a mirino: solo con mouse, e non se l'utente preferisce meno movimento
