@@ -19,14 +19,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding:20px max(2vw,16px);font-weight:500}
 .brand b{display:block;font-weight:600}
 .brand span{display:block;color:var(--mute);font-weight:400;font-size:13px}
-.fiore{justify-self:center;display:block;color:var(--ink);line-height:0}
-.fiore svg{display:block;width:34px;height:34px;overflow:visible}
-.fiore .p{fill:var(--bg);stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a));animation:bloom 9s ease-in-out infinite;animation-delay:var(--d)}
-.fiore .s{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round}
-.fiore .c{fill:currentColor}
-@keyframes bloom{0%,12%{transform:rotate(calc(var(--a)*.06)) scaleY(.82)}50%,62%{transform:rotate(var(--a)) scaleY(1)}100%{transform:rotate(calc(var(--a)*.06)) scaleY(.82)}}
+.fiore{justify-self:center;display:block;line-height:0;--pk:light-dark(#fbe9ec,#8a6470);--tip:light-dark(#e0718d,#e08aa2);--pl:light-dark(#e3a3b4,#c98a9c);--lf:light-dark(#9fb08e,#56654d);--lf2:light-dark(#b7c3a3,#66765c);--lfd:light-dark(#4f5a45,#232a20);--st:light-dark(#9a9a6e,#8a8a62);--wt:light-dark(#b9d0d3,#2c4548);--wl:light-dark(#f4f8f7,#5d7a7d);--ye:#e8c547}
+.fiore svg{display:block;width:112px;height:66px;overflow:visible}
+.fiore path,.fiore ellipse{vector-effect:non-scaling-stroke}
+.fiore .p{fill:url(#pg);stroke:var(--pl);stroke-width:.5;transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a)) scale(var(--s));animation:breathe 10s ease-in-out infinite;animation-delay:var(--d)}
+.fiore .st{fill:none;stroke:var(--st);stroke-width:1.1;stroke-linecap:round}
+.fiore .lf{fill:var(--lf)}.fiore .lf2{fill:var(--lf2)}.fiore .ld{fill:var(--lfd)}
+.fiore .vn{fill:none;stroke:var(--lfd);stroke-width:.4;opacity:.45}
+.fiore .wt{fill:var(--wt)}
+.fiore .wl{fill:var(--wl);animation:shimmer 4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.fiore .ye{fill:var(--ye)}
+.fiore .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
+.fiore .sw2{animation-duration:12s;animation-delay:-5s}
+@keyframes breathe{0%,100%{transform:rotate(calc(var(--a)*.75)) scale(calc(var(--s)*.92))}50%{transform:rotate(var(--a)) scale(var(--s))}}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes shimmer{from{opacity:.25}to{opacity:1}}
 .brand .fiore{display:none}
-@media(prefers-reduced-motion:reduce){.fiore .p{animation:none}}
+@media(prefers-reduced-motion:reduce){.fiore .p,.fiore .sw,.fiore .wl{animation:none}}
 nav{justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:6px clamp(16px,2vw,32px);font-weight:400;font-size:14px;color:var(--mute)}
 nav a{color:var(--ink)}nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 nav a:hover,.lang a:hover{color:var(--mute)}
@@ -61,7 +70,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .is-list .grid{display:none}.is-list .list{display:block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute);margin-top:48px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-6px;margin-left:6px}.brand .fiore svg{width:24px;height:24px}.bar{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-14px;margin-left:6px}.brand .fiore svg{width:56px;height:33px}.bar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .2s}
