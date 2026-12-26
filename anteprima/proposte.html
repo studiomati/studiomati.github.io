@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposte pagina progetto</title>
+<meta name="claude:search" content="Confronto di quattro modi di mostrare un progetto fotografico nel portfolio studiomati: scorrimento verticale, galleria orizzontale, griglia con apertura a schermo intero, una foto alla volta. Ogni proposta è un piccolo modello funzionante con segnaposto grigi e una breve nota su pregi e difetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#8a8a8a,#8d8d8d);--line:light-dark(#e6e6e6,#262626);--p1:light-dark(#e9e9e9,#1d1d1d);--p2:light-dark(#dcdcdc,#262626);--p3:light-dark(#cfcfcf,#303030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:40px max(2vw,16px) 80px}
+h1{font-size:clamp(28px,4vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0 0 12px}
+.lead{color:var(--mute);max-width:640px;margin:0 0 56px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px;padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:20px;font-weight:500;margin:0 0 6px}
+.pick{display:inline-block;font-size:12px;background:var(--ink);color:var(--bg);padding:2px 8px;margin-bottom:12px}
+.desc p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.desc b{color:var(--ink);font-weight:500}
+.desc ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.frame{border:1px solid var(--line);height:420px;overflow:hidden;position:relative;background:var(--bg)}
+.ph{background:var(--p1)}.ph:nth-child(3n+2){background:var(--p2)}.ph:nth-child(3n){background:var(--p3)}
+.small{font-size:10px;text-transform:uppercase;color:var(--mute)}
+/* A verticale */
+.vA{height:100%;overflow-y:auto;padding:24px;display:grid;gap:40px;justify-items:center;align-content:start}
+.vA .h{width:100%;aspect-ratio:3/2}.vA .v{width:55%;aspect-ratio:4/5}
+.vA .pr{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.vA .pr div{aspect-ratio:4/5}
+/* B orizzontale */
+.vB{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:16px 0}
+.vB .top,.vB .bot{display:flex;justify-content:space-between;padding:0 16px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip div{flex:none;height:100%;scroll-snap-align:start}
+.strip .h{aspect-ratio:3/2}.strip .v{aspect-ratio:4/5}
+.bot button{font-size:12px;min-height:32px}
+/* C griglia */
+.vC{height:100%;overflow-y:auto;padding:16px}
+.mas{columns:3;column-gap:8px}
+.mas button{display:block;width:100%;margin-bottom:8px;break-inside:avoid}
+.mas .h{aspect-ratio:3/2}.mas .v{aspect-ratio:4/5}
+.lb{position:absolute;inset:0;background:var(--bg);display:none;place-items:center;padding:40px}
+.lb.on{display:grid}
+.lb div{width:70%;aspect-ratio:3/2;background:var(--p2)}
+.lb button{position:absolute;top:12px;right:16px;font-size:12px;min-height:32px}
+/* D una alla volta */
+.vD{height:100%;display:grid;grid-template-rows:1fr auto;padding:24px}
+.stage{display:grid;place-items:center;position:relative}
+.stage div{height:88%;aspect-ratio:3/2;max-width:100%;background:var(--p2);transition:opacity .25s}
+.stage .v{aspect-ratio:4/5}
+.stage button{position:absolute;top:0;bottom:0;width:50%}
+.stage .l{left:0;cursor:w-resize}.stage .r{right:0;cursor:e-resize}
+.vD .bot{display:flex;justify-content:space-between}
+@media(max-width:800px){section{grid-template-columns:1fr}.frame{height:360px}.mas{columns:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Come mostrare un progetto</h1>
+  <p class="lead">Quattro modi possibili. Ogni riquadro è un piccolo modello che funziona: scorri, clicca, prova le frecce. I grigi sono il posto delle foto.</p>
+
+  <section>
+    <div class="desc">
+      <span class="pick">Il mio consiglio</span>
+      <h2>A · Scorrimento verticale</h2>
+      <p>È quella dell'anteprima attuale. Si scorre come le pagine di un libro fotografico, con un ritmo che alterna foto orizzontali, verticali e coppie.</p>
+      <ul><li>Naturale sul telefono</li><li>Racconta una sequenza: ottimo per Reincanto e Orizzonti fertili</li><li>Va curato l'ordine delle foto</li></ul>
+      <p style="margin-top:10px"><b>Aggiunta proposta:</b> cliccando una foto si apre a schermo intero.</p>
+    </div>
+    <div class="frame"><div class="vA">
+      <div class="small" style="justify-self:start">Quarto di luna · Moda</div>
+      <div class="ph h"></div><div class="ph v"></div><div class="pr"><div class="ph"></div><div class="ph"></div></div><div class="ph h"></div><div class="ph v"></div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="desc">
+      <h2>B · Galleria orizzontale</h2>
+      <p>Le foto sono alte quanto lo schermo e scorrono di lato, come una pellicola, con il contatore in basso.</p>
+      <ul><li>Molto cinematografica, adatta alla moda (Quarto di luna)</li><li>Sul telefono si scorre col dito</li><li>Col mouse alcuni non capiscono subito che si scorre di lato</li></ul>
+    </div>
+    <div class="frame"><div class="vB">
+      <div class="top small"><span>Quarto di luna</span><span>Moda</span></div>
+      <div class="strip" id="strip"><div class="ph v"></div><div class="ph h"></div><div class="ph v"></div><div class="ph v"></div><div class="ph h"></div><div class="ph v"></div></div>
+      <div class="bot"><button id="bPrev">← Precedente</button><span class="small" id="bCount">1 / 6</span><button id="bNext">Successiva →</button></div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="desc">
+      <h2>C · Griglia, poi schermo intero</h2>
+      <p>Si vedono subito tutte le foto in piccolo, una griglia a mosaico. Cliccandone una si apre grande.</p>
+      <ul><li>Panoramica immediata del lavoro</li><li>Adatta ai ritratti (Cate) e a progetti con molte foto</li><li>Si perde la sequenza: è meno narrativa</li></ul>
+    </div>
+    <div class="frame"><div class="vC">
+      <div class="mas" id="mas"></div>
+    </div><div class="lb" id="lb"><div></div><button id="lbClose">Chiudi ×</button></div></div>
+  </section>
+
+  <section>
+    <div class="desc">
+      <h2>D · Una foto alla volta</h2>
+      <p>Una sola foto al centro di una pagina bianca. Cliccando a destra o a sinistra, oppure con le frecce della tastiera, passi alla successiva.</p>
+      <ul><li>La più pulita, da galleria d'arte</li><li>Ogni foto ha tutta l'attenzione</li><li>Più lenta: con 25 foto qualcuno si stanca</li></ul>
+    </div>
+    <div class="frame"><div class="vD">
+      <div class="stage"><div id="dImg"></div><button class="l" id="dPrev" aria-label="Foto precedente"></button><button class="r" id="dNext" aria-label="Foto successiva"></button></div>
+      <div class="bot small"><span>Quarto di luna</span><span id="dCount">1 / 6</span></div>
+    </div></div>
+  </section>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // B
+  const strip = $('strip'), items = [...strip.children];
+  let bi = 0;
+  const goB = i => { bi = Math.max(0, Math.min(items.length-1, i)); items[bi].scrollIntoView({behavior:'smooth', block:'nearest', inline:'start'}); $('bCount').textContent = `${bi+1} / ${items.length}`; };
+  $('bPrev').addEventListener('click', () => goB(bi-1));
+  $('bNext').addEventListener('click', () => goB(bi+1));
+  strip.addEventListener('scroll', () => { const x = strip.scrollLeft; let best = 0; items.forEach((el,i) => { if (Math.abs(el.offsetLeft - strip.offsetLeft - 16 - x) < Math.abs(items[best].offsetLeft - strip.offsetLeft - 16 - x)) best = i; }); bi = best; $('bCount').textContent = `${bi+1} / ${items.length}`; }, {passive:true});
+  // C
+  const shapes = ['v','h','v','v','h','v','h','v','v','h','v','h'];
+  $('mas').innerHTML = shapes.map(s => `<button class="ph ${s}" aria-label="Apri foto"></button>`).join('');
+  $('mas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = $('lb').firstElementChild; d.style.aspectRatio = b.classList.contains('v') ? '4/5' : '3/2'; d.style.width = b.classList.contains('v') ? 'auto' : '70%'; d.style.height = b.classList.contains('v') ? '85%' : 'auto'; $('lb').classList.add('on'); });
+  $('lbClose').addEventListener('click', () => $('lb').classList.remove('on'));
+  // D
+  const seq = ['h','v','h','v','v','h']; let di = 0;
+  const showD = () => { const el = $('dImg'); el.className = seq[di]==='v' ? 'v' : ''; $('dCount').textContent = `${di+1} / ${seq.length}`; };
+  $('dPrev').addEventListener('click', () => { di = (di-1+seq.length)%seq.length; showD(); });
+  $('dNext').addEventListener('click', () => { di = (di+1)%seq.length; showD(); });
+  addEventListener('keydown', e => { if (e.key==='ArrowRight') $('dNext').click(); if (e.key==='ArrowLeft') $('dPrev').click(); if (e.key==='Escape') $('lbClose').click(); });
+  showD();
+}
+</script>
+</body>
+</html>
