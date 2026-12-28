@@ -1,19 +1,10 @@
-// Loti sull'acqua animati + cursore a mirino. Condiviso da tutte le pagine.
+// Loto animato + cursore a farfalla. Condiviso da tutte le pagine.
 {
-  // Un loto a linea sull'acqua, con la sua foglia e i riflessi
+  // Un solo loto a linea che si chiude e si apre
   const P = 'M0 0 C-3.6 -3 -3.8 -10 0 -14 C3.8 -10 3.6 -3 0 0Z';
-  // anelli di petali: esterni quasi distesi, poi quelli di mezzo, poi il cuore dritto
+  // petali: esterni quasi distesi, poi quelli di mezzo, poi il cuore dritto
   const ring = [[-84, .7], [84, .7], [-64, .82], [64, .82], [-44, .92], [44, .92], [-26, 1], [26, 1], [-10, .95], [10, .95], [0, .85]];
-  const lotus = (x, y, k, d0) => `<g transform="translate(${x} ${y}) scale(${k})">${ring.map(([a, s], i) => `<path class="p" style="--a:${a}deg;--s:${s};--d:-${(d0 + i * .15).toFixed(2)}s" d="${P}"/>`).join('')}</g>`;
-  const bud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="p" style="--a:-14deg;--s:.9;--d:0s" d="${P}"/><path class="p" style="--a:14deg;--s:.9;--d:-1s" d="${P}"/><path class="p" style="--a:0deg;--s:1;--d:-2s" d="${P}"/></g>`;
-  const ripples = [[40,61,4],[52,64,6],[66,61,3],[78,64,5],[88,61,3],[60,67,4],[46,67,3],[74,67,3]];
-  const flower = `<svg viewBox="0 0 120 70">
-    <path class="wv" d="M24 59 C34 58 42 60 52 59.2 C62 58.5 72 60.2 84 59.2 C90 58.8 94 59.3 98 59.6"/>
-    ${ripples.map(([x, y, w], i) => `<ellipse class="wl" style="--d:-${(i * .6).toFixed(1)}s" cx="${x}" cy="${y}" rx="${w}" ry=".7"/>`).join('')}
-    <path class="st" d="M61 57 C61.5 48 60 40 60 30"/>
-    <path class="lf" d="M56 56.5 L63.98 59.68 A17 3.6 0 1 0 59.53 60.02 Z"/><path class="vn" d="M56 56.5 L50.19 59.88 M56 56.5 L41.28 58.3 M56 56.5 L39.26 55.87 M56 56.5 L45.07 53.74 M56 56.5 L56.0 52.9 M56 56.5 L66.93 53.74 M56 56.5 L72.74 55.87 M56 56.5 L71.97 57.73"/>
-    <g class="sw">${lotus(60, 30, 1.25, 0)}</g>
-  </svg>`;
+  const flower = `<svg viewBox="0 0 60 36"><g transform="translate(30 33) scale(2)">${ring.map(([a, s], i) => `<path class="p" style="--a:${a}deg;--s:${s};--d:-${(i * .12).toFixed(2)}s" d="${P}"/>`).join('')}</g></svg>`;
   document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
 
   // Cursore a mirino: solo con mouse, e non se l'utente preferisce meno movimento

@@ -19,14 +19,14 @@ nav a:hover,.lang a:hover{color:var(--mute)}
 
 /* il loto in alto */
 .fiore{justify-self:center;display:block;line-height:0;color:var(--ink)}
-.fiore svg{display:block;width:112px;height:66px;overflow:visible}
+.fiore svg{display:block;width:64px;height:38px;overflow:visible}
 .fiore path,.fiore ellipse{vector-effect:non-scaling-stroke;stroke:currentColor;stroke-width:.7;stroke-linejoin:round;stroke-linecap:round;fill:var(--bg)}
 .fiore .p{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a)) scale(var(--s));animation:breathe 10s ease-in-out infinite;animation-delay:var(--d)}
 .fiore .st,.fiore .ld,.fiore .vn,.fiore .wl,.fiore .wv{fill:none}
 .fiore .vn{opacity:.45}.fiore .wv{opacity:.5}
 .fiore .wl{animation:shimmer 4s ease-in-out infinite alternate;animation-delay:var(--d)}
 .fiore .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
-@keyframes breathe{0%,100%{transform:rotate(calc(var(--a)*.75)) scale(calc(var(--s)*.92))}50%{transform:rotate(var(--a)) scale(var(--s))}}
+@keyframes breathe{0%,100%{transform:rotate(calc(var(--a)*.12)) scale(calc(var(--s)*.9))}50%{transform:rotate(var(--a)) scale(var(--s))}}
 @keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 @keyframes shimmer{from{opacity:.15}to{opacity:.8}}
 .brand .fiore{display:none}
@@ -49,5 +49,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(pointer:fine){[data-finder]{cursor:none}}
 @media(prefers-reduced-motion:reduce){.finder{transition:none}.finder .w{animation:none;transform:scaleX(.85)}}
 
-@media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-14px;margin-left:6px}.brand .fiore svg{width:56px;height:33px}.page{grid-template-columns:1fr;gap:24px}}
+@media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-3px;margin-left:8px}.brand .fiore svg{width:34px;height:20px}.page{grid-template-columns:1fr;gap:24px}}
 @media(prefers-reduced-motion:reduce){.fiore .p,.fiore .sw,.fiore .wl{animation:none}}

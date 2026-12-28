@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);display:grid;grid-te
 .brand b{display:block;font-weight:600}
 .brand span{display:block;color:var(--mute);font-weight:400;font-size:13px}
 .fiore{justify-self:center;display:block;line-height:0;color:var(--ink)}
-.fiore svg{display:block;width:112px;height:66px;overflow:visible}
+.fiore svg{display:block;width:64px;height:38px;overflow:visible}
 .fiore path,.fiore ellipse{vector-effect:non-scaling-stroke;stroke:currentColor;stroke-width:.7;stroke-linejoin:round;stroke-linecap:round;fill:var(--bg)}
 .fiore .p{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a)) scale(var(--s));animation:breathe 10s ease-in-out infinite;animation-delay:var(--d)}
 .fiore .st,.fiore .ld,.fiore .vn,.fiore .wl,.fiore .wv{fill:none}
@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);display:grid;grid-te
 .fiore .wl{animation:shimmer 4s ease-in-out infinite alternate;animation-delay:var(--d)}
 .fiore .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite alternate}
 .fiore .sw2{animation-duration:12s;animation-delay:-5s}
-@keyframes breathe{0%,100%{transform:rotate(calc(var(--a)*.75)) scale(calc(var(--s)*.92))}50%{transform:rotate(var(--a)) scale(var(--s))}}
+@keyframes breathe{0%,100%{transform:rotate(calc(var(--a)*.12)) scale(calc(var(--s)*.9))}50%{transform:rotate(var(--a)) scale(var(--s))}}
 @keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 @keyframes shimmer{from{opacity:.15}to{opacity:.8}}
 .brand .fiore{display:none}
@@ -73,7 +73,7 @@ button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .lb .zone{position:absolute;top:0;bottom:0;width:50%}
 .lb .l{left:0;cursor:w-resize}.lb .r{right:0;cursor:e-resize}
 body.lock{overflow:hidden}
-@media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-14px;margin-left:6px}.brand .fiore svg{width:56px;height:33px}.head{grid-template-columns:1fr}.photos{gap:48px}}
+@media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-3px;margin-left:8px}.brand .fiore svg{width:34px;height:20px}.head{grid-template-columns:1fr}.photos{gap:48px}}
 
 .finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}
 .finder.on{opacity:1}
