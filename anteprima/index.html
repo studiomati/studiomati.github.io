@@ -138,16 +138,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   $('v-grid').addEventListener('click', () => setView(false));
   $('v-list').addEventListener('click', () => setView(true));
 
-  // Copertine che si sfogliano al passaggio del mouse
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  projects.forEach(p => (p.flip||[]).forEach(n => { new Image().src = img(p, n); }));
-  let flipT = 0;
-  $('grid').addEventListener('mouseover', e => {
-    const a = e.target.closest('a.card'); if (!a || still || a.dataset.on) return;
-    a.dataset.on = 1; const p = projects[+a.dataset.k], fill = a.querySelector('.fill'); let i = 0;
-    clearInterval(flipT); flipT = setInterval(() => { i = (i + 1) % p.flip.length; fill.src = img(p, p.flip[i]); }, 380);
-    a.addEventListener('mouseleave', () => { clearInterval(flipT); delete a.dataset.on; fill.src = img(p, p.cover); }, {once:true});
-  });
   render();
 }
 </script>
