@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="base.css">
 <style>
 .expo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:max(3vw,24px);align-items:start}
+.poster{display:block;width:100%;height:auto;position:sticky;top:120px}
+.testo{margin-top:clamp(40px,6vh,72px)}
 .info h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 20px}
 .facts{display:grid;grid-template-columns:5em 1fr;gap:8px 16px;font-size:13px;margin:0 0 28px;max-width:34em}
 .facts dt{color:var(--mute)}.facts dd{margin:0}
@@ -24,7 +26,7 @@
 .views .lbl{grid-column:1/-1}
 .past{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line)}
 .past div{display:grid;grid-template-columns:1fr 2fr 2fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
-@media(max-width:900px){.expo{grid-template-columns:1fr}.views{grid-template-columns:repeat(2,minmax(0,1fr))}.past div{grid-template-columns:1fr 2fr}}
+@media(max-width:900px){.expo{grid-template-columns:1fr}.poster{position:static;max-width:420px}.views{grid-template-columns:repeat(2,minmax(0,1fr))}.past div{grid-template-columns:1fr 2fr}}
 </style>
 </head>
 <body>
@@ -41,12 +43,14 @@
     <div class="lbl">Mostre</div>
     <div>
       <article class="expo">
+        <img class="poster" src="foto/reincanto-allestimento/locandina.jpg" alt="Locandina della mostra Reincanto" width="1414" height="2000">
+        <div>
         <div class="info">
           <h2>Reincanto</h2>
           <dl class="facts">
-            <dt>Luogo</dt><dd>Milano</dd>
-            <dt>Data</dt><dd>22 settembre 2026</dd>
-            <dt>Tipo</dt><dd>Mostra personale</dd>
+            <dt>Luogo</dt><dd>Via Torricelli 9, Milano</dd>
+            <dt>Data</dt><dd>22 settembre 2026, dalle 18:00</dd>
+            <dt>Con</dt><dd>Ben-Zhang, installazione delle gocce d’acqua</dd>
             <dt>Opere</dt><dd>Stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca</dd>
           </dl>
           <a class="go" href="progetto.html?p=reincanto">Vedi le stampe della mostra →</a>
@@ -64,6 +68,7 @@
           </div>
           <p class="intento">Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.</p>
         </div>
+        </div>
       </article>
       <div class="views">
         <div class="lbl">Allestimento</div>
@@ -76,7 +81,7 @@
       <div class="past">
         <div><span>Prossime mostre</span><span>Qui compariranno le mostre future</span><span></span></div>
       </div>
-      <p class="note">Anteprima: testo e informazioni dal manifesto della mostra. Manca solo la locandina.</p>
+      <p class="note">Anteprima: testo e informazioni dal manifesto della mostra. La locandina qui è quella che mi hai mandato in chat.</p>
     </div>
   </div>
 </main>
