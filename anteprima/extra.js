@@ -17,7 +17,7 @@
     const move = () => { cur.style.transform = `translate(${x}px,${y}px)`; raf = 0; };
     addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
-      const t = e.target.closest('[data-finder]');
+      const t = e.target.closest('.editing') ? null : e.target.closest('[data-finder]');
       cur.classList.toggle('on', !!t);
       if (t) cur.querySelector('span').textContent = t.dataset.finder;
       if (!raf) raf = requestAnimationFrame(move);

@@ -69,6 +69,14 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .is-list .grid{display:none}.is-list .list{display:block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 .note{font-size:12px;color:var(--mute);margin-top:48px}
+.edit{font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-left:8px}
+.editbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);font-size:12px;padding:12px 18px}
+.editbar[hidden]{display:none}
+.editbar button{color:var(--bg);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.editbar #editout{opacity:.7}
+.editing a.card .img{cursor:grab;outline:1px dashed var(--mute);outline-offset:4px;touch-action:none}
+.editing a.card .img:active{cursor:grabbing}
+.editing [data-finder]{cursor:grab}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-3px;margin-left:8px}.brand .fiore svg{width:34px;height:20px}.bar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -105,7 +113,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   </div>
   <div class="grid" id="grid"></div>
   <div class="list" id="list"></div>
-  <p class="note">Anteprima: alcuni anni sono provvisori.</p>
+  <p class="note">Anteprima: alcuni anni sono provvisori. <button class="edit" id="edit" type="button">Sposta le copertine</button></p>
+  <div class="editbar" id="editbar" hidden>
+    <span>Trascina ogni copertina per scegliere cosa si vede nel riquadro.</span>
+    <span id="editout"></span>
+    <button type="button" id="editcopy">Copia le posizioni</button>
+    <button type="button" id="editreset">Rimetti al centro</button>
+    <button type="button" id="editdone">Fine</button>
+  </div>
 </main>
 
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
@@ -119,10 +134,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   let cat = 'Tutti';
   const $ = id => document.getElementById(id);
   const link = p => p.href || `progetto.html?p=${p.k}`;
+  // posizione della copertina nel riquadro: quella salvata in progetti.js, o quella scelta qui in anteprima
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('studiomati-pos') || '{}'); } catch {}
+  const store = v => { try { v ? localStorage.setItem('studiomati-pos', JSON.stringify(saved)) : localStorage.removeItem('studiomati-pos'); } catch {} };
+  const pos = p => saved[p.k] || p.pos || '50% 50%';
 
   const card = p => p.soon
     ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></div>`
-    : `<a class="card" href="${link(p)}" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><img class="fill" src="${img(p,p.cover)}" alt="${p.t}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></a>`;
+    : `<a class="card" href="${link(p)}" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><img class="fill" draggable="false" style="object-position:${pos(p)}" src="${img(p,p.cover)}" alt="${p.t}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></a>`;
   const row = p => p.soon
     ? `<div><b>${p.t}</b><span>${p.sub}</span><span>In arrivo</span></div>`
     : `<a href="${link(p)}"><b>${p.t}</b><span>${p.sub}</span><span>${p.y}</span></a>`;
@@ -139,6 +158,33 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   $('v-list').addEventListener('click', () => setView(true));
 
   render();
+
+  // Modalità per spostare le copertine (solo anteprima)
+  let editing = false, drag = null;
+  const out = $('editout');
+  const show = () => { out.textContent = projects.filter(p => !p.soon).map(p => `${p.t}: ${pos(p)}`).join(' · '); };
+  const setEdit = on => { editing = on; $('main').classList.toggle('editing', on); $('editbar').hidden = !on; show(); };
+  $('edit').addEventListener('click', () => setEdit(true));
+  $('editdone').addEventListener('click', () => setEdit(false));
+  $('editreset').addEventListener('click', () => { for (const k in saved) delete saved[k]; store(false); render(); show(); });
+  $('editcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText('Posizioni copertine: ' + out.textContent); $('editcopy').textContent = 'Copiate ✓'; } catch { $('editcopy').textContent = 'Seleziona il testo e copialo'; } setTimeout(() => { $('editcopy').textContent = 'Copia le posizioni'; }, 2000); });
+  $('grid').addEventListener('click', e => { if (editing) e.preventDefault(); });
+  $('grid').addEventListener('pointerdown', e => {
+    if (!editing) return; const a = e.target.closest('a.card'); if (!a) return;
+    e.preventDefault(); const p = projects[+a.dataset.k], im = a.querySelector('.fill'), box = im.getBoundingClientRect();
+    const [px, py] = pos(p).split(' ').map(parseFloat);
+    // quanto la foto sborda dal riquadro, in pixel, per tradurre il trascinamento in percentuale
+    const r = Math.max(box.width / im.naturalWidth, box.height / im.naturalHeight);
+    const ox = im.naturalWidth * r - box.width, oy = im.naturalHeight * r - box.height;
+    drag = { p, im, x: e.clientX, y: e.clientY, px, py, ox, oy }; a.setPointerCapture(e.pointerId);
+  });
+  $('grid').addEventListener('pointermove', e => {
+    if (!drag) return; const d = drag, cl = v => Math.max(0, Math.min(100, v));
+    const nx = d.ox > 1 ? cl(d.px - (e.clientX - d.x) / d.ox * 100) : 50, ny = d.oy > 1 ? cl(d.py - (e.clientY - d.y) / d.oy * 100) : 50;
+    saved[d.p.k] = `${Math.round(nx)}% ${Math.round(ny)}%`; d.im.style.objectPosition = saved[d.p.k]; show();
+  });
+  const end = () => { if (drag) { store(true); drag = null; } };
+  $('grid').addEventListener('pointerup', end); $('grid').addEventListener('pointercancel', end);
 }
 </script>
 <script src="extra.js"></script>
