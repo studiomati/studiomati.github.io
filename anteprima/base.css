@@ -38,15 +38,16 @@ main{padding:0 max(2vw,16px) 64px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(2vw,16px);font-size:12px;color:var(--mute)}
 
 /* cursore a mirino */
-.finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}
-.finder.on{opacity:1}
-.finder svg{position:absolute;left:-22px;top:-18px;width:44px;height:36px;overflow:visible;mix-blend-mode:difference}
+.finder{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s;mix-blend-mode:difference}
+.finder.vis{opacity:1}
+.finder svg{position:absolute;left:-22px;top:-18px;width:44px;height:36px;overflow:visible}
 .finder path{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 .finder .w{transform-box:view-box;transform-origin:22px 18px;animation:flap .7s ease-in-out infinite alternate}
 .finder .w2{animation-delay:-.05s}
 @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
-.finder span{position:absolute;left:-40px;width:80px;top:22px;text-align:center;font-size:10px;text-transform:uppercase;color:#fff;mix-blend-mode:difference;white-space:nowrap}
-@media(pointer:fine){[data-finder]{cursor:none}}
+.finder span{position:absolute;left:-40px;width:80px;top:22px;text-align:center;font-size:10px;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transition:opacity .2s}
+.finder.on span{opacity:1}
+@media(pointer:fine){html.bf,html.bf *{cursor:none}}
 @media(prefers-reduced-motion:reduce){.finder{transition:none}.finder .w{animation:none;transform:scaleX(.85)}}
 
 @media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-3px;margin-left:8px}.brand .fiore svg{width:34px;height:20px}.page{grid-template-columns:1fr;gap:24px}}

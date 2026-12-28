@@ -7,21 +7,23 @@
   const flower = `<svg viewBox="0 0 60 36"><g transform="translate(30 33) scale(2)">${ring.map(([a, s], i) => `<path class="p" style="--a:${a}deg;--s:${s};--d:-${(i * .12).toFixed(2)}s" d="${P}"/>`).join('')}</g></svg>`;
   document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = flower; });
 
-  // Cursore a mirino: solo con mouse, e non se l'utente preferisce meno movimento
+  // Cursore a farfalla, sempre visibile: solo con mouse, e non se l'utente preferisce meno movimento
   if (matchMedia('(pointer:fine)').matches) {
     const cur = document.createElement('div');
     cur.className = 'finder';
     cur.innerHTML = '<svg viewBox="0 0 44 36" aria-hidden="true"><g class="w"><path d="M22 17 C17 6 6 3 5 10 C4.5 15 12 18 22 18.5"/><path d="M22 18.5 C14 20 9 25 11.5 29 C14 32 19.5 26 22 21"/></g><g class="w w2"><g transform="translate(44 0) scale(-1 1)"><path d="M22 17 C17 6 6 3 5 10 C4.5 15 12 18 22 18.5"/><path d="M22 18.5 C14 20 9 25 11.5 29 C14 32 19.5 26 22 21"/></g></g><path d="M22 12 L22 25"/><path d="M21.6 12.5 C20 8 18 6.5 16.5 6"/><path d="M22.4 12.5 C24 8 26 6.5 27.5 6"/></svg><span></span>';
     document.body.append(cur);
+    document.documentElement.classList.add('bf');
     let x = 0, y = 0, raf = 0;
     const move = () => { cur.style.transform = `translate(${x}px,${y}px)`; raf = 0; };
     addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
       const t = e.target.closest('.editing') ? null : e.target.closest('[data-finder]');
+      cur.classList.add('vis');
       cur.classList.toggle('on', !!t);
       if (t) cur.querySelector('span').textContent = t.dataset.finder;
       if (!raf) raf = requestAnimationFrame(move);
     }, { passive: true });
-    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('on', 'vis'));
   }
 }
