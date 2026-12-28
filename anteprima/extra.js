@@ -1,46 +1,60 @@
-// Branco di cavalli + cursore a farfalla. Condiviso da tutte le pagine.
+// Albero nel vento + cursore a farfalla. Condiviso da tutte le pagine.
 {
-  // Branco di cavalli a linea che corrono liberi (al posto del loto)
-  const leg = (cls, x, y, k) => `<g class="lg ${cls}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} L${x + .3} ${y + 4.8}"/><g class="lw" style="transform-origin:${x + .3}px ${y + 4.8}px"><path d="M${x + .3} ${y + 4.8} L${x + k} ${y + 9.6} l.9 .1"/></g></g>`;
-  const horse = `
-    <g class="far">${leg('hf', 21.6, 11.6, .1)}${leg('hh', 11.2, 11.2, -.2)}</g>
-    <path class="tail" d="M9.2 9 C6.5 8 4.4 8.8 1.2 7.4 C3.2 9.8 5.8 10.4 8.8 10.4"/>
-    <path d="M9.2 9 C12 7.4 18 7.4 22.4 8 C24 8.8 24.6 10.8 23.2 12.2 C19.4 13.2 14.6 13.2 11.6 12.6 C9 12.2 8 10.4 9.2 9Z"/>
-    <path d="M22.2 8 C24.4 6.4 26.6 4.8 28.4 3.6 C30 4.2 31.8 5.6 33.2 6.8 C33.5 7.4 33 7.9 32.3 7.8 L29.9 7.1 C28.2 8.4 26.2 9.8 23.8 11.2"/>
-    <path d="M28.2 3.7 L28.5 2.2 L29.2 3.8"/>
-    <path class="mane" d="M28 3.7 C26 3.4 24.4 4.6 22.6 5.8 M27 4.5 C25.2 4.8 23.8 5.9 22.4 7.1"/>
-    <g class="near">${leg('hf', 22.2, 11.8, -.1)}${leg('hh', 10.6, 11.6, .2)}</g>`;
-  // [x di partenza nascosto, scala, y, durata attraversata, ritardo, ritmo galoppo]
-  const herdData = [[0, .9, 6, 9, 0, .52], [0, .7, 13, 11, -4.2, .48], [0, .8, 4, 10, -7.1, .55]];
-  const herdSvg = `<svg class="branco" viewBox="0 0 150 38" aria-hidden="true">${herdData.map(([, s, y, t, d, g], i) =>
-    `<g class="run" style="--t:${t}s;--d:${d}s"><g transform="translate(0 ${y}) scale(${s})"><g class="bob" style="--g:${g}s;--o:-${(i * .17).toFixed(2)}s">${horse}</g></g></g>`).join('')}</svg>`;
+  // Un albero a linea con la chioma mossa dal vento
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const LEAF = 'M0 0 C-1.1 -.9 -1.25 -3 0 -4.3 C1.25 -3 1.1 -.9 0 0Z';
+  // chioma a nuvole: contorno a festoni, irregolare
+  const blob = (cx, cy, rx, ry, n) => {
+    const pts = Array.from({ length: n }, (_, i) => {
+      const t = i / n * Math.PI * 2 + rnd() * .15, j = .9 + rnd() * .18;
+      return [cx + Math.cos(t) * rx * j, cy + Math.sin(t) * ry * j * (Math.sin(t) > 0 ? .8 : 1)];
+    });
+    let d = `M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, k = 1.32 + rnd() * .12;
+      d += ` Q${(cx + (mx - cx) * k).toFixed(2)} ${(cy + (my - cy) * k).toFixed(2)} ${q[0].toFixed(2)} ${q[1].toFixed(2)}`;
+    });
+    return d + 'Z';
+  };
+  // piccoli segni dentro la chioma, come foglie accennate
+  const marks = (cx, cy, rx, ry, n) => Array.from({ length: n }, () => {
+    const x = cx + (rnd() - .5) * rx * 1.1, y = cy + (rnd() - .5) * ry * .9, w = 1.2 + rnd();
+    return `M${(x - w).toFixed(2)} ${y.toFixed(2)} Q${x.toFixed(2)} ${(y + 1).toFixed(2)} ${(x + w).toFixed(2)} ${(y - .2).toFixed(2)}`;
+  }).join(' ');
+  // foglioline sul bordo che vibrano
+  const edge = (cx, cy, rx, ry, angs) => angs.map(a => {
+    const t = a * Math.PI / 180, x = cx + Math.cos(t) * rx * 1.02, y = cy + Math.sin(t) * ry * (Math.sin(t) > 0 ? .86 : 1.02);
+    return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(a + 90).toFixed(0)}) scale(.6)"><path class="lf" style="--d:-${(rnd() * 3).toFixed(2)}s;--f:${(1.1 + rnd() * 1.2).toFixed(2)}s" d="${LEAF}"/></g>`;
+  }).join('');
+  // [base del ramo x, y, centro x, y, raggio x, y, festoni, segni, foglioline (angoli), ramo]
+  const clusters = [
+    [30.5, 23, 30, 11, 11, 7.4, 11, 4, [-140, -95, -50], 'M30.5 23 C30.6 20 30.3 16.6 30 13 M30.2 17.4 C28.6 15.6 27.4 14 26.6 12 M30.1 16 C31.8 14.4 33 12.8 33.8 11'],
+    [30.2, 26.5, 20.2, 17.6, 8, 5.6, 9, 3, [175, 140], 'M30.2 26.5 C27 24.2 23.8 22 20.4 20'],
+    [30.4, 25.6, 39.8, 17.2, 8, 5.6, 9, 3, [5, 40], 'M30.4 25.6 C33.4 23.2 36.6 21.2 39.6 19.6']
+  ];
+  const treeSvg = `<svg class="albero" viewBox="0 0 60 40" aria-hidden="true">
+    <path class="suolo" d="M17 39.4 C24 39 36 39 43 39.4"/>
+    <path d="M29.3 39.4 C29.8 35 30 31 30.2 27 C30.3 25.4 30.4 24 30.5 23 M30.9 39.4 C30.6 35.6 30.8 31 30.9 27.4"/>
+    ${clusters.map(([bx, by, cx, cy, rx, ry, n, m, angs, br], i) => `<g class="cl" style="transform-origin:${bx}px ${by}px;--d:-${(i * 1.3).toFixed(1)}s"><path d="${br}"/><path class="chioma" d="${blob(cx, cy, rx, ry, n)}"/><path class="segni" d="${marks(cx, cy, rx, ry, m)}"/>${edge(cx, cy, rx, ry, angs)}</g>`).join('')}
+    <g class="vola"><g transform="scale(.6)"><path d="${LEAF}"/></g></g>
+  </svg>`;
   const css = document.createElement('style');
   css.textContent = `
-    .fiore .branco{width:200px;height:50px;margin:-6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
-    .brand .fiore .branco{width:84px;height:22px;vertical-align:-4px}
-    .branco path{fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-    .branco .far{opacity:.55}
-    .branco .run{animation:corsa var(--t) linear infinite;animation-delay:var(--d)}
-    .branco .bob{animation:bob var(--g) ease-in-out infinite;animation-delay:var(--o)}
-    .branco .lg,.branco .lw,.branco .tail,.branco .mane{transform-box:view-box}
-    .branco .lg{animation:var(--n) var(--g) linear infinite;animation-delay:inherit}
-    .branco .hf{--n:front}.branco .hh{--n:hind}
-    .branco .far .lg{animation-delay:calc(var(--o) - .06s)}
-    .branco .near .lg{animation-delay:var(--o)}
-    .branco .lw{animation:inherit;animation-name:knee}
-    .branco .hh .lw{animation-name:hock}
-    .branco .tail{transform-origin:9px 9.6px;animation:wave var(--g) ease-in-out infinite;animation-delay:var(--o)}
-    .branco .mane{transform-origin:28px 3.7px;animation:wave var(--g) ease-in-out infinite;animation-delay:var(--o)}
-    @keyframes corsa{from{transform:translateX(-40px)}to{transform:translateX(160px)}}
-    @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-1.6px) rotate(-3deg)}65%{transform:translateY(.4px) rotate(2deg)}}
-    @keyframes front{0%{transform:rotate(-48deg)}45%{transform:rotate(34deg)}100%{transform:rotate(-48deg)}}
-    @keyframes hind{0%{transform:rotate(38deg)}50%{transform:rotate(-34deg)}100%{transform:rotate(38deg)}}
-    @keyframes knee{0%{transform:rotate(-8deg)}45%{transform:rotate(0)}70%{transform:rotate(95deg)}100%{transform:rotate(-8deg)}}
-    @keyframes hock{0%{transform:rotate(0)}25%{transform:rotate(-70deg)}50%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
-    @keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
-    @media(prefers-reduced-motion:reduce){.branco *{animation:none!important}.branco .run:nth-child(1){transform:translateX(30px)}.branco .run:nth-child(2){transform:translateX(70px)}.branco .run:nth-child(3){transform:translateX(100px)}}`;
+    .fiore .albero{width:78px;height:52px;margin:-8px 0}
+    .brand .fiore .albero{width:32px;height:22px;margin:0;vertical-align:-4px}
+    .albero path{fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .albero .lf,.albero .vola path,.albero .chioma{fill:var(--bg)}
+    .albero .segni{opacity:.45}
+    .albero .suolo{opacity:.35}
+    .albero .cl{transform-box:view-box;animation:vento 7s ease-in-out infinite;animation-delay:var(--d)}
+    .albero .lf{transform-box:fill-box;transform-origin:50% 100%;animation:fremito var(--f) ease-in-out infinite alternate;animation-delay:var(--d)}
+    .albero .vola{transform-box:view-box;animation:vola 9s ease-in infinite}
+    @keyframes vento{0%,100%{transform:rotate(0) skewX(0)}18%{transform:rotate(2.6deg) skewX(-2deg)}30%{transform:rotate(-.8deg) skewX(.5deg)}48%{transform:rotate(3.6deg) skewX(-3deg)}62%{transform:rotate(.6deg)}80%{transform:rotate(1.8deg) skewX(-1deg)}}
+    @keyframes fremito{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+    @keyframes vola{0%,55%{transform:translate(46px,18px) rotate(0);opacity:0}60%{opacity:1}100%{transform:translate(60px,34px) rotate(300deg);opacity:0}}
+    @media(prefers-reduced-motion:reduce){.albero *{animation:none!important}.albero .vola{display:none}}`;
   document.head.append(css);
-  document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = herdSvg; });
+  document.querySelectorAll('.fiore').forEach(el => { el.innerHTML = treeSvg; });
 
   // Cursore a farfalla, sempre visibile: solo con mouse, e non se l'utente preferisce meno movimento
   if (matchMedia('(pointer:fine)').matches) {
