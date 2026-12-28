@@ -10,15 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:max(3vw,24px);align-items:start}
-.ritratto{aspect-ratio:4/5;background:var(--ph);display:grid;place-items:center}
-.ritratto span{font-size:11px;text-transform:uppercase;color:var(--mute)}
-.intro{font-size:clamp(18px,1.6vw,22px);line-height:1.45;letter-spacing:-.005em;max-width:38ch;margin:0 0 clamp(48px,8vh,96px)}
-.cv h3{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:400;margin:0 0 12px}
-.cv dl{display:grid;grid-template-columns:6em 1fr;gap:10px 16px;margin:0 0 40px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
-.cv dt{color:var(--mute)}.cv dd{margin:0}
-.cv .blank{color:var(--mute)}
-@media(max-width:900px){.bio{grid-template-columns:1fr}.ritratto{max-width:360px}}
+h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 clamp(56px,9vh,96px);letter-spacing:-.01em}
+h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
+.intro{display:grid;grid-template-columns:1fr 4fr;gap:16px;margin-bottom:clamp(72px,12vh,140px)}
+.intro p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;letter-spacing:-.005em;max-width:42ch;margin:0}
+.sec{display:grid;grid-template-columns:1fr 4fr;gap:16px;border-top:1px solid var(--line);padding:14px 0 clamp(40px,6vh,64px)}
+.sec h2{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:400;margin:0;line-height:1.25}
+.sec ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sec li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;font-size:13px;line-height:1.45;max-width:52em}
+.sec li>span{color:var(--mute);font-variant-numeric:tabular-nums}
+.sec li em{font-style:normal;color:var(--mute)}
+@media(max-width:900px){.intro,.sec{grid-template-columns:1fr;gap:12px}.sec li{grid-template-columns:5.5em minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -31,29 +33,52 @@
   </nav>
 </header>
 <main>
-  <div class="page">
-    <div class="lbl">Bio</div>
-    <div class="bio">
-      <div class="ritratto"><span>Ritratto</span></div>
-      <div>
-        <p class="intro">Matilde Brioschi è una fotografa italiana. Lavora in Italia e in Europa, e viaggia per progetti di reportage in tutto il mondo. Qui andranno altre due righe su di te: cosa fotografi, cosa cerchi nelle immagini.</p>
-        <div class="cv">
-          <h3>Formazione</h3>
-          <dl><dt>20XX</dt><dd class="blank">Studi: da completare</dd></dl>
-          <h3>Mostre</h3>
-          <dl><dt>2026</dt><dd>Reincanto, con Ben-Zhang, Milano</dd></dl>
-          <h3>Progetti</h3>
-          <dl>
-            <dt>2026</dt><dd>Verdon</dd>
-            <dt>20XX</dt><dd>Orizzonti fertili, Argentina</dd>
-            <dt>20XX</dt><dd>Quarto di luna, moda</dd>
-            <dt>20XX</dt><dd>Marocco</dd>
-          </dl>
-        </div>
-      </div>
-    </div>
+  <h1><i>↳</i>Bio</h1>
+
+  <div class="intro">
+    <div></div>
+    <p>Matilde Brioschi è una fotografa italiana con un background in moda e art direction. Lavora tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e usa la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Si muove tra l’Italia e l’Europa, e viaggia per progetti di reportage in tutto il mondo.</p>
   </div>
-  <p class="note">Anteprima: testo e date sono provvisori. Li sostituisco con quello che mi mandi per la bio.</p>
+
+  <section class="sec">
+    <h2>Mostre</h2>
+    <ul>
+      <li><span>2026</span><div><b>Reincanto</b>, mostra bipersonale con Ben Zhang, Milano <em>— fotografie di luoghi trasfigurati in chiave onirica</em></div></li>
+    </ul>
+  </section>
+  <section class="sec">
+    <h2>Progetti</h2>
+    <ul>
+      <li><span>2025</span><div><b>Orizzonti fertili</b>, Patagonia, Argentina <em>— serie di paesaggio, fotolibro autoprodotto</em></div></li>
+      <li><span>2025</span><div><b>Milky Way</b>, Thailandia, Portogallo, Spagna, Francia, Italia <em>— luoghi e persone 2020–2024, fotolibro autoprodotto</em></div></li>
+      <li><span>2024</span><div><b>Reportage</b>, Chiang Mai, Thailandia <em>— artigianato locale, cultura e progetti educativi in un villaggio</em></div></li>
+    </ul>
+  </section>
+  <section class="sec">
+    <h2>Esperienze</h2>
+    <ul>
+      <li><span>2026 – oggi</span><div>Assistente fotografa per Gianluca Di Ioia, Milano <em>— fotografia d’arte e documentazione di allestimenti</em></div></li>
+      <li><span>2024 – oggi</span><div>Fotografa freelance <em>— ritratto, moda e gioiello</em></div></li>
+      <li><span>2026</span><div>Assistente di galleria, L’Affiche, Milano</div></li>
+      <li><span>2025</span><div>Junior Art Director, Fasten Seatbelt, Milano</div></li>
+    </ul>
+  </section>
+  <section class="sec">
+    <h2>Clienti</h2>
+    <ul>
+      <li><span></span><div>Daniela De Marchi <em>— still life gioielli</em></div></li>
+      <li><span></span><div>Lemì <em>— brand di moda, Milano</em></div></li>
+      <li><span></span><div>Martina Riva, Assessora del Comune di Milano <em>— ritratti</em></div></li>
+    </ul>
+  </section>
+  <section class="sec">
+    <h2>Formazione</h2>
+    <ul>
+      <li><span>2025 – oggi</span><div>CFP Bauer, Milano <em>— Expanded Photography and Visual Cultures</em></div></li>
+      <li><span>2023 – 2024</span><div>Polimoda, Firenze <em>— Master in Creative Direction</em></div></li>
+      <li><span>2020 – 2023</span><div>Politecnico di Milano <em>— Laurea in Fashion Design, design del gioiello e dell’accessorio</em></div></li>
+    </ul>
+  </section>
 </main>
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 <script src="extra.js"></script>
