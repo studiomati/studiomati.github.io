@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,23 +10,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-.expo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:max(3vw,24px);align-items:start}
-.poster{display:block;width:100%;height:auto;position:sticky;top:120px}
-.testo{margin-top:clamp(40px,6vh,72px)}
-.info h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 20px}
-.facts{display:grid;grid-template-columns:5em 1fr;gap:8px 16px;font-size:13px;margin:0 0 28px;max-width:34em}
-.facts dt{color:var(--mute)}.facts dd{margin:0}
-.poem p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;letter-spacing:-.005em;margin:0 0 1.1em}
-.intento{font-size:14px;line-height:1.55;color:var(--mute);max-width:52ch;margin:2em 0 0;padding-top:1.4em;border-top:1px solid var(--line)}
-.go{display:inline-block;margin-top:16px;font-size:11px;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 clamp(56px,9vh,96px);letter-spacing:-.01em}
+h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
+.expo{display:grid;grid-template-columns:1fr 4fr;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.yr{font-size:11px;text-transform:uppercase;color:var(--mute)}
+.cap{font-size:11px;text-transform:uppercase;line-height:1.25}
+.cap b{display:block;font-weight:600}.cap span{color:var(--mute)}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,3fr);gap:max(2.4vw,24px);margin-top:clamp(40px,6vh,64px);align-items:start}
+.poster{display:block;width:100%;height:auto;cursor:zoom-in}
+.poem p{font-size:14px;line-height:1.65;margin:0 0 1.15em;max-width:44ch}
+.intento{font-size:13px;line-height:1.6;color:var(--mute);margin:2.2em 0 0;max-width:44ch}
+.facts{margin:0;font-size:11px;text-transform:uppercase;line-height:1.35}
+.facts div{padding:10px 0;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);margin-bottom:3px}.facts dd{margin:0}
+.go{display:inline-block;margin-top:20px;font-size:11px;text-transform:uppercase;color:var(--ink)}
 .go:hover{color:var(--mute)}
-.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(1.2vw,12px);margin-top:max(4vw,40px)}
-.views img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--ph)}
-.views img:first-of-type{grid-column:1/-1;aspect-ratio:auto}
-.views .lbl{grid-column:1/-1}
-.past{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line)}
-.past div{display:grid;grid-template-columns:1fr 2fr 2fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
-@media(max-width:900px){.expo{grid-template-columns:1fr}.poster{position:static;max-width:420px}.views{grid-template-columns:repeat(2,minmax(0,1fr))}.past div{grid-template-columns:1fr 2fr}}
+.views{margin-top:clamp(72px,12vh,140px)}
+.views .lbl{margin-bottom:14px}
+.row{display:flex;gap:max(1vw,10px);align-items:flex-start}
+.row button{flex:var(--r) 1 0;display:block;padding:0;background:var(--ph);cursor:zoom-in}
+.row img{display:block;width:100%;height:auto}
+.lb{position:fixed;inset:0;z-index:10;background:#0e0e0e;display:none;place-items:center;padding:56px max(2vw,16px)}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
+.lb button{position:absolute;top:16px;right:max(2vw,16px);color:#f2f2f2;font-size:11px;text-transform:uppercase;min-height:44px}
+body.lock{overflow:hidden}
+@media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts{grid-column:1/-1}}
+@media(max-width:900px){.expo{grid-template-columns:1fr}.body{grid-template-columns:1fr}.poster{max-width:420px}.row{flex-wrap:wrap}.row button{flex:1 1 calc(50% - 10px)}.row button.v{flex:0 1 calc(50% - 5px)}}
 </style>
 </head>
 <body>
@@ -39,52 +50,63 @@
   </nav>
 </header>
 <main>
-  <div class="page">
-    <div class="lbl">Mostre</div>
+  <h1><i>↳</i>Mostre</h1>
+
+  <article class="expo">
+    <div class="yr">2026</div>
     <div>
-      <article class="expo">
-        <img class="poster" src="foto/reincanto-allestimento/locandina.jpg" alt="Locandina della mostra Reincanto" width="1414" height="2000">
+      <div class="cap"><b>Reincanto</b><span>Milano, 22.09.2026</span></div>
+
+      <div class="body">
+        <img class="poster" src="foto/reincanto-allestimento/locandina.jpg" alt="Locandina della mostra Reincanto" width="1414" height="2000" data-src="foto/reincanto-allestimento/locandina.jpg" data-finder="Locandina">
         <div>
-        <div class="info">
-          <h2>Reincanto</h2>
-          <dl class="facts">
-            <dt>Luogo</dt><dd>Via Torricelli 9, Milano</dd>
-            <dt>Data</dt><dd>22 settembre 2026, dalle 18:00</dd>
-            <dt>Con</dt><dd>Ben-Zhang, installazione delle gocce d’acqua</dd>
-            <dt>Opere</dt><dd>Stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca</dd>
-          </dl>
-          <a class="go" href="progetto.html?p=reincanto">Vedi le stampe della mostra →</a>
-        </div>
-        <div class="testo">
           <div class="poem">
-            <p>Il reincanto è una bambina a bocca aperta<br>con gli occhi colmi di meraviglia.</p>
-            <p>È una donna che corteggia il silenzio.</p>
-            <p>È un’anziana signora che dipinge la neve.</p>
-            <p>Il reincanto è cogliere il respiro<br>di quel che è intorno a noi:<br>quando si ascolta, ogni luogo inizia a parlare.</p>
-            <p>La terra palpita, dipinge e ha infinite forme,<br>come i disegni tracciati dal fiume che scorre.</p>
-            <p>La foresta è cosciente, cantano i frutti<br>sopra agli alberi, mormora il fogliame<br>e bisbigliano le rocce.</p>
-            <p>La pietra è viva, trabocca di storie da raccontare.</p>
-            <p>È in questa consapevolezza che il respiro<br>della terra si rivela.</p>
+          <p>Il reincanto è una bambina a bocca aperta<br>con gli occhi colmi di meraviglia.</p>
+          <p>È una donna che corteggia il silenzio.</p>
+          <p>È un’anziana signora che dipinge la neve.</p>
+          <p>Il reincanto è cogliere il respiro<br>di quel che è intorno a noi:<br>quando si ascolta, ogni luogo inizia a parlare.</p>
+          <p>La terra palpita, dipinge e ha infinite forme,<br>come i disegni tracciati dal fiume che scorre.</p>
+          <p>La foresta è cosciente, cantano i frutti<br>sopra agli alberi, mormora il fogliame<br>e bisbigliano le rocce.</p>
+          <p>La pietra è viva, trabocca di storie da raccontare.</p>
+          <p>È in questa consapevolezza che il respiro<br>della terra si rivela.</p>
           </div>
           <p class="intento">Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.</p>
         </div>
+        <div>
+          <dl class="facts">
+            <div><dt>Luogo</dt><dd>Via Torricelli 9, Milano</dd></div>
+            <div><dt>Data</dt><dd>22 settembre 2026, dalle 18:00</dd></div>
+            <div><dt>Con</dt><dd>Ben-Zhang, installazione delle gocce d’acqua</dd></div>
+            <div><dt>Opere</dt><dd>Stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca</dd></div>
+          </dl>
+          <a class="go" href="progetto.html?p=reincanto">Vedi le stampe →</a>
         </div>
-      </article>
+      </div>
+
       <div class="views">
         <div class="lbl">Allestimento</div>
-        <img src="foto/reincanto-allestimento/02.jpg" alt="Reincanto, allestimento" loading="lazy">
-        <img src="foto/reincanto-allestimento/04.jpg" alt="Reincanto, allestimento" loading="lazy">
-        <img src="foto/reincanto-allestimento/05.jpg" alt="Reincanto, inaugurazione" loading="lazy">
-        <img src="foto/reincanto-allestimento/03.jpg" alt="Reincanto, allestimento" loading="lazy">
-        <img src="foto/reincanto-allestimento/01.jpg" alt="Reincanto, dettaglio" loading="lazy">
+        <div class="row">
+        <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/02.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/02-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
+        <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/04.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/04-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
+        <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/05.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/05-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
+        <button type="button" style="--r:1.558" data-src="foto/reincanto-allestimento/03.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/03-s.jpg" alt="Reincanto, allestimento" width="2000" height="1284" loading="lazy"></button>
+        <button type="button" class="v" style="--r:0.666" data-src="foto/reincanto-allestimento/01.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/01-s.jpg" alt="Reincanto, allestimento" width="1333" height="2000" loading="lazy"></button>
+        </div>
       </div>
-      <div class="past">
-        <div><span>Prossime mostre</span><span>Qui compariranno le mostre future</span><span></span></div>
-      </div>
-      <p class="note">Anteprima: testo e informazioni dal manifesto della mostra. La locandina qui è quella che mi hai mandato in chat.</p>
     </div>
-  </div>
+  </article>
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto a schermo intero"><img id="lbImg" alt=""><button id="lbClose" type="button">Chiudi ×</button></div>
+<script>
+{
+  const lb = document.getElementById('lb'), im = document.getElementById('lbImg');
+  const close = () => { lb.classList.remove('on'); document.body.classList.remove('lock'); };
+  document.querySelectorAll('[data-src]').forEach(el => el.addEventListener('click', () => { im.src = el.dataset.src; lb.classList.add('on'); document.body.classList.add('lock'); document.getElementById('lbClose').focus(); }));
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+</script>
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 <script src="extra.js"></script>
 </body>
