@@ -1,0 +1,14 @@
+/* Prova: corsivo con grazie per titoli e nomi, loto come firma in fondo */
+h1{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,4.2vw,60px);letter-spacing:-.01em;line-height:1}
+h1 i{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:16px;vertical-align:.5em}
+.card .cap b,.row .cap b,.expo .cap b,.head .title b,#next .title b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.card .cap b{font-size:19px;line-height:1.15;margin-bottom:2px}
+.head .title b{font-size:30px;line-height:1.05;margin-bottom:4px}
+#next .title b{font-size:22px}
+.expo .cap b{font-size:30px;line-height:1.05;margin-bottom:4px}
+.poem p{font-family:"Instrument Serif",Georgia,serif;font-size:19px;line-height:1.4}
+.mail{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+footer{align-items:center}
+footer .fiore.piede{display:block;line-height:0;color:var(--mute)}
+footer .fiore.piede svg{width:26px;height:16px}
+@media(max-width:600px){footer .fiore.piede{order:3;width:100%}}
