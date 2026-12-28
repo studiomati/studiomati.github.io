@@ -10,13 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-.expo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:max(2vw,20px);align-items:start}
-.poster{aspect-ratio:2/3;background:var(--ph);display:grid;place-items:center}
-.poster span{font-size:11px;text-transform:uppercase;color:var(--mute)}
+.expo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:max(3vw,24px);align-items:start}
 .info h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 20px}
-.facts{display:grid;grid-template-columns:7em 1fr;gap:8px 16px;font-size:13px;margin:0 0 28px}
+.facts{display:grid;grid-template-columns:5em 1fr;gap:8px 16px;font-size:13px;margin:0 0 28px;max-width:34em}
 .facts dt{color:var(--mute)}.facts dd{margin:0}
-.info p{font-size:15px;line-height:1.55;max-width:56ch;margin:0 0 12px}
+.poem p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;letter-spacing:-.005em;margin:0 0 1.1em}
+.intento{font-size:14px;line-height:1.55;color:var(--mute);max-width:52ch;margin:2em 0 0;padding-top:1.4em;border-top:1px solid var(--line)}
 .go{display:inline-block;margin-top:16px;font-size:11px;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
 .go:hover{color:var(--mute)}
 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(1.2vw,12px);margin-top:max(4vw,40px)}
@@ -42,16 +41,28 @@
     <div class="lbl">Mostre</div>
     <div>
       <article class="expo">
-        <div class="poster" data-finder="Locandina"><span>Locandina</span></div>
         <div class="info">
           <h2>Reincanto</h2>
           <dl class="facts">
-            <dt>Luogo</dt><dd>da completare</dd>
-            <dt>Date</dt><dd>da completare</dd>
+            <dt>Luogo</dt><dd>Milano</dd>
+            <dt>Data</dt><dd>22 settembre 2026</dd>
             <dt>Tipo</dt><dd>Mostra personale</dd>
+            <dt>Opere</dt><dd>Stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca</dd>
           </dl>
-          <p>Qui va il testo della mostra: da dove nasce il progetto, cosa racconta, come è stato allestito. Bastano poche righe, il testo vero lo inseriamo quando me lo mandi.</p>
           <a class="go" href="progetto.html?p=reincanto">Vedi le stampe della mostra →</a>
+        </div>
+        <div class="testo">
+          <div class="poem">
+            <p>Il reincanto è una bambina a bocca aperta<br>con gli occhi colmi di meraviglia.</p>
+            <p>È una donna che corteggia il silenzio.</p>
+            <p>È un’anziana signora che dipinge la neve.</p>
+            <p>Il reincanto è cogliere il respiro<br>di quel che è intorno a noi:<br>quando si ascolta, ogni luogo inizia a parlare.</p>
+            <p>La terra palpita, dipinge e ha infinite forme,<br>come i disegni tracciati dal fiume che scorre.</p>
+            <p>La foresta è cosciente, cantano i frutti<br>sopra agli alberi, mormora il fogliame<br>e bisbigliano le rocce.</p>
+            <p>La pietra è viva, trabocca di storie da raccontare.</p>
+            <p>È in questa consapevolezza che il respiro<br>della terra si rivela.</p>
+          </div>
+          <p class="intento">Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.</p>
         </div>
       </article>
       <div class="views">
@@ -65,7 +76,7 @@
       <div class="past">
         <div><span>Prossime mostre</span><span>Qui compariranno le mostre future</span><span></span></div>
       </div>
-      <p class="note">Anteprima: mancano locandina, luogo, date e testo. Le stampe della serie sono nel progetto Reincanto in Lavori.</p>
+      <p class="note">Anteprima: testo e informazioni dal manifesto della mostra. Manca solo la locandina.</p>
     </div>
   </div>
 </main>
