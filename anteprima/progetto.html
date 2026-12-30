@@ -46,13 +46,12 @@ main{padding:0 max(2vw,16px) 64px}
 .title{font-size:11.5px;line-height:1.28}
 .title b{display:block;font-weight:600}
 .title span{color:var(--mute)}
-.photos{display:grid;gap:clamp(64px,12vh,160px);justify-items:center}
+.photos{display:grid;row-gap:clamp(56px,10vh,120px)}
+.riga{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;align-items:end}
+.riga figure{margin:0}
+.riga figcaption{font-size:11px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
 .ph{background:var(--ph);width:100%}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.h{max-width:1100px}
-.v{max-width:640px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(1.2vw,12px);width:100%;max-width:1100px}
-
 .num{font-size:11px;color:var(--mute);text-align:right;margin-top:8px;width:100%;max-width:inherit}
 .next{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:clamp(96px,16vh,200px);padding-top:16px;border-top:1px solid var(--ph);font-size:11px;text-transform:uppercase}
 .next b{font-weight:600}
@@ -88,6 +87,7 @@ body.lock{overflow:hidden}
 @media(pointer:fine){html.bf,html.bf *{cursor:none}}
 @media(prefers-reduced-motion:reduce){.finder{transition:none}.finder .w{animation:none;transform:scaleX(.85)}}
 @media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:end;justify-content:flex-end;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
+@media(max-width:700px){.riga{column-gap:10px}.riga figure{grid-column:1/-1!important}.photos{row-gap:40px}}
 </style>
 </head>
 <body>
@@ -134,14 +134,25 @@ body.lock{overflow:hidden}
   $('next').href = `progetto.html?p=${nx.k}`;
   $('next').innerHTML = `<span>Progetto successivo</span><div class="title" style="text-align:right"><b>${nx.t} →</b><span>${nx.sub}</span></div>`;
 
-  // impaginazione: le verticali vanno a coppie, alternate a foto singole
+  // impaginazione: griglia a 12 colonne, righe che si alternano con un ritmo fisso
   const src = n => `foto/${p.dir}/${n}.jpg`;
-  const ph = (f, i) => `<button class="ph ${f[1] > f[2] ? 'h' : 'v'}" data-i="${i}" data-finder="Apri" aria-label="Apri foto ${i+1} a schermo intero" style="aspect-ratio:${f[1]}/${f[2]}"><img src="${src(f[0])}" alt="${p.t}, foto ${i+1}" loading="${i < 2 ? 'eager' : 'lazy'}" width="${f[1]}" height="${f[2]}"></button>`;
-  let html = '', lastPair = false;
-  for (let i = 0; i < p.ph.length; i++) {
-    const f = p.ph[i], g = p.ph[i+1], vert = x => x && x[2] > x[1];
-    if (vert(f) && vert(g) && !lastPair) { html += `<div class="pair">${ph(f,i)}${ph(g,i+1)}</div>`; i++; lastPair = true; }
-    else { html += ph(f, i); lastPair = false; }
+  const N = p.ph.length, pad = n => String(n).padStart(2, '0');
+  const ph = (i, col) => { const f = p.ph[i]; return `<figure style="grid-column:${col}"><button class="ph" data-i="${i}" data-finder="Apri" aria-label="Apri foto ${i+1} a schermo intero" style="aspect-ratio:${f[1]}/${f[2]}"><img src="${src(f[0])}" alt="${p.t}, foto ${i+1}" loading="${i < 3 ? 'eager' : 'lazy'}" width="${f[1]}" height="${f[2]}"></button><figcaption>${pad(i+1)} / ${pad(N)}</figcaption></figure>`; };
+  const vert = i => i < N && p.ph[i][2] > p.ph[i][1];
+  const oriz = i => i < N && !vert(i);
+  let html = '', i = 0, h = 0, v = 0;
+  while (i < N) {
+    let row;
+    if (vert(i)) {
+      const m = v++ % 4;
+      if ((m === 0 || m === 2) && vert(i+1)) { row = m === 0 ? ph(i,'1/7') + ph(i+1,'7/13') : ph(i,'2/6') + ph(i+1,'8/12'); i += 2; }
+      else { row = ph(i, m === 3 ? '8/13' : '5/10'); i += 1; }
+    } else {
+      const m = h++ % 4;
+      if ((m === 1 || m === 3) && oriz(i+1)) { row = ph(i,'1/7') + ph(i+1,'7/13'); i += 2; }
+      else { row = ph(i, m === 0 ? '2/12' : m === 2 ? '5/13' : '1/9'); i += 1; }
+    }
+    html += `<div class="riga">${row}</div>`;
   }
   $('photos').innerHTML = html;
 
