@@ -104,8 +104,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .apertura{font-size:12.5px;font-weight:500}
 .apertura .foto{position:relative;height:min(62.5vw,100vh);height:min(62.5vw,100svh);overflow:hidden}
 .apertura .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 25%}
-.apertura .voci{position:absolute;inset:0;font-size:13.5px;font-weight:500;color:#f3eee9;pointer-events:none}
-.apertura .v{position:absolute;color:#f3eee9;text-decoration:none;pointer-events:auto;line-height:1.2}
+.apertura .voci{position:absolute;inset:0;font-size:13.5px;font-weight:500;color:var(--voce,#f3eee9);pointer-events:none}
+.apertura .v{position:absolute;color:var(--voce,#f3eee9);text-decoration:none;pointer-events:auto;line-height:1.2}
 .apertura .v a{color:inherit;text-decoration:none}
 .apertura .v b{font-weight:500}.apertura .tc span{opacity:.6}
 .apertura .lang a:not(.on){opacity:.6}
@@ -125,7 +125,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 <body>
 <section class="apertura" aria-label="studiomati, Matilde Brioschi">
   <div class="foto">
-    <img src="foto/quarto-di-luna/16.jpg" alt="Primo piano della modella, dalla serie Quarto di luna" fetchpriority="high">
+    <img id="copertina" src="foto/quarto-di-luna/16.jpg" alt="Primo piano della modella, dalla serie Quarto di luna" fetchpriority="high">
     <div class="voci">
       <a class="v tl" href="index.html">studiomati</a>
       <span class="v tc"><b>Matilde Brioschi</b> <span>Fotografa</span></span>
@@ -230,5 +230,48 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 }
 </script>
 <script src="extra.js"></script>
+<script>
+/* foto di apertura: cambia ogni volta che scendi oltre la foto e poi risali */
+(function(){
+  const foto=[
+    ['quarto-di-luna/16','55% 25%',0,'Primo piano della modella, dalla serie Quarto di luna'],
+    ['reincanto/05','50% 50%',0,'Mucca al pascolo di notte, da Reincanto'],
+    ['orizzonti-fertili/06','50% 50%',0,'Montagne rosse, da Orizzonti fertili'],
+    ['taya/04','50% 40%',0,'Ben Zhang nel suo studio'],
+    ['reincanto/09','50% 50%',1,'Tetto di un tempio, da Reincanto'],
+    ['quarto-di-luna/09','50% 50%',0,'La modella sdraiata, dalla serie Quarto di luna'],
+    ['orizzonti-fertili/19','50% 50%',1,'Prato rosso e montagne, da Orizzonti fertili'],
+    ['reincanto/14','50% 50%',0,'Gabbiano nel cielo blu, da Reincanto']
+  ];
+  const img=document.getElementById('copertina'), box=img.closest('.apertura');
+  let i=0, uscita=false;
+  const pre=n=>{const im=new Image();im.src='foto/'+foto[n][0]+'.jpg'};
+  const metti=n=>{const f=foto[n];img.src='foto/'+f[0]+'.jpg';img.style.objectPosition=f[1];img.alt=f[3];box.style.setProperty('--voce',f[2]?'#111':'#f3eee9');box.classList.toggle('chiara',!!f[2])};
+  /* ogni scritta diventa bianca o nera a seconda della parte di foto che ha sotto */
+  function tinte(){
+    try{
+      const W=96,H=Math.round(96*img.naturalHeight/img.naturalWidth); if(!H)return;
+      const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+      g.drawImage(img,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
+      const r=img.getBoundingClientRect(), sc=Math.max(r.width/W,r.height/H), dw=W*sc, dh=H*sc;
+      const [px,py]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+      const ox=(r.width-dw)*px, oy=(r.height-dh)*py;
+      box.querySelectorAll('.v').forEach(v=>{
+        const b=v.getBoundingClientRect();let t=0,n=0;
+        const x0=Math.max(0,Math.floor((b.left-r.left-ox-8)/sc)),x1=Math.min(W-1,Math.ceil((b.right-r.left-ox+8)/sc));
+        const y0=Math.max(0,Math.floor((b.top-r.top-oy-6)/sc)),y1=Math.min(H-1,Math.ceil((b.bottom-r.top-oy+6)/sc));
+        for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=(y*W+x)*4;t+=(.2126*d[k]+.7152*d[k+1]+.0722*d[k+2])/255;n++}
+        v.style.color=n&&t/n>.55?'#111':'#f3eee9';
+      });
+    }catch(e){box.querySelectorAll('.v').forEach(v=>v.style.color='')}
+  }
+  img.addEventListener('load',tinte); addEventListener('resize',tinte);
+  metti(0); pre(1); if(img.complete)tinte();
+  new IntersectionObserver(es=>{es.forEach(e=>{
+    if(!e.isIntersecting){ if(!uscita){uscita=true;i=(i+1)%foto.length;metti(i);pre((i+1)%foto.length)} }
+    else uscita=false;
+  })},{threshold:0}).observe(img.closest('.foto'));
+})();
+</script>
 </body>
 </html>
