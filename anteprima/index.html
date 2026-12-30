@@ -110,6 +110,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(prefers-reduced-motion:reduce){.finder{transition:none}.finder .w{animation:none;transform:scaleX(.85)}}
 
 @media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:end;justify-content:flex-end;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
+.taglia{position:fixed;left:max(2vw,16px);bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:7;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.92);color:#111;font-size:13px;border-radius:4px}
+.taglia input{width:min(220px,40vw);accent-color:#ff2a1f}
+.taglia output{min-width:3em;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -127,6 +130,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <img src="foto/reincanto/05.jpg" alt="Mucche al pascolo su un prato blu scuro che sembra lo spazio, dalla serie Reincanto" fetchpriority="high">
     <div class="nome" aria-hidden="true"><span id="nome">STUDIOMATI</span></div>
   </a>
+  <label class="taglia">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label>
   <h1><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
     <div class="view">View
@@ -215,8 +219,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   // il nome occupa tutta la larghezza della foto
   {
     const n = document.getElementById('nome'), h = n.closest('.hero');
-    const fit = () => { n.style.fontSize = '100px'; n.style.fontSize = (100 * (h.clientWidth * (innerWidth > 900 ? .46 : .78)) / n.getBoundingClientRect().width) + 'px'; };
+    // dimensione scelta da Matilde con il cursore (in % della larghezza della foto)
+    let quota = parseFloat(localStorage.getItem('studiomati-titolo')) || 46;
+    const fit = () => { const q = innerWidth > 900 ? quota / 100 : Math.min(.92, quota / 100 * 1.7); n.style.fontSize = '100px'; n.style.fontSize = (100 * (h.clientWidth * q) / n.getBoundingClientRect().width) + 'px'; };
     fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+    const r = document.getElementById('titolo'), o = document.getElementById('titolo-v');
+    r.value = quota; o.textContent = Math.round(quota) + '%';
+    r.addEventListener('input', () => { quota = +r.value; o.textContent = quota + '%'; try { localStorage.setItem('studiomati-titolo', quota); } catch {} fit(); });
   }
 </script>
 <script src="extra.js"></script>
