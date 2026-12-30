@@ -98,29 +98,36 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .apertura{font-size:12.5px;font-weight:500}
 .apertura .foto{position:relative;aspect-ratio:1.6/1;overflow:hidden}
 .apertura .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 38%}
-.apertura .riga{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 3fr 4fr;align-items:center;padding:0 max(1.4vw,14px);color:#f3eee9}
-.apertura .riga a,.apertura .riga b,.apertura .riga nav a{color:#f3eee9;font-weight:600;text-decoration:none}
-.apertura .nome{display:flex;gap:clamp(16px,2.4vw,36px)}
-.apertura .nome span{opacity:.55}
-.apertura nav{display:flex;justify-content:flex-end;gap:clamp(18px,4vw,64px)}
-.apertura nav a{opacity:.62}.apertura nav a[aria-current],.apertura nav a:hover{opacity:1}
-.apertura .lang{display:flex;gap:4px;opacity:.6}.apertura .lang a{opacity:1}
+.apertura .voci{position:absolute;inset:0;font-size:13.5px;font-weight:500;color:#f3eee9;pointer-events:none}
+.apertura .v{position:absolute;color:#f3eee9;text-decoration:none;pointer-events:auto;line-height:1.2}
+.apertura .v a{color:inherit;text-decoration:none}
+.apertura .v b{font-weight:500}.apertura .tc span{opacity:.6}
+.apertura .lang a:not(.on){opacity:.6}
+.apertura a.v:hover,.apertura .v a:hover{opacity:.6}
+.apertura .tl{top:18px;left:20px}.apertura .tc{top:18px;left:50%;transform:translateX(-50%);white-space:nowrap}.apertura .tr{top:18px;right:20px}
+.apertura .ml{top:50%;left:20px;transform:translateY(-50%)}.apertura .mr{top:50%;right:20px;transform:translateY(-50%)}
+.apertura .bl{bottom:18px;left:20px}.apertura .br{bottom:18px;right:20px}
+@media(max-width:900px){.apertura .voci{font-size:12.5px}.apertura .tl,.apertura .tc,.apertura .tr{top:14px}.apertura .tl,.apertura .ml,.apertura .bl{left:14px}.apertura .tr,.apertura .mr,.apertura .br{right:14px}.apertura .bl,.apertura .br{bottom:14px}}
 .apertura .viola{background:#d59bf5;color:#1d1620;min-height:30vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
 .apertura .viola p{margin:0;max-width:1180px;font-size:12.5px;line-height:1.45;font-weight:500}
 .apertura .link{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .apertura .link a,.apertura .link span{font-weight:600}.apertura .link a:hover{opacity:.6}
 #lavori{margin-top:clamp(56px,9vh,110px)}
-@media(max-width:900px){.apertura .foto{aspect-ratio:auto;height:60svh}.apertura .foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}.apertura .riga{z-index:1}.apertura nav a{opacity:.8}.apertura .riga{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;top:auto;bottom:16px;transform:none}.apertura .nome{gap:12px}.apertura nav{width:100%;display:flex;justify-content:space-between;gap:10px}.apertura .lang{margin:0}}
+@media(max-width:900px){.apertura .foto{aspect-ratio:auto;height:60svh}}
 </style>
 </head>
 <body>
 <section class="apertura" aria-label="studiomati, Matilde Brioschi">
   <div class="foto">
     <img src="foto/quarto-di-luna/16.jpg" alt="Primo piano della modella, dalla serie Quarto di luna" fetchpriority="high">
-    <div class="riga">
-      <a class="sigla" href="index.html">studiomati</a>
-      <span class="nome"><b>Matilde Brioschi</b><span>Fotografa</span></span>
-      <nav aria-label="Menu"><a href="#lavori" aria-current="page">Lavori</a><a href="mostre.html">Mostre</a><a href="bio.html">Bio</a><a href="contatti.html">Contatti</a><span class="lang"><a class="on" href="#">IT</a>/<a href="#">EN</a></span></nav>
+    <div class="voci">
+      <a class="v tl" href="index.html">studiomati</a>
+      <span class="v tc"><b>Matilde Brioschi</b> <span>Fotografa</span></span>
+      <span class="v tr lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
+      <a class="v ml" href="#lavori" aria-current="page">Lavori</a>
+      <a class="v mr" href="mostre.html">Mostre</a>
+      <a class="v bl" href="bio.html">Bio</a>
+      <a class="v br" href="contatti.html">Contatti</a>
     </div>
   </div>
   <div class="viola">
