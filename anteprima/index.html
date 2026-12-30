@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* anteprima: apri sempre dentro la finestra del browser finto, su computer */
 (function(){var inCornice=false;try{inCornice=!!(window.parent!==window&&window.parent.document.getElementById('sito'))}catch(e){}
-if(!inCornice&&innerWidth>900&&!/[?&]senza-cornice/.test(location.search)&&sessionStorage.getItem('senza-cornice')!=='1'){location.replace('online.html'+location.hash)}
+if(!inCornice&&innerWidth>900&&!/[?&]senza-cornice/.test(location.search)&&sessionStorage.getItem('senza-cornice')!=='1'){location.replace('online.html?v='+Date.now()+location.hash)}
 if(/[?&]senza-cornice/.test(location.search))sessionStorage.setItem('senza-cornice','1')})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -117,7 +117,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .apertura .alto .v{position:static;transform:none}
 .apertura .alto .tr{justify-self:end}
 @media(max-width:900px){.apertura .alto{top:14px;left:14px;right:14px}.apertura .marchio{font-size:clamp(22px,6.4vw,34px)!important}}
-.apertura .marchio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;color:#f3eee9;font-size:clamp(34px,4.6vw,76px);font-weight:500;letter-spacing:.02em;line-height:1;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+@font-face{font-family:"M Fraunces";src:url(font/fraunces.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"M Fredoka";src:url(font/fredoka.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"M Bagel";src:url(font/bagel.woff2) format("woff2");font-weight:400;font-display:swap}
+.apertura .marchio{position:absolute;left:var(--mx,50%);top:var(--my,50%);transform:translate(-50%,-50%);margin:0;color:#f3eee9;font-size:calc(clamp(34px,4.6vw,76px) * var(--ms,1.2));line-height:1;text-transform:uppercase;pointer-events:none;white-space:nowrap;user-select:none;font-family:"M Fraunces",serif;font-weight:800;letter-spacing:-.01em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.apertura .marchio.f-fredoka{font-family:"M Fredoka",sans-serif;font-weight:600;letter-spacing:.01em;font-variation-settings:normal}
+.apertura .marchio.f-bagel{font-family:"M Bagel",sans-serif;font-weight:400;letter-spacing:.01em;font-variation-settings:normal}
+.apertura.sposto .marchio{pointer-events:auto;cursor:move;outline:1.5px dashed rgba(255,255,255,.8);outline-offset:10px}
+.sposta-m{position:fixed;right:max(2vw,16px);bottom:108px;z-index:15;font-size:13px;background:#111;color:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.barra-m{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:16;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fff;color:#111;padding:10px 12px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);font-size:13px;max-width:calc(100vw - 24px)}
+.barra-m.on{display:flex}
+.barra-m button{padding:7px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:13px}
+.barra-m button.on{background:#111;color:#fff;border-color:#111}
+.barra-m .f1{font-family:"M Fraunces";font-weight:800}.barra-m .f2{font-family:"M Fredoka";font-weight:600}.barra-m .f3{font-family:"M Bagel"}
+.barra-m input{width:110px}
 @media(max-width:900px){.apertura .voci{font-size:12.5px}.apertura .tl,.apertura .tc,.apertura .tr{top:14px}.apertura .tl,.apertura .ml,.apertura .bl{left:14px}.apertura .tr,.apertura .mr,.apertura .br{right:14px}.apertura .bl,.apertura .br{bottom:14px}}
 .viola{background:#e8b3bb;color:#2b1117;height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
 .viola p{margin:0;max-width:1180px;font-size:12.5px;line-height:1.45;font-weight:500}
@@ -158,6 +171,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   <div class="grid" id="grid"></div>
   <div class="list" id="list"></div>
   <p class="note">Anteprima: alcuni anni sono provvisori.</p>
+  <button class="sposta-m" id="sposta-m" type="button">✥ Sposta STUDIOMATI</button>
+  <div class="barra-m" id="barra-m"><span>Trascina la scritta. Font:</span><button class="f1" data-f="">Studiomati</button><button class="f2" data-f="fredoka">Studiomati</button><button class="f3" data-f="bagel">Studiomati</button><label>Grandezza <input id="ms" type="range" min="0.6" max="2.4" step="0.05"></label><button id="m-centro">Rimetti al centro</button><button id="m-copia">Copia posizione</button><button id="m-fatto" class="on">Fatto</button></div>
   <a class="vedi-online" href="online.html" onclick="sessionStorage.removeItem('senza-cornice')">▭ Vedi come online</a>
   <button class="edit" id="edit" type="button">✥ Sposta le foto nei riquadri</button>
   <div class="editbar" id="editbar" hidden>
@@ -266,6 +281,30 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   }
   img.addEventListener('load',tinte); addEventListener('resize',tinte);
   metti(0); if(img.complete)tinte();
+})();
+</script>
+<script>
+/* STUDIOMATI al centro: si può spostare, cambiare font e grandezza (salvato in questo browser) */
+(function(){
+  const m=document.querySelector('.apertura .marchio'), box=document.querySelector('.apertura'), foto=box.querySelector('.foto');
+  const btn=document.getElementById('sposta-m'), bar=document.getElementById('barra-m'), ms=document.getElementById('ms');
+  const KEY='studiomati-marchio';
+  let st=Object.assign({x:50,y:50,s:1.2,f:''},JSON.parse(localStorage.getItem(KEY)||'{}'));
+  function applica(){foto.style.setProperty('--mx',st.x+'%');foto.style.setProperty('--my',st.y+'%');foto.style.setProperty('--ms',st.s);
+    m.classList.remove('f-fredoka','f-bagel');if(st.f)m.classList.add('f-'+st.f);ms.value=st.s;
+    bar.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===st.f));}
+  const salva=()=>localStorage.setItem(KEY,JSON.stringify(st));
+  applica();
+  btn.onclick=()=>{box.classList.add('sposto');bar.classList.add('on');btn.style.display='none';box.scrollIntoView({behavior:'smooth'})};
+  document.getElementById('m-fatto').onclick=()=>{box.classList.remove('sposto');bar.classList.remove('on');btn.style.display=''};
+  document.getElementById('m-centro').onclick=()=>{st.x=50;st.y=50;applica();salva()};
+  bar.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;applica();salva()});
+  ms.oninput=()=>{st.s=+ms.value;applica();salva()};
+  document.getElementById('m-copia').onclick=async e=>{const t='STUDIOMATI: '+JSON.stringify(st);try{await navigator.clipboard.writeText(t);e.target.textContent='Copiato ✓'}catch(_){prompt('Copia questo testo e mandamelo:',t)}setTimeout(()=>e.target.textContent='Copia posizione',1600)};
+  let drag=null;
+  m.addEventListener('pointerdown',e=>{if(!box.classList.contains('sposto'))return;e.preventDefault();m.setPointerCapture(e.pointerId);const r=foto.getBoundingClientRect();drag={r,dx:e.clientX-(r.left+r.width*st.x/100),dy:e.clientY-(r.top+r.height*st.y/100)}});
+  m.addEventListener('pointermove',e=>{if(!drag)return;const r=drag.r;st.x=Math.max(0,Math.min(100,(e.clientX-drag.dx-r.left)/r.width*100));st.y=Math.max(0,Math.min(100,(e.clientY-drag.dy-r.top)/r.height*100));st.x=Math.round(st.x*10)/10;st.y=Math.round(st.y*10)/10;applica()});
+  const fine=()=>{if(drag){drag=null;salva()}};m.addEventListener('pointerup',fine);m.addEventListener('pointercancel',fine);
 })();
 </script>
 </body>
