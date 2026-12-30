@@ -114,10 +114,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .apertura .ml{top:50%;left:20px;transform:translateY(-50%)}.apertura .mr{top:50%;right:20px;transform:translateY(-50%)}
 .apertura .bl{bottom:18px;left:20px}.apertura .br{bottom:18px;right:20px}
 @media(max-width:900px){.apertura .voci{font-size:12.5px}.apertura .tl,.apertura .tc,.apertura .tr{top:14px}.apertura .tl,.apertura .ml,.apertura .bl{left:14px}.apertura .tr,.apertura .mr,.apertura .br{right:14px}.apertura .bl,.apertura .br{bottom:14px}}
-.apertura .viola{background:#d59bf5;color:#1d1620;min-height:30vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
-.apertura .viola p{margin:0;max-width:1180px;font-size:12.5px;line-height:1.45;font-weight:500}
-.apertura .link{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.apertura .link a,.apertura .link span{font-weight:600}.apertura .link a:hover{opacity:.6}
+.viola{margin-top:clamp(80px,14vh,160px);background:#d59bf5;color:#1d1620;min-height:30vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
+.viola p{margin:0;max-width:1180px;font-size:12.5px;line-height:1.45;font-weight:500}
+.viola .link{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.viola .link a,.viola .link span{font-weight:600}.viola .link a:hover{opacity:.6}
 #lavori{margin-top:clamp(56px,9vh,110px)}
 @media(max-width:900px){.apertura .foto{aspect-ratio:auto;height:60svh}}
 </style>
@@ -135,10 +135,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
       <a class="v bl" href="bio.html">Bio</a>
       <a class="v br" href="contatti.html">Contatti</a>
     </div>
-  </div>
-  <div class="viola">
-    <p>Sono una fotografa italiana con un background in moda e art direction. Lavoro tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e uso la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Mi muovo tra l’Italia e l’Europa, e viaggio per progetti di reportage in tutto il mondo.</p>
-    <div class="link"><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a><a href="mailto:matildebrioschi@gmail.com">matildebrioschi@gmail.com</a><span>Disponibile in Italia, in Europa e nel mondo</span><a href="contatti.html">Contatti</a></div>
   </div>
 </section>
 
@@ -164,6 +160,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <button type="button" id="editdone">Fine</button>
   </div>
 </main>
+
+<section class="viola" aria-label="Chi sono e contatti">
+    <p>Sono una fotografa italiana con un background in moda e art direction. Lavoro tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e uso la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Mi muovo tra l’Italia e l’Europa, e viaggio per progetti di reportage in tutto il mondo.</p>
+    <div class="link"><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a><a href="mailto:matildebrioschi@gmail.com">matildebrioschi@gmail.com</a><span>Disponibile in Italia, in Europa e nel mondo</span><a href="contatti.html">Contatti</a></div>
+  </section>
 
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 
@@ -231,17 +232,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 </script>
 <script src="extra.js"></script>
 <script>
-/* foto di apertura: cambia ogni volta che scendi oltre la foto e poi risali */
+/* foto di apertura */
 (function(){
   const foto=[
     ['quarto-di-luna/16','55% 25%',0,'Primo piano della modella, dalla serie Quarto di luna'],
-    ['reincanto/05','50% 50%',0,'Mucca al pascolo di notte, da Reincanto'],
-    ['orizzonti-fertili/06','50% 50%',0,'Montagne rosse, da Orizzonti fertili'],
-    ['taya/04','50% 40%',0,'Ben Zhang nel suo studio'],
-    ['reincanto/09','50% 50%',1,'Tetto di un tempio, da Reincanto'],
-    ['quarto-di-luna/09','50% 50%',0,'La modella sdraiata, dalla serie Quarto di luna'],
-    ['orizzonti-fertili/19','50% 50%',1,'Prato rosso e montagne, da Orizzonti fertili'],
-    ['reincanto/14','50% 50%',0,'Gabbiano nel cielo blu, da Reincanto']
   ];
   const img=document.getElementById('copertina'), box=img.closest('.apertura');
   let i=0, uscita=false;
@@ -266,11 +260,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     }catch(e){box.querySelectorAll('.v').forEach(v=>v.style.color='')}
   }
   img.addEventListener('load',tinte); addEventListener('resize',tinte);
-  metti(0); pre(1); if(img.complete)tinte();
-  new IntersectionObserver(es=>{es.forEach(e=>{
-    if(!e.isIntersecting){ if(!uscita){uscita=true;i=(i+1)%foto.length;metti(i);pre((i+1)%foto.length)} }
-    else uscita=false;
-  })},{threshold:0}).observe(img.closest('.foto'));
+  metti(0); if(img.complete)tinte();
 })();
 </script>
 </body>
