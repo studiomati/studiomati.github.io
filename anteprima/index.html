@@ -2,6 +2,11 @@
 <html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>/* anteprima: apri sempre dentro la finestra del browser finto, su computer */
+(function(){var inCornice=false;try{inCornice=!!(window.parent!==window&&window.parent.document.getElementById('sito'))}catch(e){}
+if(!inCornice&&innerWidth>900&&!/[?&]senza-cornice/.test(location.search)&&sessionStorage.getItem('senza-cornice')!=='1'){location.replace('online.html'+location.hash)}
+if(/[?&]senza-cornice/.test(location.search))sessionStorage.setItem('senza-cornice','1')})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>studiomati anteprima</title>
 <meta name="claude:search" content="Anteprima della homepage del portfolio fotografico studiomati. Barra sottile in alto con nome, città e orologio, poi la griglia di tutti i progetti in cinque rettangoli verticali con titolo e categoria, filtri per categoria e vista a lista. Stile minimale, bianco, carattere sans-serif.">
@@ -149,7 +154,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   <div class="grid" id="grid"></div>
   <div class="list" id="list"></div>
   <p class="note">Anteprima: alcuni anni sono provvisori.</p>
-  <a class="vedi-online" href="online.html">▭ Vedi come online</a>
+  <a class="vedi-online" href="online.html" onclick="sessionStorage.removeItem('senza-cornice')">▭ Vedi come online</a>
   <button class="edit" id="edit" type="button">✥ Sposta le foto nei riquadri</button>
   <div class="editbar" id="editbar" hidden>
     <span>Trascina ogni copertina per scegliere cosa si vede nel riquadro.</span>
