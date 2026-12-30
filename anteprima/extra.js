@@ -15,7 +15,51 @@
     document.body.append(cur);
     document.documentElement.classList.add('bf');
     let x = 0, y = 0, raf = 0;
-    const move = () => { cur.style.transform = `translate(${x}px,${y}px)`; raf = 0; };
+    // la luna diventa nera sul chiaro e bianca sullo scuro: guarda quanto è luminoso il punto sotto di lei
+    const pth = cur.querySelector('path'), cache = new WeakMap(), N = 24;
+    const lumRGB = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    const lumImg = (img, px, py) => {
+      if (!img.complete || !img.naturalWidth) return null;
+      let d = cache.get(img);
+      if (d === undefined) {
+        try { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(img, 0, 0, N, N); d = g.getImageData(0, 0, N, N).data; } catch { d = null; }
+        cache.set(img, d);
+      }
+      if (!d) return null;
+      const r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+      const cs = getComputedStyle(img), fit = cs.objectFit;
+      let sc = fit === 'cover' ? Math.max(r.width / nw, r.height / nh) : fit === 'contain' ? Math.min(r.width / nw, r.height / nh) : null;
+      let ix, iy;
+      if (sc) { const op = cs.objectPosition.split(' ').map(v => parseFloat(v) / 100); const ox = (r.width - nw * sc) * (isNaN(op[0]) ? .5 : op[0]), oy = (r.height - nh * sc) * (isNaN(op[1]) ? .5 : op[1]);
+        ix = (px - r.left - ox) / (nw * sc); iy = (py - r.top - oy) / (nh * sc); }
+      else { ix = (px - r.left) / r.width; iy = (py - r.top) / r.height; }
+      let s = 0, n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const cx = Math.floor(ix * N) + dx, cy = Math.floor(iy * N) + dy;
+        if (cx < 0 || cy < 0 || cx >= N || cy >= N) continue;
+        const k = (cy * N + cx) * 4; s += lumRGB(d[k], d[k + 1], d[k + 2]); n++;
+      }
+      return n ? s / n : null;
+    };
+    const lumBg = el => {
+      for (; el && el.nodeType === 1; el = el.parentElement) {
+        const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m[3] === undefined || +m[3] > .5)) return lumRGB(+m[0], +m[1], +m[2]);
+      }
+      return 1;
+    };
+    const tinta = () => {
+      const el = document.elementFromPoint(x, y);
+      let l = null;
+      if (el) { const img = el.tagName === 'IMG' ? el : el.closest('a,figure,div,button') && el.closest('a,figure,div,button').querySelector(':scope > img');
+        if (img) { const r = img.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) l = lumImg(img, x, y); } }
+      if (l === null) l = lumBg(el);
+      const c = l > .5 ? '#111' : '#fff';
+      pth.style.fill = c; pth.style.stroke = c;
+    };
+    const move = () => { cur.style.transform = `translate(${x}px,${y}px)`; tinta(); raf = 0; };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
     addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
       const t = e.target.closest('.editing') ? null : e.target.closest('[data-finder]');
