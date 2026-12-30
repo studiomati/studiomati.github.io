@@ -54,3 +54,4 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-3px;margin-left:8px}.brand .fiore svg{width:34px;height:20px}.page{grid-template-columns:1fr;gap:24px}}
 @media(prefers-reduced-motion:reduce){.fiore .p,.fiore .sw,.fiore .wl{animation:none}}
 @media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:end;justify-content:flex-end;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
+.brand b{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.01em}.brand span{font-size:clamp(15px,1.15vw,18px);margin-top:2px}

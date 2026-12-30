@@ -42,8 +42,8 @@ nav a:hover,.lang a:hover{color:var(--mute)}
 .lang a{color:var(--mute)}
 .lang a.on{color:var(--ink)}
 main{padding:0 max(2vw,16px) 64px}
-h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 48px;letter-spacing:-.01em}
-h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
+h1{font-size:clamp(30px,2.8vw,44px);font-weight:500;margin:clamp(120px,22vh,260px) 0 48px;letter-spacing:-.01em}
+h1 i{font-style:normal;color:var(--mute);font-size:.7em;margin-right:8px}
 .bar{display:grid;grid-template-columns:1fr 4fr;gap:16px;font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);margin-bottom:40px}
 .view{display:flex;align-items:center;gap:10px}
 .view button,.filters button{min-height:32px;color:var(--mute)}
@@ -51,7 +51,7 @@ h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
 .view svg{display:block;width:12px;height:12px}
 .filters{display:flex;flex-wrap:wrap;gap:4px 22px}
 button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:max(1.2vw,12px) max(1.2vw,12px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(2vw,16px) max(1.6vw,14px)}
 .card{display:block}
 .img{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
 .img .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -93,6 +93,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(pointer:fine){html.bf,html.bf *{cursor:none}}
 @media(prefers-reduced-motion:reduce){.finder{transition:none}.finder .w{animation:none;transform:scaleX(.85)}}
 @media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:end;justify-content:flex-end;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
+.brand b{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.01em}.brand span{font-size:clamp(15px,1.15vw,18px);margin-top:2px}
 </style>
 </head>
 <body>
