@@ -52,3 +52,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 
 @media(max-width:900px){header{grid-template-columns:1fr 1fr}header>.fiore{display:none}.brand .fiore{display:inline-block;vertical-align:-3px;margin-left:8px}.brand .fiore svg{width:34px;height:20px}.page{grid-template-columns:1fr;gap:24px}}
 @media(prefers-reduced-motion:reduce){.fiore .p,.fiore .sw,.fiore .wl{animation:none}}
+
+.fiore{display:none!important}
