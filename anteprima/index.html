@@ -114,10 +114,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .apertura .ml{top:50%;left:20px;transform:translateY(-50%)}.apertura .mr{top:50%;right:20px;transform:translateY(-50%)}
 .apertura .bl{bottom:18px;left:20px}.apertura .br{bottom:18px;right:20px}
 @media(max-width:900px){.apertura .voci{font-size:12.5px}.apertura .tl,.apertura .tc,.apertura .tr{top:14px}.apertura .tl,.apertura .ml,.apertura .bl{left:14px}.apertura .tr,.apertura .mr,.apertura .br{right:14px}.apertura .bl,.apertura .br{bottom:14px}}
-.viola{background:#6e1423;color:#fff;height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
+.viola{background:#d59bf5;color:#1d1620;height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
 .viola p{margin:0;max-width:1180px;font-size:12.5px;line-height:1.45;font-weight:500}
 .viola .link{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.viola .link a,.viola .link span{font-weight:600;color:#fff}.viola .link a:hover{opacity:.6}
+.viola .link a,.viola .link span{font-weight:600}.viola .link a:hover{opacity:.6}
 #lavori{margin-top:clamp(56px,9vh,110px)}
 @media(max-width:900px){.apertura .foto{aspect-ratio:auto;height:60svh}.viola{height:auto;min-height:30vh}}
 </style>
@@ -125,7 +125,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 <body>
 <section class="apertura" aria-label="studiomati, Matilde Brioschi">
   <div class="foto">
-    <img id="copertina" src="foto/quarto-di-luna/17.jpg" alt="La modella si volta a guardare, dalla serie Quarto di luna" fetchpriority="high">
+    <img id="copertina" src="foto/quarto-di-luna/16.jpg" alt="Primo piano della modella, dalla serie Quarto di luna" fetchpriority="high">
     <div class="voci">
       <a class="v tl" href="index.html">studiomati</a>
       <span class="v tc"><b>Matilde Brioschi</b> <span>Fotografa</span></span>
@@ -235,7 +235,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 /* foto di apertura */
 (function(){
   const foto=[
-    ['quarto-di-luna/17','55% 8%',0,'La modella si volta a guardare, dalla serie Quarto di luna'],
+    ['quarto-di-luna/16','55% 25%',0,'Primo piano della modella, dalla serie Quarto di luna'],
   ];
   const img=document.getElementById('copertina'), box=img.closest('.apertura');
   let i=0, uscita=false;
