@@ -10,13 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 clamp(56px,9vh,96px);letter-spacing:-.01em}
+h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) auto clamp(56px,9vh,96px);max-width:1180px;letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
-.expo{display:grid;grid-template-columns:1fr 4fr;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.expo{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:120px 1fr;gap:16px;border-top:1px solid var(--line);padding-top:14px}
 .yr{font-size:11px;text-transform:uppercase;color:var(--mute)}
 .cap{font-size:11px;text-transform:uppercase;line-height:1.25}
 .cap b{display:block;font-weight:600}.cap span{color:var(--mute)}
-.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,3fr);gap:max(2.4vw,24px);margin-top:clamp(40px,6vh,64px);align-items:start}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,4.5vw,72px);margin-top:clamp(40px,6vh,64px);align-items:start}
+.dettagli{margin-top:clamp(36px,5vh,56px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.facts div:last-child{border-bottom:0}
+.facts div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
 .poster{display:block;width:100%;height:auto;cursor:zoom-in}
 .poem p{font-size:14px;line-height:1.65;margin:0 0 1.15em;max-width:44ch}
 .intento{font-size:13px;line-height:1.6;color:var(--mute);margin:2.2em 0 0;max-width:44ch}
@@ -36,8 +40,8 @@ h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
 .lb img{max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
 .lb button{position:absolute;top:16px;right:max(2vw,16px);color:#111;font-size:11px;text-transform:uppercase;min-height:44px}
 body.lock{overflow:hidden}
-@media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts{grid-column:1/-1}}
-@media(max-width:900px){.expo{grid-template-columns:1fr}.body{grid-template-columns:1fr}.poster{max-width:420px}.row{flex-wrap:wrap}.row button{flex:1 1 calc(50% - 10px)}.row button.v{flex:0 1 calc(50% - 5px)}}
+@media(max-width:1100px){.facts{grid-template-columns:1fr}.facts div:nth-last-child(2){border-bottom:0}}
+@media(max-width:900px){.expo{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.body{grid-template-columns:1fr}.poster{max-width:420px}.row{flex-wrap:wrap}.row button{flex:1 1 calc(50% - 10px)}.row button.v{flex:0 1 calc(50% - 5px)}}
 </style>
 </head>
 <body>
@@ -71,8 +75,7 @@ body.lock{overflow:hidden}
           <p>È in questa consapevolezza che il respiro<br>della terra si rivela.</p>
           </div>
           <p class="intento">Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.</p>
-        </div>
-        <div>
+          <div class="dettagli">
           <dl class="facts">
             <div><dt>Luogo</dt><dd>Via Torricelli 9, Milano</dd></div>
             <div><dt>Data</dt><dd>22 settembre 2026, dalle 18:00</dd></div>
@@ -82,6 +85,7 @@ body.lock{overflow:hidden}
             <div><dt>Opere</dt><dd>Stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca</dd></div>
           </dl>
           <a class="go" href="progetto.html?p=reincanto">Vedi le stampe →</a>
+          </div>
         </div>
       </div>
 
