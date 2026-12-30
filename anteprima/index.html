@@ -102,7 +102,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:end;justify-content:flex-end;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
 /* apertura: foto grande con la riga del nome, poi il riquadro viola */
 .apertura{font-size:12.5px;font-weight:500}
-.apertura .foto{position:relative;height:min(62.5vw,calc(100vh - 150px));height:min(62.5vw,calc(100svh - 150px));overflow:hidden}
+.apertura .foto{position:relative;height:min(62.5vw,100vh);height:min(62.5vw,100svh);overflow:hidden}
 .apertura .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 25%}
 .apertura .voci{position:absolute;inset:0;font-size:13.5px;font-weight:500;color:var(--voce,#f3eee9);pointer-events:none}
 .apertura .v{position:absolute;color:var(--voce,#f3eee9);text-decoration:none;pointer-events:auto;line-height:1.2}
@@ -114,7 +114,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .apertura .ml{top:50%;left:20px;transform:translateY(-50%)}.apertura .mr{top:50%;right:20px;transform:translateY(-50%)}
 .apertura .bl{bottom:18px;left:20px}.apertura .br{bottom:18px;right:20px}
 @media(max-width:900px){.apertura .voci{font-size:12.5px}.apertura .tl,.apertura .tc,.apertura .tr{top:14px}.apertura .tl,.apertura .ml,.apertura .bl{left:14px}.apertura .tr,.apertura .mr,.apertura .br{right:14px}.apertura .bl,.apertura .br{bottom:14px}}
-.viola{background:#d59bf5;color:#1d1620;height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
+.viola{margin-top:16px;background:#d59bf5;color:#1d1620;min-height:30vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:14px max(1.4vw,14px) 16px}
 .viola p{margin:0;max-width:1180px;font-size:12.5px;line-height:1.45;font-weight:500}
 .viola .link{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .viola .link a,.viola .link span{font-weight:600}.viola .link a:hover{opacity:.6}
@@ -125,7 +125,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 <body>
 <section class="apertura" aria-label="studiomati, Matilde Brioschi">
   <div class="foto">
-    <img id="copertina" src="foto/quarto-di-luna/16.jpg" alt="Primo piano della modella, dalla serie Quarto di luna" fetchpriority="high">
+    <img id="copertina" src="foto/quarto-di-luna/16-xl.jpg" alt="Primo piano della modella, dalla serie Quarto di luna" fetchpriority="high">
     <div class="voci">
       <a class="v tl" href="index.html">studiomati</a>
       <span class="v tc"><b>Matilde Brioschi</b> <span>Fotografa</span></span>
@@ -135,10 +135,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
       <a class="v bl" href="bio.html">Bio</a>
       <a class="v br" href="contatti.html">Contatti</a>
     </div>
-  </div>
-  <div class="viola">
-    <p>Sono una fotografa italiana con un background in moda e art direction. Lavoro tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e uso la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Mi muovo tra l’Italia e l’Europa, e viaggio per progetti di reportage in tutto il mondo.</p>
-    <div class="link"><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a><a href="mailto:matildebrioschi@gmail.com">matildebrioschi@gmail.com</a><span>Disponibile in Italia, in Europa e nel mondo</span><a href="contatti.html">Contatti</a></div>
   </div>
 </section>
 
@@ -164,6 +160,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <button type="button" id="editdone">Fine</button>
   </div>
 </main>
+
+<section class="viola" aria-label="Chi sono e contatti">
+    <p>Sono una fotografa italiana con un background in moda e art direction. Lavoro tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e uso la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Mi muovo tra l’Italia e l’Europa, e viaggio per progetti di reportage in tutto il mondo.</p>
+    <div class="link"><a href="https://www.instagram.com/studiomatiiii/">Instagram ↗</a><a href="mailto:matildebrioschi@gmail.com">matildebrioschi@gmail.com</a><span>Disponibile in Italia, in Europa e nel mondo</span><a href="contatti.html">Contatti</a></div>
+  </section>
 
 
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
@@ -235,7 +236,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 /* foto di apertura */
 (function(){
   const foto=[
-    ['quarto-di-luna/16','55% 25%',0,'Primo piano della modella, dalla serie Quarto di luna'],
+    ['quarto-di-luna/16-xl','55% 25%',0,'Primo piano della modella, dalla serie Quarto di luna'],
   ];
   const img=document.getElementById('copertina'), box=img.closest('.apertura');
   let i=0, uscita=false;
