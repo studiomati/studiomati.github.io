@@ -183,7 +183,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 
   const card = p => p.soon
     ? `<div class="card soon"><div class="img"><span class="tag">In arrivo</span></div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></div>`
-    : `<a class="card" href="${link(p)}" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><img class="fill" draggable="false" style="object-position:${pos(p)}" src="${img(p,p.cover)}" srcset="${img(p,p.cover)} 900w, foto/${p.dir}/${p.cover}.jpg 2000w" sizes="(max-width:900px) 50vw, 25vw" alt="${p.t}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></a>`;
+    : `<a class="card" href="${link(p)}" data-k="${projects.indexOf(p)}"><div class="img" data-finder="Vedi progetto"><img class="fill" draggable="false" style="object-position:${pos(p)}" src="foto/${p.dir}/${p.cover}.jpg" decoding="async" alt="${p.t}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="cap"><b>${p.t}</b><span>${p.sub}</span></div></a>`;
   const row = p => p.soon
     ? `<div><b>${p.t}</b><span>${p.sub}</span><span>In arrivo</span></div>`
     : `<a href="${link(p)}"><b>${p.t}</b><span>${p.sub}</span><span>${p.y}</span></a>`;
