@@ -10,17 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 clamp(56px,9vh,96px);letter-spacing:-.01em}
+h1{font-size:22px;font-weight:500;margin:clamp(28px,5vh,48px) 0 clamp(24px,4vh,40px);letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
-.intro{display:grid;grid-template-columns:1fr 4fr;gap:16px;margin-bottom:clamp(72px,12vh,140px)}
-.intro p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;letter-spacing:-.005em;max-width:42ch;margin:0}
-.sec{display:grid;grid-template-columns:1fr 4fr;gap:16px;border-top:1px solid var(--line);padding:14px 0 clamp(40px,6vh,64px)}
-.sec h2{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:400;margin:0;line-height:1.25}
-.sec ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.sec li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;font-size:13px;line-height:1.45;max-width:52em}
-.sec li>span{color:var(--mute);font-variant-numeric:tabular-nums}
-.sec li em{font-style:normal;color:var(--mute)}
-@media(max-width:900px){.intro,.sec{grid-template-columns:1fr;gap:12px}.sec li{grid-template-columns:5.5em minmax(0,1fr)}}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.5vw,56px);border-top:1px solid var(--line);padding-top:18px}
+.titolo{margin:0 0 clamp(36px,7vh,88px);font-size:11.5px;font-weight:600}
+.testo p,.note-d p{font-size:11.5px;line-height:1.28;margin:0}
+.note-d p{margin-bottom:1.28em;color:var(--mute)}
+.note-d b{display:block;color:var(--ink);font-weight:600}
+.note-d a{color:inherit}.note-d a:hover b{color:var(--mute)}
+.sx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start}
+.sx .titolo{grid-column:1/-1}
+.sx{grid-template-columns:1fr}
+.testo p{font-size:13px;line-height:1.4;max-width:46ch}
+.dx-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:clamp(28px,5vh,48px);align-content:start;padding-top:calc(11.5px*1.2 + clamp(36px,7vh,88px))}
+.note-d .sez{font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:12px;text-transform:uppercase;letter-spacing:.02em}
+@media(max-width:900px){.spread{grid-template-columns:1fr}.dx-col{padding-top:0}}
+@media(max-width:600px){.dx-col{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -34,43 +39,33 @@ h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
 </header>
 <main>
   <h1><i>↳</i>Bio</h1>
-
-  <div class="intro">
-    <div></div>
-    <p>Matilde Brioschi è una fotografa italiana con un background in moda e art direction. Lavora tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e usa la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Si muove tra l’Italia e l’Europa, e viaggia per progetti di reportage in tutto il mondo.</p>
-  </div>
-
-  <section class="sec">
-    <h2>Mostre</h2>
-    <ul>
-      <li><span>2026</span><div><b>Reincanto</b>, mostra bipersonale con Ben Zhang, Milano <em>— fotografie di luoghi trasfigurati in chiave onirica</em></div></li>
-    </ul>
-  </section>
-  <section class="sec">
-    <h2>Progetti</h2>
-    <ul>
-      <li><span>2025</span><div><b>Orizzonti fertili</b>, Patagonia, Argentina <em>— serie di paesaggio, fotolibro autoprodotto</em></div></li>
-      <li><span>2025</span><div><b>Milky Way</b>, Thailandia, Portogallo, Spagna, Francia, Italia <em>— luoghi e persone 2020–2024, fotolibro autoprodotto</em></div></li>
-      <li><span>2024</span><div><b>Reportage</b>, Chiang Mai, Thailandia <em>— artigianato locale, cultura e progetti educativi in un villaggio</em></div></li>
-    </ul>
-  </section>
-  <section class="sec">
-    <h2>Esperienze</h2>
-    <ul>
-      <li><span>2026 – oggi</span><div>Assistente fotografa per Gianluca Di Ioia, Milano <em>— fotografia d’arte e documentazione di allestimenti</em></div></li>
-      <li><span>2024 – oggi</span><div>Fotografa freelance <em>— ritratto, moda e gioiello</em></div></li>
-      <li><span>2026</span><div>Assistente di galleria, L’Affiche, Milano</div></li>
-      <li><span>2025</span><div>Junior Art Director, Fasten Seatbelt, Milano</div></li>
-    </ul>
-  </section>
-  <section class="sec">
-    <h2>Formazione</h2>
-    <ul>
-      <li><span>2025 – oggi</span><div>CFP Bauer, Milano <em>— Expanded Photography and Visual Cultures</em></div></li>
-      <li><span>2023 – 2024</span><div>Polimoda, Firenze <em>— Master in Creative Direction</em></div></li>
-      <li><span>2020 – 2023</span><div>Politecnico di Milano <em>— Laurea in Fashion Design, design del gioiello e dell’accessorio</em></div></li>
-    </ul>
-  </section>
+  <article class="spread">
+    <div class="sx">
+      <p class="titolo">Matilde Brioschi, fotografa</p>
+      <div class="testo"><p>Matilde Brioschi è una fotografa italiana con un background in moda e art direction. Lavora tra ritratto, moda e natura, con un’attenzione particolare al corpo e al movimento, e usa la fotografia e la narrazione visiva come strumenti di ricerca, connessione e cambiamento. Si muove tra l’Italia e l’Europa, e viaggia per progetti di reportage in tutto il mondo.</p></div>
+    </div>
+    <div class="dx-col">
+      <div class="note-d"><p class="sez">Mostre</p>
+        <p><b>Reincanto</b>(2026, mostra bipersonale con Ben Zhang, Milano, fotografie di luoghi trasfigurati in chiave onirica)</p>
+      </div>
+      <div class="note-d"><p class="sez">Progetti</p>
+        <p><b>Orizzonti fertili</b>(2025, Patagonia, Argentina, serie di paesaggio, fotolibro autoprodotto)</p>
+        <p><b>Milky Way</b>(2025, Thailandia, Portogallo, Spagna, Francia, Italia, luoghi e persone 2020–2024, fotolibro autoprodotto)</p>
+        <p><b>Reportage</b>(2024, Chiang Mai, Thailandia, artigianato locale, cultura e progetti educativi in un villaggio)</p>
+      </div>
+      <div class="note-d"><p class="sez">Esperienze</p>
+        <p><b>Assistente fotografa per Gianluca Di Ioia, Milano</b>(2026 – oggi, fotografia d’arte e documentazione di allestimenti)</p>
+        <p><b>Fotografa freelance</b>(2024 – oggi, ritratto, moda e gioiello)</p>
+        <p><b>Assistente di galleria, L’Affiche, Milano</b>(2026)</p>
+        <p><b>Junior Art Director, Fasten Seatbelt, Milano</b>(2025)</p>
+      </div>
+      <div class="note-d"><p class="sez">Formazione</p>
+        <p><b>CFP Bauer</b>(2025 – oggi, Milano, Expanded Photography and Visual Cultures)</p>
+        <p><b>Polimoda</b>(2023 – 2024, Firenze, Master in Creative Direction)</p>
+        <p><b>Politecnico di Milano</b>(2020 – 2023, Laurea in Fashion Design, design del gioiello e dell’accessorio)</p>
+      </div>
+    </div>
+  </article>
 </main>
 <footer><span>© 2026 studiomati — Matilde Brioschi</span><span>matildebrioschi@gmail.com</span></footer>
 <script src="extra.js"></script>
