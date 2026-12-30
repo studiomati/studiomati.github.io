@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Anteprima della homepage del portfolio fotografico studiomati. Barra sottile in alto con nome, città e orologio, poi la griglia di tutti i progetti in cinque rettangoli verticali con titolo e categoria, filtri per categoria e vista a lista. Stile minimale, bianco, carattere sans-serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&family=Instrument+Serif:ital@0;1&family=Anton&family=Syne:wght@800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,700&family=Unbounded:wght@800&family=Big+Shoulders+Display:wght@900&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#9a9a9a;--ph:#efefef;--tag:rgba(60,60,60,.78);--tagink:#fff;--shade:#2a2a2a;--lit:#ffffff}
 :root[data-theme=light]{color-scheme:light}
@@ -56,7 +56,7 @@ main{padding:0 max(2vw,16px) 64px}
 .nome{position:absolute;left:var(--nx,50%);top:var(--ny,50%);transform:translate(-50%,-50%);text-align:center;touch-action:none;cursor:grab;z-index:3;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
 .nome span{display:inline-block;padding-right:.045em}
 .nome.presa{cursor:grabbing}
-.taglia .riga{display:flex;align-items:center;gap:10px}.taglia{flex-direction:column;align-items:flex-start;gap:6px}.taglia small{color:#666}.taglia button{font:inherit;font-size:12px;background:none;border:1px solid #bbb;border-radius:3px;padding:2px 8px;cursor:pointer}
+.taglia .riga{display:flex;align-items:center;gap:10px}.taglia{flex-direction:column;align-items:flex-start;gap:6px}.taglia small{color:#666}.taglia #fonti{flex-wrap:wrap;max-width:min(560px,86vw);gap:6px}.taglia #fonti button.on{background:#ff2a1f;border-color:#ff2a1f;color:#fff}.taglia button{font:inherit;font-size:12px;background:none;border:1px solid #bbb;border-radius:3px;padding:2px 8px;cursor:pointer}
 .hero+h1{margin-top:clamp(64px,10vh,120px)}
 @media(max-width:900px){.hero img{object-position:73% 50%}.giro{top:118px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.giro{animation:none}}
@@ -132,7 +132,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <img src="foto/reincanto/05.jpg" alt="Mucche al pascolo su un prato blu scuro che sembra lo spazio, dalla serie Reincanto" fetchpriority="high">
     <div class="nome" aria-hidden="true"><span id="nome">STUDIOMATI</span></div>
   </a>
-  <div class="taglia"><label class="riga">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label><div class="riga"><small>Trascina la scritta in su o in giù · altezza <output id="titolo-p"></output></small><button type="button" id="titolo-c">Al centro</button></div></div>
+  <div class="taglia"><label class="riga">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label><div class="riga" id="fonti"><small>Carattere</small></div><div class="riga"><small>Trascina la scritta in su o in giù · altezza <output id="titolo-p"></output></small><button type="button" id="titolo-c">Al centro</button></div></div>
   <h1><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
     <div class="view">View
@@ -225,6 +225,26 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     let quota = parseFloat(localStorage.getItem('studiomati-titolo')) || 46;
     const fit = () => { const q = innerWidth > 900 ? quota / 100 : Math.min(.92, quota / 100 * 1.7); n.style.fontSize = '100px'; n.style.fontSize = (100 * (h.clientWidth * q) / n.getBoundingClientRect().width) + 'px'; };
     fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+    // caratteri da provare per il titolo
+    const FONTI = [
+      { k: 'inter', nome: 'Attuale', f: 'Inter', w: 900, ls: '-.045em', lh: .74, t: 'STUDIOMATI' },
+      { k: 'anton', nome: 'Anton', f: 'Anton', w: 400, ls: '0', lh: .9, t: 'STUDIOMATI' },
+      { k: 'syne', nome: 'Syne', f: 'Syne', w: 800, ls: '-.03em', lh: .85, t: 'STUDIOMATI' },
+      { k: 'unbounded', nome: 'Unbounded', f: 'Unbounded', w: 800, ls: '-.04em', lh: .85, t: 'STUDIOMATI' },
+      { k: 'shoulders', nome: 'Big Shoulders', f: 'Big Shoulders Display', w: 900, ls: '0', lh: .85, t: 'STUDIOMATI' },
+      { k: 'bricolage', nome: 'Bricolage', f: 'Bricolage Grotesque', w: 800, ls: '-.05em', lh: .85, t: 'studiomati' },
+      { k: 'bodoni', nome: 'Bodoni corsivo', f: 'Bodoni Moda', w: 700, st: 'italic', ls: '-.02em', lh: .95, t: 'Studiomati' },
+      { k: 'instrument', nome: 'Instrument corsivo', f: 'Instrument Serif', w: 400, st: 'italic', ls: '-.02em', lh: .95, t: 'studiomati' }
+    ];
+    let fonte = localStorage.getItem('studiomati-font') || 'inter';
+    const fb = document.getElementById('fonti');
+    const usa = k => { const F = FONTI.find(x => x.k === k) || FONTI[0]; fonte = F.k;
+      Object.assign(n.parentElement.style, { fontFamily: '"' + F.f + '",sans-serif', fontWeight: F.w, fontStyle: F.st || 'normal', letterSpacing: F.ls, lineHeight: F.lh });
+      n.textContent = F.t; fb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === F.k));
+      try { localStorage.setItem('studiomati-font', F.k); } catch {}
+      fit(); document.fonts && document.fonts.load((F.st || '') + ' ' + F.w + ' 100px "' + F.f + '"').then(fit); };
+    FONTI.forEach(F => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = F.k; b.textContent = F.nome; b.style.fontFamily = '"' + F.f + '",sans-serif'; b.style.fontStyle = F.st || 'normal'; b.onclick = () => usa(F.k); fb.appendChild(b); });
+    usa(fonte);
     const r = document.getElementById('titolo'), o = document.getElementById('titolo-v');
     r.value = quota; o.textContent = Math.round(quota) + '%';
     r.addEventListener('input', () => { quota = +r.value; o.textContent = quota + '%'; try { localStorage.setItem('studiomati-titolo', quota); } catch {} fit(); });
