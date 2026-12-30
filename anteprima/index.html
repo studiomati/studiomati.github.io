@@ -47,13 +47,13 @@ nav a:hover,.lang a:hover{color:var(--mute)}
 .lang a{color:var(--mute)}
 .lang a.on{color:var(--ink)}
 main{padding:0 max(2vw,16px) 64px}
-.hero{position:relative;display:block;overflow:hidden;height:100vh;height:100svh;min-height:480px;margin:0 calc(-1 * max(2vw,16px));color:#a8f1ea}
+.hero{position:relative;display:block;overflow:hidden;height:100vh;height:100svh;min-height:480px;margin:0 calc(-1 * max(2vw,16px));color:#ff2a1f}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .giro{color:#9c1b3a}
 .giro{position:absolute;top:96px;z-index:1;left:0;display:flex;white-space:nowrap;font-size:12px;letter-spacing:.02em;text-transform:uppercase;animation:giro 40s linear infinite}
 .giro span{padding-right:0}
 @keyframes giro{to{transform:translateX(-50%)}}
-.nome{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
+.nome{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
 .nome span{display:inline-block;padding-right:.045em}
 .hero+h1{margin-top:clamp(64px,10vh,120px)}
 @media(max-width:900px){.hero img{object-position:30% 40%}.giro{top:118px;font-size:10px}}
@@ -213,7 +213,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   // il nome occupa tutta la larghezza della foto
   {
     const n = document.getElementById('nome'), h = n.closest('.hero');
-    const fit = () => { n.style.fontSize = '100px'; n.style.fontSize = (100 * (h.clientWidth * .95) / n.getBoundingClientRect().width) + 'px'; };
+    const fit = () => { n.style.fontSize = '100px'; n.style.fontSize = (100 * (h.clientWidth * (innerWidth > 900 ? .46 : .78)) / n.getBoundingClientRect().width) + 'px'; };
     fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   }
 </script>
