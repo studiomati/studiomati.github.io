@@ -54,3 +54,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(prefers-reduced-motion:reduce){.fiore .p,.fiore .sw,.fiore .wl{animation:none}}
 
 .fiore{display:none!important}
+
+@media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:start;justify-content:flex-start}}
