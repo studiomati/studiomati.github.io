@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>studiomati — come online</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#dee1e6;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.finestra{display:flex;flex-direction:column;height:100%}
+.tabs{height:38px;flex:none;display:flex;align-items:flex-end;padding-left:80px;position:relative}
+.dots{position:absolute;left:14px;top:13px;display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.tab{background:#fff;height:31px;width:240px;max-width:50vw;border-radius:9px 9px 0 0;display:flex;align-items:center;padding:0 12px;gap:8px;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.tab svg{flex:none}
+.bar{height:44px;flex:none;background:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #dadce0;color:#5f6368}
+.bar button{border:0;background:none;width:30px;height:30px;border-radius:50%;font-size:17px;color:#5f6368;cursor:pointer;line-height:1}
+.bar button:hover{background:#f1f3f4}
+.url{flex:1;height:32px;margin:0 6px;border-radius:16px;background:#f1f3f4;display:flex;align-items:center;gap:10px;padding:0 14px;color:#202124;font-size:14px;white-space:nowrap;overflow:hidden}
+.url span{color:#5f6368}
+.esci{font-size:12px;color:#5f6368;text-decoration:none;padding:6px 10px;border-radius:14px;white-space:nowrap}
+.esci:hover{background:#f1f3f4}
+iframe{flex:1;border:0;width:100%;background:#fff;display:block}
+</style></head><body>
+<div class="finestra">
+  <div class="tabs">
+    <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <div class="tab"><svg width="14" height="14" viewBox="0 0 36 36"><path d="M25 5.5 A12.5 12.5 0 1 0 25 30.5 A15 15 0 0 1 25 5.5Z" fill="#202124"/></svg><b id="titolo">studiomati</b></div>
+  </div>
+  <div class="bar">
+    <button id="indietro" title="Indietro">←</button><button id="avanti" title="Avanti">→</button><button id="ricarica" title="Ricarica">↻</button>
+    <div class="url"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#5f6368"/><path d="M3.3 6V4.3a2.7 2.7 0 0 1 5.4 0V6" stroke="#5f6368" stroke-width="1.4" fill="none"/></svg><div><span id="dominio">studiomati.github.io</span><span id="percorso"></span></div></div>
+    <a class="esci" href="index.html">Esci dalla finestra</a>
+  </div>
+  <iframe id="sito" src="index.html" title="Sito studiomati"></iframe>
+</div>
+<script>
+const f=document.getElementById('sito');
+f.addEventListener('load',()=>{
+  try{
+    const d=f.contentDocument, l=f.contentWindow.location;
+    document.getElementById('titolo').textContent=(d.title||'studiomati').replace(/\s*anteprima\s*/i,' — Matilde Brioschi');
+    let p=l.pathname.split('/').pop(); if(p==='index.html')p='';
+    document.getElementById('percorso').textContent=(p?'/'+p:'')+l.search+l.hash;
+    const s=d.createElement('style'); s.textContent='#edit,.note,.editbar,.vedi-online{display:none!important}'; d.head.appendChild(s);
+  }catch(e){}
+});
+document.getElementById('indietro').onclick=()=>{try{f.contentWindow.history.back()}catch(e){}};
+document.getElementById('avanti').onclick=()=>{try{f.contentWindow.history.forward()}catch(e){}};
+document.getElementById('ricarica').onclick=()=>{try{f.contentWindow.location.reload()}catch(e){f.src=f.src}};
+</script>
+</body></html>

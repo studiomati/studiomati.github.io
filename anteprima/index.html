@@ -71,6 +71,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .note{font-size:12px;color:var(--mute);margin-top:48px}
 .edit{position:fixed;right:max(2vw,16px);bottom:16px;z-index:14;font-size:13px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .editing~.edit,main.editing .edit{display:none}
+.vedi-online{position:fixed;right:max(2vw,16px);bottom:62px;z-index:14;font-size:13px;background:#fff;color:#111;padding:10px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);text-decoration:none}
 .editbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);font-size:12px;padding:12px 18px}
 .editbar[hidden]{display:none}
 .editbar button{color:var(--bg);text-decoration:underline;text-underline-offset:3px;min-height:32px}
@@ -148,6 +149,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   <div class="grid" id="grid"></div>
   <div class="list" id="list"></div>
   <p class="note">Anteprima: alcuni anni sono provvisori.</p>
+  <a class="vedi-online" href="online.html">▭ Vedi come online</a>
   <button class="edit" id="edit" type="button">✥ Sposta le foto nei riquadri</button>
   <div class="editbar" id="editbar" hidden>
     <span>Trascina ogni copertina per scegliere cosa si vede nel riquadro.</span>
