@@ -132,7 +132,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <img src="foto/reincanto/05.jpg" alt="Mucche al pascolo su un prato blu scuro che sembra lo spazio, dalla serie Reincanto" fetchpriority="high">
     <div class="nome" aria-hidden="true"><span id="nome">STUDIOMATI</span></div>
   </a>
-  <div class="taglia"><label class="riga">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label><div class="riga"><small>Trascina la scritta per spostarla · posizione <output id="titolo-p"></output></small><button type="button" id="titolo-c">Al centro</button></div></div>
+  <div class="taglia"><label class="riga">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label><div class="riga"><small>Trascina la scritta in su o in giù · altezza <output id="titolo-p"></output></small><button type="button" id="titolo-c">Al centro</button></div></div>
   <h1><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
     <div class="view">View
@@ -231,13 +231,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     // spostare la scritta trascinandola (posizione in % della foto)
     const box = n.parentElement, op = document.getElementById('titolo-p');
     let pos = { x: 50, y: 50 }; try { Object.assign(pos, JSON.parse(localStorage.getItem('studiomati-titolo-pos') || '{}')); } catch {}
-    const metti = () => { box.style.setProperty('--nx', pos.x + '%'); box.style.setProperty('--ny', pos.y + '%'); op.textContent = Math.round(pos.x) + ' / ' + Math.round(pos.y); };
+    const metti = () => { box.style.setProperty('--nx', pos.x + '%'); box.style.setProperty('--ny', pos.y + '%'); op.textContent = Math.round(pos.y); };
     const salva = () => { try { localStorage.setItem('studiomati-titolo-pos', JSON.stringify(pos)); } catch {} };
-    metti();
+    pos.x = 50; metti();
     let drag = null, mosso = false;
     box.addEventListener('pointerdown', e => { e.preventDefault(); const b = h.getBoundingClientRect(); drag = { b, dx: e.clientX - (b.left + b.width * pos.x / 100), dy: e.clientY - (b.top + b.height * pos.y / 100) }; mosso = false; box.classList.add('presa'); box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', e => { if (!drag) return; mosso = true; const { b, dx, dy } = drag;
-      pos.x = Math.max(0, Math.min(100, (e.clientX - dx - b.left) / b.width * 100)); pos.y = Math.max(0, Math.min(100, (e.clientY - dy - b.top) / b.height * 100)); metti(); });
+      pos.y = Math.max(0, Math.min(100, (e.clientY - dy - b.top) / b.height * 100)); metti(); });
     const fine = () => { if (!drag) return; drag = null; box.classList.remove('presa'); salva(); };
     box.addEventListener('pointerup', fine); box.addEventListener('pointercancel', fine);
     h.addEventListener('click', e => { if (mosso) { e.preventDefault(); mosso = false; } });
