@@ -55,4 +55,4 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 
 .fiore{display:none!important}
 
-@media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:start;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.35}nav .lang{margin:10px 0 0}}
+@media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:start;justify-content:flex-start;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
