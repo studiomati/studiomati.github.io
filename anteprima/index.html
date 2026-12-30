@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.35 Inter,"Helvetica Neue"
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 header.sopra{position:absolute;top:0;left:0;right:0;z-index:6}
-header.sopra,header.sopra a,header.sopra nav a,header.sopra .lang a.on,header.sopra .brand span,header.sopra .lang,header.sopra .lang a{color:#9c1b3a}
+header.sopra,header.sopra a,header.sopra nav a,header.sopra .lang a.on,header.sopra .brand span,header.sopra .lang,header.sopra .lang a{color:#f4f4f4}
 header.sopra .brand span,header.sopra .lang a:not(.on){opacity:.75}
 header.sopra nav a:hover,header.sopra .lang a:hover{opacity:.6}
 .fiore{display:none!important}
@@ -48,15 +48,15 @@ nav a:hover,.lang a:hover{color:var(--mute)}
 .lang a.on{color:var(--ink)}
 main{padding:0 max(2vw,16px) 64px}
 .hero{position:relative;display:block;overflow:hidden;height:100vh;height:100svh;min-height:480px;margin:0 calc(-1 * max(2vw,16px));color:#ff2a1f}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.giro{color:#9c1b3a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.giro{color:#f4f4f4}
 .giro{position:absolute;top:96px;z-index:1;left:0;display:flex;white-space:nowrap;font-size:12px;letter-spacing:.02em;text-transform:uppercase;animation:giro 40s linear infinite}
 .giro span{padding-right:0}
 @keyframes giro{to{transform:translateX(-50%)}}
 .nome{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
 .nome span{display:inline-block;padding-right:.045em}
 .hero+h1{margin-top:clamp(64px,10vh,120px)}
-@media(max-width:900px){.hero img{object-position:30% 40%}.giro{top:118px;font-size:10px}}
+@media(max-width:900px){.hero img{object-position:73% 50%}.giro{top:118px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.giro{animation:none}}
 h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 48px;letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
@@ -124,7 +124,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 
 <main id="main">
   <a class="hero" href="progetto.html?p=reincanto" data-finder="Reincanto" aria-label="studiomati, Matilde Brioschi. Vai al progetto Reincanto">
-    <img src="foto/reincanto/09.jpg" alt="Il tetto rosso di un tempio tailandese contro il cielo, dalla serie Reincanto" fetchpriority="high">
+    <img src="foto/reincanto/05.jpg" alt="Mucche al pascolo su un prato blu scuro che sembra lo spazio, dalla serie Reincanto" fetchpriority="high">
     <div class="nome" aria-hidden="true"><span id="nome">STUDIOMATI</span></div>
   </a>
   <h1><i>↳</i>Tutti i progetti</h1>
