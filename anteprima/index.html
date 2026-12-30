@@ -94,6 +94,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 @media(pointer:fine){html.bf,html.bf *{cursor:none}}
 @media(prefers-reduced-motion:reduce){.finder{transition:none}.finder .w{animation:none;transform:scaleX(.85)}}
 @media(min-width:901px){header{grid-template-columns:auto 1fr;column-gap:clamp(48px,7vw,120px)}nav{justify-self:end;justify-content:flex-end;gap:6px clamp(16px,1.8vw,28px)}nav .lang{margin-left:clamp(8px,1vw,16px)}}
+.provanuova{position:fixed;left:max(2vw,16px);bottom:16px;z-index:14;font-size:13px;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:9px 16px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -107,6 +108,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 </header>
 
 <main id="main">
+  <a href="nuova-home.html" class="provanuova">Prova la nuova home →</a>
   <h1><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
     <div class="view">View
@@ -117,7 +119,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   </div>
   <div class="grid" id="grid"></div>
   <div class="list" id="list"></div>
-  <p class="note">Anteprima: alcuni anni sono provvisori.</p>
+  <p class="note">Anteprima: alcuni anni sono provvisori. <a href="nuova-home.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Prova la nuova home →</a></p>
   <button class="edit" id="edit" type="button">✥ Sposta le foto nei riquadri</button>
   <div class="editbar" id="editbar" hidden>
     <span>Trascina ogni copertina per scegliere cosa si vede nel riquadro.</span>
