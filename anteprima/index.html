@@ -53,8 +53,10 @@ main{padding:0 max(2vw,16px) 64px}
 .giro{position:absolute;top:96px;z-index:1;left:0;display:flex;white-space:nowrap;font-size:12px;letter-spacing:.02em;text-transform:uppercase;animation:giro 40s linear infinite}
 .giro span{padding-right:0}
 @keyframes giro{to{transform:translateX(-50%)}}
-.nome{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
+.nome{position:absolute;left:var(--nx,50%);top:var(--ny,50%);transform:translate(-50%,-50%);text-align:center;touch-action:none;cursor:grab;z-index:3;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
 .nome span{display:inline-block;padding-right:.045em}
+.nome.presa{cursor:grabbing}
+.taglia .riga{display:flex;align-items:center;gap:10px}.taglia{flex-direction:column;align-items:flex-start;gap:6px}.taglia small{color:#666}.taglia button{font:inherit;font-size:12px;background:none;border:1px solid #bbb;border-radius:3px;padding:2px 8px;cursor:pointer}
 .hero+h1{margin-top:clamp(64px,10vh,120px)}
 @media(max-width:900px){.hero img{object-position:73% 50%}.giro{top:118px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.giro{animation:none}}
@@ -130,7 +132,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     <img src="foto/reincanto/05.jpg" alt="Mucche al pascolo su un prato blu scuro che sembra lo spazio, dalla serie Reincanto" fetchpriority="high">
     <div class="nome" aria-hidden="true"><span id="nome">STUDIOMATI</span></div>
   </a>
-  <label class="taglia">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label>
+  <div class="taglia"><label class="riga">Grandezza STUDIOMATI <input type="range" id="titolo" min="15" max="95" step="1"> <output id="titolo-v"></output></label><div class="riga"><small>Trascina la scritta per spostarla · posizione <output id="titolo-p"></output></small><button type="button" id="titolo-c">Al centro</button></div></div>
   <h1><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
     <div class="view">View
@@ -226,6 +228,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     const r = document.getElementById('titolo'), o = document.getElementById('titolo-v');
     r.value = quota; o.textContent = Math.round(quota) + '%';
     r.addEventListener('input', () => { quota = +r.value; o.textContent = quota + '%'; try { localStorage.setItem('studiomati-titolo', quota); } catch {} fit(); });
+    // spostare la scritta trascinandola (posizione in % della foto)
+    const box = n.parentElement, op = document.getElementById('titolo-p');
+    let pos = { x: 50, y: 50 }; try { Object.assign(pos, JSON.parse(localStorage.getItem('studiomati-titolo-pos') || '{}')); } catch {}
+    const metti = () => { box.style.setProperty('--nx', pos.x + '%'); box.style.setProperty('--ny', pos.y + '%'); op.textContent = Math.round(pos.x) + ' / ' + Math.round(pos.y); };
+    const salva = () => { try { localStorage.setItem('studiomati-titolo-pos', JSON.stringify(pos)); } catch {} };
+    metti();
+    let drag = null, mosso = false;
+    box.addEventListener('pointerdown', e => { e.preventDefault(); const b = h.getBoundingClientRect(); drag = { b, dx: e.clientX - (b.left + b.width * pos.x / 100), dy: e.clientY - (b.top + b.height * pos.y / 100) }; mosso = false; box.classList.add('presa'); box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', e => { if (!drag) return; mosso = true; const { b, dx, dy } = drag;
+      pos.x = Math.max(0, Math.min(100, (e.clientX - dx - b.left) / b.width * 100)); pos.y = Math.max(0, Math.min(100, (e.clientY - dy - b.top) / b.height * 100)); metti(); });
+    const fine = () => { if (!drag) return; drag = null; box.classList.remove('presa'); salva(); };
+    box.addEventListener('pointerup', fine); box.addEventListener('pointercancel', fine);
+    h.addEventListener('click', e => { if (mosso) { e.preventDefault(); mosso = false; } });
+    document.getElementById('titolo-c').addEventListener('click', () => { pos = { x: 50, y: 50 }; metti(); salva(); });
   }
 </script>
 <script src="extra.js"></script>
