@@ -39,7 +39,7 @@ f.addEventListener('load',()=>{
     const d=f.contentDocument, l=f.contentWindow.location;
     document.getElementById('titolo').textContent=(d.title||'studiomati').replace(/\s*anteprima\s*/i,' — Matilde Brioschi');
     let p=l.pathname.split('/').pop(); if(p==='index.html')p='';
-    document.getElementById('percorso').textContent=(p?'/'+p:'')+l.search+l.hash;
+    document.getElementById('percorso').textContent=(p?'/'+p:'')+l.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?')+l.hash;
     const s=d.createElement('style'); s.textContent='#edit,.note,.editbar,.vedi-online{display:none!important}'; d.head.appendChild(s);
   }catch(e){}
 });
