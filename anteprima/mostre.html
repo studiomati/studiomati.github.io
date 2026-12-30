@@ -10,38 +10,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) auto clamp(56px,9vh,96px);max-width:1180px;letter-spacing:-.01em}
+h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 clamp(56px,9vh,96px);letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
-.expo{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:120px 1fr;gap:16px;border-top:1px solid var(--line);padding-top:14px}
-.yr{font-size:11px;text-transform:uppercase;color:var(--mute)}
-.cap{font-size:11px;text-transform:uppercase;line-height:1.25}
-.cap b{display:block;font-weight:600}.cap span{color:var(--mute)}
-.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,4.5vw,72px);margin-top:clamp(40px,6vh,64px);align-items:start}
-.dettagli{margin-top:clamp(36px,5vh,56px)}
-.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
-.facts div:last-child{border-bottom:0}
-.facts div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
-.poster{display:block;width:100%;height:auto;cursor:zoom-in}
-.poem p{font-size:14px;line-height:1.65;margin:0 0 1.15em;max-width:44ch}
-.intento{font-size:13px;line-height:1.6;color:var(--mute);margin:2.2em 0 0;max-width:44ch}
-.facts{margin:0;font-size:11px;text-transform:uppercase;line-height:1.35}
-.facts div{padding:10px 0;border-top:1px solid var(--line)}
-.facts div:last-child{border-bottom:1px solid var(--line)}
-.facts dt{color:var(--mute);margin-bottom:3px}.facts dd{margin:0}
-.go{display:inline-block;margin-top:20px;font-size:11px;text-transform:uppercase;color:var(--ink)}
-.go:hover{color:var(--mute)}
-.views{margin-top:clamp(72px,12vh,140px)}
-.views .lbl{margin-bottom:14px}
-.row{display:flex;gap:max(1vw,10px);align-items:flex-start}
-.row button{flex:var(--r) 1 0;display:block;padding:0;background:var(--ph);cursor:zoom-in}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:start;border-top:1px solid var(--line);padding-top:18px}
+.sx{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:16px;align-content:start}
+.titolo{grid-column:1/-1;margin:0 0 clamp(48px,8vh,96px);font-size:12px;color:var(--mute)}
+.titolo b{color:var(--ink);font-weight:600;margin-right:4px}
+.poem p{font-size:13px;line-height:1.55;margin:0 0 1em}
+.intento{font-size:12.5px;line-height:1.55;color:var(--mute);margin:1.6em 0 0}
+.note-d p,.f-piccola p,.vai{margin:0 0 14px;font-size:11.5px;line-height:1.35;color:var(--mute)}
+.note-d b,.f-piccola b,.vai b{display:block;color:var(--ink);font-weight:600}
+.vai a{color:inherit}.vai a:hover b{color:var(--mute)}
+.f-grande{margin-top:clamp(56px,9vh,110px)}
+.f-piccola{margin-top:clamp(56px,9vh,110px);width:72%}
+.f-piccola p{margin-top:10px}
+.vai{grid-column:2;margin-top:clamp(24px,5vh,56px)}
+.sx button,.row button{display:block;padding:0;background:var(--ph);cursor:zoom-in;width:100%}
+.sx img{display:block;width:100%;height:auto}
+.dx{position:sticky;top:24px}
+.poster{display:block;width:100%;height:auto;max-height:calc(100vh - 48px);object-fit:contain;object-position:right top;cursor:zoom-in}
+.views{margin-top:clamp(72px,12vh,140px);border-top:1px solid var(--line);padding-top:18px}
+.views .titolo{margin-bottom:18px}
+.row{display:flex;gap:16px;align-items:flex-start}
+.row button{flex:var(--r) 1 0}
 .row img{display:block;width:100%;height:auto}
 .lb{position:fixed;inset:0;z-index:10;background:#fff;display:none;place-items:center;padding:56px max(2vw,16px)}
 .lb.on{display:grid}
 .lb img{max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
 .lb button{position:absolute;top:16px;right:max(2vw,16px);color:#111;font-size:11px;text-transform:uppercase;min-height:44px}
 body.lock{overflow:hidden}
-@media(max-width:1100px){.facts{grid-template-columns:1fr}.facts div:nth-last-child(2){border-bottom:0}}
-@media(max-width:900px){.expo{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.body{grid-template-columns:1fr}.poster{max-width:420px}.row{flex-wrap:wrap}.row button{flex:1 1 calc(50% - 10px)}.row button.v{flex:0 1 calc(50% - 5px)}}
+@media(max-width:1100px){.sx{grid-template-columns:1fr}.note-d,.f-piccola,.vai{grid-column:1}.f-piccola{width:50%;margin-top:24px}.vai{margin-top:12px}}
+@media(max-width:900px){.spread{grid-template-columns:1fr}.dx{position:static;order:-1}.poster{max-height:none;max-width:460px}.row{flex-wrap:wrap}.row button{flex:1 1 100%}.note-d{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -56,15 +55,11 @@ body.lock{overflow:hidden}
 <main>
   <h1><i>↳</i>Mostre</h1>
 
-  <article class="expo">
-    <div class="yr">2026</div>
-    <div>
-      <div class="cap"><b>Reincanto</b><span>Milano, 22.09.2026</span></div>
-
-      <div class="body">
-        <img class="poster" src="foto/reincanto-allestimento/locandina.jpg" alt="Locandina della mostra Reincanto" width="1414" height="2000" data-src="foto/reincanto-allestimento/locandina.jpg" data-finder="Locandina">
-        <div>
-          <div class="poem">
+  <article class="spread">
+    <div class="sx">
+      <p class="titolo"><b>Reincanto</b> Mostra, 2026</p>
+      <div class="testo">
+        <div class="poem">
           <p>Il reincanto è una bambina a bocca aperta<br>con gli occhi colmi di meraviglia.</p>
           <p>È una donna che corteggia il silenzio.</p>
           <p>È un’anziana signora che dipinge la neve.</p>
@@ -74,33 +69,30 @@ body.lock{overflow:hidden}
           <p>La pietra è viva, trabocca di storie da raccontare.</p>
           <p>È in questa consapevolezza che il respiro<br>della terra si rivela.</p>
           </div>
-          <p class="intento">Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.</p>
-          <div class="dettagli">
-          <dl class="facts">
-            <div><dt>Luogo</dt><dd>Via Torricelli 9, Milano</dd></div>
-            <div><dt>Data</dt><dd>22 settembre 2026, dalle 18:00</dd></div>
-            <div><dt>Tipo</dt><dd>Mostra bipersonale</dd></div>
-            <div><dt>Con</dt><dd>Ben Zhang, installazione delle gocce d’acqua</dd></div>
-            <div><dt>Locandina</dt><dd>Illustrazione di Sofia Bianchetti</dd></div>
-            <div><dt>Opere</dt><dd>Stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca</dd></div>
-          </dl>
-          <a class="go" href="progetto.html?p=reincanto">Vedi le stampe →</a>
-          </div>
-        </div>
+        <p class="intento">Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.</p>
       </div>
-
-      <div class="views">
-        <div class="lbl">Allestimento</div>
-        <div class="row">
-        <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/02.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/02-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
-        <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/04.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/04-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
-        <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/05.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/05-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
-        <button type="button" style="--r:1.558" data-src="foto/reincanto-allestimento/03.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/03-s.jpg" alt="Reincanto, allestimento" width="2000" height="1284" loading="lazy"></button>
-        <button type="button" class="v" style="--r:0.666" data-src="foto/reincanto-allestimento/01.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/01-s.jpg" alt="Reincanto, allestimento" width="1333" height="2000" loading="lazy"></button>
-        </div>
+      <div class="note-d">
+        <p><b>Luogo</b>(Via Torricelli 9, Milano)</p>
+        <p><b>Data</b>(22 settembre 2026, dalle 18:00)</p>
+        <p><b>Mostra bipersonale</b>(con Ben Zhang, installazione delle gocce d’acqua)</p>
+        <p><b>Locandina</b>(illustrazione di Sofia Bianchetti)</p>
+        <p><b>Opere</b>(stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca)</p>
       </div>
+      <div class="f-grande"><button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/02.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/02-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button></div>
+      <div class="f-piccola"><button type="button" style="--r:0.666" data-src="foto/reincanto-allestimento/01.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/01-s.jpg" alt="Reincanto, allestimento" width="1333" height="2000" loading="lazy"></button><p><b>Allestimento</b>(Via Torricelli 9, 2026)</p></div>
+      <p class="vai"><a href="progetto.html?p=reincanto"><b>Vedi le stampe →</b></a>(le fotografie in mostra)</p>
     </div>
+    <div class="dx"><img class="poster" src="foto/reincanto-allestimento/locandina.jpg" alt="Locandina della mostra Reincanto" width="1414" height="2000" data-src="foto/reincanto-allestimento/locandina.jpg" data-finder="Locandina"></div>
   </article>
+
+  <div class="views">
+    <p class="titolo"><b>Allestimento</b> altre foto</p>
+    <div class="row">
+    <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/04.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/04-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
+    <button type="button" style="--r:1.500" data-src="foto/reincanto-allestimento/05.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/05-s.jpg" alt="Reincanto, allestimento" width="2000" height="1333" loading="lazy"></button>
+    <button type="button" style="--r:1.558" data-src="foto/reincanto-allestimento/03.jpg" data-finder="Apri" aria-label="Apri foto dell’allestimento a schermo intero"><img src="foto/reincanto-allestimento/03-s.jpg" alt="Reincanto, allestimento" width="2000" height="1284" loading="lazy"></button>
+    </div>
+  </div>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto a schermo intero"><img id="lbImg" alt=""><button id="lbClose" type="button">Chiudi ×</button></div>
