@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Anteprima della homepage del portfolio fotografico studiomati. Barra sottile in alto con nome, città e orologio, poi la griglia di tutti i progetti in cinque rettangoli verticali con titolo e categoria, filtri per categoria e vista a lista. Stile minimale, bianco, carattere sans-serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#9a9a9a;--ph:#efefef;--tag:rgba(60,60,60,.78);--tagink:#fff;--shade:#2a2a2a;--lit:#ffffff}
 :root[data-theme=light]{color-scheme:light}
@@ -42,6 +42,16 @@ nav a:hover,.lang a:hover{color:var(--mute)}
 .lang a{color:var(--mute)}
 .lang a.on{color:var(--ink)}
 main{padding:0 max(2vw,16px) 64px}
+.hero{position:relative;display:block;overflow:hidden;height:min(calc(100vh - 110px),64vw);height:min(calc(100svh - 110px),64vw);min-height:420px;margin-top:8px;color:#ff3a2e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.giro{position:absolute;top:22px;left:0;display:flex;white-space:nowrap;font-size:12px;letter-spacing:.02em;text-transform:uppercase;animation:giro 40s linear infinite}
+.giro span{padding-right:0}
+@keyframes giro{to{transform:translateX(-50%)}}
+.nome{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-weight:900;letter-spacing:-.045em;line-height:.74;white-space:nowrap}
+.nome span{display:inline-block;padding-right:.045em}
+.hero+h1{margin-top:clamp(64px,10vh,120px)}
+@media(max-width:900px){.hero{height:auto;aspect-ratio:4/5;min-height:0}.hero img{object-position:28% 45%}.giro{top:14px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.giro{animation:none}}
 h1{font-size:22px;font-weight:500;margin:clamp(120px,22vh,260px) 0 48px;letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--mute);font-size:16px;margin-right:8px}
 .bar{display:grid;grid-template-columns:1fr 4fr;gap:16px;font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);margin-bottom:40px}
@@ -104,6 +114,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 </header>
 
 <main id="main">
+  <a class="hero" href="progetto.html?p=reincanto" data-finder="Reincanto" aria-label="studiomati, Matilde Brioschi. Vai al progetto Reincanto">
+    <img src="foto/reincanto/14.jpg" alt="Un gabbiano e un lampione contro un cielo blu intenso, dalla serie Reincanto" fetchpriority="high">
+    <div class="giro" aria-hidden="true"><span>Matilde Brioschi — fotografia — ritratto · moda · paesaggio — 2026© &nbsp;●&nbsp; Matilde Brioschi — fotografia — ritratto · moda · paesaggio — 2026© &nbsp;●&nbsp; </span><span>Matilde Brioschi — fotografia — ritratto · moda · paesaggio — 2026© &nbsp;●&nbsp; Matilde Brioschi — fotografia — ritratto · moda · paesaggio — 2026© &nbsp;●&nbsp; </span></div>
+    <div class="nome" aria-hidden="true"><span id="nome">STUDIOMATI</span></div>
+  </a>
   <h1><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
     <div class="view">View
@@ -187,6 +202,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   const end = () => { if (drag) { store(true); drag = null; } };
   $('grid').addEventListener('pointerup', end); $('grid').addEventListener('pointercancel', end);
 }
+</script>
+<script>
+  // il nome occupa tutta la larghezza della foto
+  {
+    const n = document.getElementById('nome'), h = n.closest('.hero');
+    const fit = () => { n.style.fontSize = '100px'; n.style.fontSize = (100 * (h.clientWidth * .95) / n.getBoundingClientRect().width) + 'px'; };
+    fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  }
 </script>
 <script src="extra.js"></script>
 </body>
