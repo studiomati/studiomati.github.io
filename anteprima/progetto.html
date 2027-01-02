@@ -94,6 +94,24 @@ body.lock{overflow:hidden}
 .indietro{position:fixed;left:max(2vw,16px);bottom:20px;z-index:5;background:var(--bg);border:1px solid var(--line,#e5e5e5);border-radius:999px;padding:9px 16px;font-size:11px;text-transform:uppercase;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
 .indietro.on{opacity:1;transform:none;pointer-events:auto}
 .indietro:hover{border-color:var(--ink)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:480px;margin-top:clamp(12px,2vh,24px)}
+.grande{display:flex;align-items:center;justify-content:center;min-height:0}
+.ph-big{display:block;height:100%;width:100%;cursor:zoom-in;padding:0;background:none}
+.ph-big img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.ph-big img.via{opacity:0}
+.miniature{display:flex;flex-wrap:wrap;gap:12px;align-content:center;min-height:0;overflow:hidden}
+.mini{flex:none;padding:0;background:var(--ph);cursor:pointer;transition:opacity .2s}
+.mini:hover{opacity:.75}
+.mini.on{outline:1px solid var(--ink);outline-offset:3px}
+.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,9vh,110px);font-size:13px;line-height:1.4}
+.info p{margin:0;max-width:62ch}
+.info .lab{font-weight:600;margin-bottom:14px}
+.info span{color:var(--mute)}
+.piede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,9vh,110px);font-size:13px;align-items:end}
+.piede .back{font-size:13px;text-transform:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.piede .next{margin:0;border:0;padding:0}
+@media(max-width:900px){.viewer{grid-template-columns:1fr;height:auto}.grande{height:62svh}.miniature{overflow:visible;gap:8px;margin-top:8px}.info,.piede{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -107,15 +125,26 @@ body.lock{overflow:hidden}
 </header>
 
 <main>
-  <div class="head">
-    <a class="back" href="index.html#lavori">← Tutti i progetti</a>
-    <div class="title" id="title"></div>
+  <section class="viewer">
+    <div class="grande"><button class="ph-big" id="bigBtn" data-finder="Apri" aria-label="Apri la foto a schermo intero"><img id="bigImg" alt=""></button></div>
+    <div class="miniature" id="photos"></div>
+  </section>
+
+  <section class="info">
+    <div>
+      <p class="lab">Dettagli</p>
+      <p id="dett"></p>
+    </div>
+    <div>
+      <p class="lab">Il progetto</p>
+      <p id="testo"></p>
+    </div>
+  </section>
+
+  <div class="piede">
+    <a class="back" href="index.html#lavori">(Torna ai progetti)</a>
+    <a class="next" id="next" href="index.html"></a>
   </div>
-
-  <div class="photos" id="photos"></div>
-
-  <a class="next" id="next" href="index.html"></a>
-  <p class="note">Anteprima: clicca una foto per aprirla a schermo intero. Frecce o swipe per scorrere, Esc per chiudere.</p>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto a schermo intero">
@@ -137,46 +166,51 @@ body.lock{overflow:hidden}
   const p = list.find(x => x.k === k) || list[0];
   const nx = list[(list.indexOf(p) + 1) % list.length];
   document.title = `${p.t} studiomati`;
-  $('title').innerHTML = `<b>${p.t}</b><span>${p.sub}, ${p.y}</span>`;
   $('lbTitle').textContent = p.t;
   $('next').href = `progetto.html?p=${nx.k}`;
   $('next').innerHTML = `<span>Progetto successivo</span><div class="title" style="text-align:right"><b>${nx.t} →</b><span>${nx.sub}</span></div>`;
 
-  // impaginazione: griglia a 12 colonne, righe che si alternano con un ritmo fisso
-  const src = n => `foto/${p.dir}/${n}.jpg`;
-  const N = p.ph.length, pad = n => String(n).padStart(2, '0');
-  const ph = (i, col) => { const f = p.ph[i]; return `<figure style="grid-column:${col}"><button class="ph" data-i="${i}" data-finder="Apri" aria-label="Apri foto ${i+1} a schermo intero" style="aspect-ratio:${f[1]}/${f[2]}"><img src="${src(f[0])}" alt="${p.t}, foto ${i+1}" loading="${i < 3 ? 'eager' : 'lazy'}" width="${f[1]}" height="${f[2]}"></button><figcaption>${pad(i+1)} / ${pad(N)}</figcaption></figure>`; };
-  const vert = i => i < N && p.ph[i][2] > p.ph[i][1];
-  const oriz = i => i < N && !vert(i);
-  let html = '', i = 0, h = 0, v = 0;
-  // griglia uniforme: tutte le foto della stessa misura, poco spazio tra loro
-  const UNIFORME = ['orizzonti-fertili'];
-  if (UNIFORME.includes(p.k)) {
-    $('photos').classList.add('uniforme');
-    html = p.ph.map((f, j) => `<button class="ph" data-i="${j}" data-finder="Apri" aria-label="Apri foto ${j+1} a schermo intero"><img src="${src(f[0])}" alt="${p.t}, foto ${j+1}" loading="${j < 6 ? 'eager' : 'lazy'}" width="${f[1]}" height="${f[2]}"></button>`).join('');
-    i = N;
-  }
-  while (i < N) {
-    let row;
-    if (vert(i)) {
-      const m = v++ % 4;
-      if ((m === 0 || m === 2) && vert(i+1)) { row = m === 0 ? ph(i,'1/7') + ph(i+1,'7/13') : ph(i,'2/6') + ph(i+1,'8/12'); i += 2; }
-      else { row = ph(i, m === 3 ? '8/13' : '5/10'); i += 1; }
-    } else {
-      const m = h++ % 4;
-      if ((m === 1 || m === 3) && oriz(i+1)) { row = ph(i,'1/7') + ph(i+1,'7/13'); i += 2; }
-      else { row = ph(i, m === 0 ? '2/12' : m === 2 ? '5/13' : '1/9'); i += 1; }
-    }
-    html += `<div class="riga">${row}</div>`;
-  }
-  $('photos').innerHTML = html;
+  // foto grande a sinistra che cambia da sola, miniature a destra
+  const src = n => `foto/${p.dir}/${n}.jpg`, thumb = n => `foto/${p.dir}/${n}-s.jpg`;
+  const N = p.ph.length;
+  const TESTI = {
+    'reincanto': 'Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.'
+  };
+  $('dett').innerHTML = `${p.t}<br>${p.sub}<br>${p.y}<br><span>${N} fotografie</span>`;
+  $('testo').innerHTML = TESTI[p.k] || '<span>Testo da scrivere.</span>';
+  $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" aria-label="Mostra foto ${j+1}" data-r="${(f[1]/f[2]).toFixed(4)}"><img src="${thumb(f[0])}" alt="${p.t}, foto ${j+1}" loading="lazy"></button>`).join('');
+  let vis = 0, timer = null;
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mostra = j => {
+    vis = (j + N) % N; const im = $('bigImg');
+    im.classList.add('via');
+    setTimeout(() => { im.src = src(p.ph[vis][0]); im.alt = `${p.t}, foto ${vis+1}`; }, fermo ? 0 : 250);
+    document.querySelectorAll('.mini').forEach((m, k) => m.classList.toggle('on', k === vis));
+    const nx = new Image(); nx.src = src(p.ph[(vis+1)%N][0]);
+  };
+  $('bigImg').addEventListener('load', () => $('bigImg').classList.remove('via'));
+  const avvia = () => { clearInterval(timer); if (!fermo) timer = setInterval(() => mostra(vis + 1), 3500); };
+  // altezza delle miniature: la più grande che fa stare tutte le foto nella colonna
+  const adatta = () => {
+    const box = $('photos'), W = box.clientWidth, Hmax = box.clientHeight, g = innerWidth > 900 ? 12 : 8;
+    const rs = p.ph.map(f => f[1] / f[2]);
+    const righe = h => { let n = 1, x = 0; for (const r of rs) { const w = r * h; if (x && x + w > W) { n++; x = 0; } x += w + g; } return n; };
+    let h = innerWidth > 900 ? 190 : 90;
+    if (innerWidth > 900) while (h > 40 && righe(h) * (h + g) - g > Hmax) h -= 2;
+    box.querySelectorAll('.mini').forEach(m => { m.style.height = h + 'px'; m.style.width = Math.floor(+m.dataset.r * h) + 'px'; });
+  };
+  adatta(); addEventListener('resize', adatta);
+  mostra(0); avvia();
+  $('photos').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mostra(+b.dataset.m); avvia(); } });
+  $('bigBtn').addEventListener('mouseenter', () => clearInterval(timer));
+  $('bigBtn').addEventListener('mouseleave', avvia);
 
   let cur = 0;
   const show = () => { $('big').src = src(p.ph[cur][0]); $('big').alt = `${p.t}, foto ${cur+1}`; $('lbCount').textContent = `${cur+1} / ${p.ph.length}`; };
   const open = i => { cur = i; show(); $('lb').classList.add('on'); document.body.classList.add('lock'); $('lbClose').focus(); };
-  const close = () => { $('lb').classList.remove('on'); document.body.classList.remove('lock'); document.querySelector(`[data-i="${cur}"]`)?.focus(); };
+  const close = () => { $('lb').classList.remove('on'); document.body.classList.remove('lock'); mostra(cur); avvia(); $('bigBtn').focus(); };
   const step = d => { cur = (cur + d + p.ph.length) % p.ph.length; show(); };
-  $('photos').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
+  $('bigBtn').addEventListener('click', () => { clearInterval(timer); open(vis); });
   $('lbClose').addEventListener('click', close);
   $('lbPrev').addEventListener('click', () => step(-1));
   $('lbNext').addEventListener('click', () => step(1));
@@ -192,7 +226,7 @@ body.lock{overflow:hidden}
 <script>
 {const b=document.getElementById('indietro'),t=()=>b.classList.toggle('on',scrollY>innerHeight*.6);addEventListener('scroll',t,{passive:true});t();
 const back=e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&/index\.html|\/$/.test(new URL(document.referrer).pathname)){e.preventDefault();history.back();}}catch(_){}};
-b.addEventListener('click',back);document.querySelector('.back').addEventListener('click',back);}
+b.addEventListener('click',back);document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',back));}
 </script>
 </body>
 </html>
