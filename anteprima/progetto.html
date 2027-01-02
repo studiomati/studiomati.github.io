@@ -117,6 +117,8 @@ body.lock{overflow:hidden}
 .piede .back:hover{color:var(--mute)}
 .piede .next{margin:0;border:0;padding:0}
 @media(max-width:900px){.viewer{grid-template-columns:1fr;height:auto}.grande{height:62svh}.lato{padding:0;gap:16px}.miniature{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}.info,.piede{grid-template-columns:1fr}}
+.info .testo p{margin:0;max-width:54ch;line-height:1.45;text-wrap:pretty}
+.info .testo p+p{text-indent:1.6em}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ body.lock{overflow:hidden}
     </div>
     <div>
       <p class="lab">Il progetto</p>
-      <p id="testo"></p>
+      <div id="testo" class="testo"></div>
     </div>
   </div>
   <div class="piede">
@@ -187,7 +189,7 @@ body.lock{overflow:hidden}
     'reincanto': 'Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.'
   };
   $('dett').innerHTML = `${p.t}<br>${p.sub}<br>${p.y}<br><span>${N} fotografie</span>`;
-  $('testo').innerHTML = TESTI[p.k] || '<span>Testo da scrivere.</span>';
+  $('testo').innerHTML = TESTI[p.k] ? TESTI[p.k].split('<br><br>').map(x => `<p>${x}</p>`).join('') : '<p><span>Testo da scrivere.</span></p>';
   const pad = n => String(n).padStart(2, '0');
   $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" aria-label="Mostra foto ${j+1}"><img src="${thumb(f[0])}" alt="" loading="lazy"></button>`).join('');
   $('photos').style.setProperty('--c', N <= 12 ? 4 : N <= 20 ? 5 : 6);
