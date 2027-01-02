@@ -97,7 +97,7 @@ body.lock{overflow:hidden}
 .viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 130px);height:calc(100svh - 130px);min-height:560px;margin-top:clamp(12px,2vh,24px)}
 .grande{position:relative;overflow:hidden;min-height:0}
 .track{display:flex;height:100%;will-change:transform}
-.slide{flex:0 0 100%;height:100%;padding:0;background:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.slide{flex:0 0 100%;margin-right:80px;height:100%;padding:0;background:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
 .slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .lato{display:flex;flex-direction:column;justify-content:center;gap:min(24px,2.6vh);min-height:0;padding-left:clamp(0px,3vw,56px)}
 .miniature{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,min(76px,8vh)));gap:min(16px,1.6vh) 14px;align-items:end}
@@ -199,7 +199,7 @@ body.lock{overflow:hidden}
   let vis = 0, pos = 0, timer = null;
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tr = $('track');
-  const vai = (k, anima = true) => { tr.style.transition = anima && !fermo ? 'transform .8s cubic-bezier(.65,0,.25,1)' : 'none'; pos = k; tr.style.transform = `translateX(${-k * 100}%)`; };
+  const vai = (k, anima = true) => { tr.style.transition = anima && !fermo ? 'transform .8s cubic-bezier(.65,0,.25,1)' : 'none'; pos = k; tr.style.transform = `translateX(calc(${-k} * (100% + 80px)))`; };
   const segna = () => {
     document.querySelectorAll('.mini').forEach((m, k) => m.classList.toggle('on', k === vis));
     $('conta').textContent = `${pad(vis + 1)} / ${pad(N)}`;
