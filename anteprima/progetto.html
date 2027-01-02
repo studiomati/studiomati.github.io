@@ -192,7 +192,7 @@ body.lock{overflow:hidden}
   $('dett').innerHTML = `${p.t}<br>${p.sub}<br>${p.y}<br><span>${N} fotografie</span>`;
   $('testo').innerHTML = TESTI[p.k] ? TESTI[p.k].split('<br><br>').map(x => `<p>${x}</p>`).join('') : '<p><span>Testo da scrivere.</span></p>';
   const pad = n => String(n).padStart(2, '0');
-  $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" aria-label="Mostra foto ${j+1}"><img src="${thumb(f[0])}" alt="" loading="lazy"></button>`).join('');
+  $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" data-finder="Apri" aria-label="Apri foto ${j+1} a schermo intero"><img src="${thumb(f[0])}" alt="" loading="lazy"></button>`).join('');
   $('photos').style.setProperty('--c', N <= 12 ? 4 : N <= 20 ? 5 : 6);
   // slide laterale: tutte le foto in fila, più una copia della prima per ripartire senza salto
   const slides = [...p.ph, p.ph[0]];
@@ -215,7 +215,7 @@ body.lock{overflow:hidden}
   tr.addEventListener('transitionend', () => { if (pos === N) vai(0, false); });
   const avvia = () => { clearInterval(timer); if (!fermo) timer = setInterval(() => mostra(vis + 1), 4000); };
   mostra(0); avvia();
-  $('photos').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mostra(+b.dataset.m); avvia(); } });
+  $('photos').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { clearInterval(timer); mostra(+b.dataset.m); open(+b.dataset.m); } });
   $('vPrev').addEventListener('click', () => { mostra(vis - 1); avvia(); });
   $('vNext').addEventListener('click', () => { mostra(vis + 1); avvia(); });
   $('grande').addEventListener('mouseenter', () => clearInterval(timer));
