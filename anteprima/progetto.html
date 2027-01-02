@@ -94,12 +94,12 @@ body.lock{overflow:hidden}
 .indietro{position:fixed;left:max(2vw,16px);bottom:20px;z-index:5;background:var(--bg);border:1px solid var(--line,#e5e5e5);border-radius:999px;padding:9px 16px;font-size:11px;text-transform:uppercase;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
 .indietro.on{opacity:1;transform:none;pointer-events:auto}
 .indietro:hover{border-color:var(--ink)}
-.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:480px;margin-top:clamp(12px,2vh,24px)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 130px);height:calc(100svh - 130px);min-height:560px;margin-top:clamp(12px,2vh,24px)}
 .grande{position:relative;overflow:hidden;min-height:0}
 .track{display:flex;height:100%;will-change:transform}
 .slide{flex:0 0 100%;height:100%;padding:0;background:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
 .slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.lato{display:flex;flex-direction:column;justify-content:center;gap:28px;min-height:0;padding-left:clamp(0px,3vw,56px)}
+.lato{display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:0;padding-left:clamp(0px,3vw,56px)}
 .miniature{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,76px));gap:16px 14px;align-items:end}
 .mini{position:relative;padding:0;background:none;cursor:pointer;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;opacity:.6;transition:opacity .25s}
 .mini:hover,.mini.on{opacity:1}
@@ -107,12 +107,12 @@ body.lock{overflow:hidden}
 .ctrl{display:flex;align-items:center;gap:18px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mute)}
 .ctrl button{font-size:14px;color:var(--ink);min-width:24px;min-height:32px}
 .ctrl button:hover{color:var(--mute)}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,9vh,110px);font-size:13px;line-height:1.4}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-top:clamp(12px,3vh,40px);font-size:12px;line-height:1.4}
 .info p{margin:0;max-width:62ch}
-.info .lab{font-weight:600;margin-bottom:14px}
+.info .lab{font-weight:600;margin-bottom:8px}
 .info span{color:var(--mute)}
-.piede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,9vh,110px);font-size:13px;align-items:end}
-.piede .back{font-size:13px;text-transform:none;color:var(--ink)}
+.piede{display:flex;justify-content:space-between;gap:24px;align-items:end;font-size:12px}
+.piede .back{font-size:12px;text-transform:none;color:var(--ink)}
 .piede .back:hover{color:var(--mute)}
 .piede .next{margin:0;border:0;padding:0}
 @media(max-width:900px){.viewer{grid-template-columns:1fr;height:auto}.grande{height:62svh}.lato{padding:0;gap:16px}.miniature{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}.info,.piede{grid-template-columns:1fr}}
@@ -134,10 +134,7 @@ body.lock{overflow:hidden}
     <div class="lato">
       <div class="miniature" id="photos"></div>
       <div class="ctrl"><button id="vPrev" aria-label="Foto precedente">←</button><span id="conta"></span><button id="vNext" aria-label="Foto successiva">→</button></div>
-    </div>
-  </section>
-
-  <section class="info">
+  <div class="info">
     <div>
       <p class="lab">Dettagli</p>
       <p id="dett"></p>
@@ -146,12 +143,16 @@ body.lock{overflow:hidden}
       <p class="lab">Il progetto</p>
       <p id="testo"></p>
     </div>
-  </section>
-
+  </div>
   <div class="piede">
     <a class="back" href="index.html#lavori">← Torna ai progetti</a>
     <a class="next" id="next" href="index.html"></a>
   </div>
+
+    </div>
+  </section>
+
+
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto a schermo intero">
