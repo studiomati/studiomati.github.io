@@ -46,6 +46,7 @@
     'Via Torricelli 9, Milano': 'Via Torricelli 9, Milan',
     '(22 settembre 2026, dalle 18:00)': '(22 September 2026, from 6 pm)',
     'Locandina': 'Poster',
+    'Opera grafica': 'Artwork',
     '(illustrazione di Sofia Bianchetti)': '(illustration by Sofia Bianchetti)',
     'Opere': 'Works',
     '(stampe fine art su carta Photo Cotton Rag, 315 g/m², finitura opaca)': '(fine art prints on Photo Cotton Rag paper, 315 g/m², matte finish)',
