@@ -94,7 +94,7 @@ body.lock{overflow:hidden}
 .indietro{position:fixed;left:max(2vw,16px);bottom:20px;z-index:5;background:var(--bg);border:1px solid var(--line,#e5e5e5);border-radius:999px;padding:9px 16px;font-size:11px;text-transform:uppercase;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
 .indietro.on{opacity:1;transform:none;pointer-events:auto}
 .indietro:hover{border-color:var(--ink)}
-.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 130px);height:calc(100svh - 130px);min-height:560px;margin-top:clamp(12px,2vh,24px)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 160px);height:calc(100svh - 160px);min-height:540px;margin-top:clamp(10px,1.6vh,18px)}
 .grande{position:relative;overflow:hidden;min-height:0}
 .track{display:flex;height:100%;will-change:transform}
 .slide{flex:0 0 100%;margin-right:80px;height:100%;padding:0;background:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
@@ -120,6 +120,12 @@ body.lock{overflow:hidden}
 @media(max-width:900px){.viewer{grid-template-columns:1fr;height:auto}.grande{height:62svh}.lato{padding:0;gap:16px}.miniature{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}.info,.piede{grid-template-columns:1fr}}
 .info .testo p{margin:0;max-width:54ch;line-height:1.45;text-wrap:pretty}
 .info .testo p+p{margin-top:.4em}
+.sopra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:baseline;margin-top:4px;font-size:13px}
+.sopra .back{font-size:13px;text-transform:none;color:var(--ink)}
+.sopra .back:hover{color:var(--mute)}
+.sopra span{color:var(--mute);padding-left:clamp(0px,3vw,56px)}
+.sopra b{color:var(--ink);font-weight:600;margin-right:6px}
+@media(max-width:900px){.sopra{grid-template-columns:1fr;gap:4px}.sopra span{padding:0}}
 </style>
 </head>
 <body>
@@ -133,6 +139,7 @@ body.lock{overflow:hidden}
 </header>
 
 <main>
+  <div class="sopra"><a class="back" href="index.html#lavori">← Tutti i progetti</a><span id="tit"></span></div>
   <section class="viewer">
     <div class="grande" id="grande"><div class="track" id="track"></div></div>
     <div class="lato">
@@ -185,6 +192,7 @@ body.lock{overflow:hidden}
   // foto grande a sinistra che cambia da sola, miniature a destra
   const src = n => `foto/${p.dir}/${n}.jpg`, thumb = n => `foto/${p.dir}/${n}-s.jpg`;
   const N = p.ph.length;
+  $('tit').innerHTML = `<b>${p.t}</b> ${p.sub}, ${p.y}`;
   const TESTI = {
     'quarto-di-luna': 'La mia idea nasce da un ricordo d’infanzia: un libro illustrato pieno di principesse dimenticate. Una mi è rimasta impressa più delle altre, Quarto di Luna, quarta figlia di Luna Piena e Orso Solitario, che vive nelle grandi pianure dove riecheggia l’ululato del coyote.<br><br>Non è una principessa da fiaba: passava le ore a mandare segnali di fumo agli amici e ballava attorno al totem al suono dei tamburi. Lunare, selvatica e silenziosa.<br><br>Con queste fotografie vorrei farla rinascere, con i capelli neri al vento, il turbante rosso e i collari di perline. Come la luna al quarto, mostra solo una parte di sé: il resto rimane in ombra.',
     'reincanto': 'Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.'
