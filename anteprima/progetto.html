@@ -95,23 +95,27 @@ body.lock{overflow:hidden}
 .indietro.on{opacity:1;transform:none;pointer-events:auto}
 .indietro:hover{border-color:var(--ink)}
 .viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:480px;margin-top:clamp(12px,2vh,24px)}
-.grande{display:flex;align-items:center;justify-content:center;min-height:0}
-.ph-big{display:block;height:100%;width:100%;cursor:zoom-in;padding:0;background:none}
-.ph-big img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
-.ph-big img.via{opacity:0}
-.miniature{display:flex;flex-wrap:wrap;gap:12px;align-content:center;min-height:0;overflow:hidden}
-.mini{flex:none;padding:0;background:var(--ph);cursor:pointer;transition:opacity .2s}
-.mini:hover{opacity:.75}
-.mini.on{outline:1px solid var(--ink);outline-offset:3px}
-.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.grande{position:relative;overflow:hidden;min-height:0}
+.track{display:flex;height:100%;will-change:transform}
+.slide{flex:0 0 100%;height:100%;padding:0;background:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lato{display:flex;flex-direction:column;justify-content:center;gap:28px;min-height:0;padding-left:clamp(0px,3vw,56px)}
+.miniature{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,76px));gap:16px 14px;align-items:end}
+.mini{position:relative;padding:0;background:none;cursor:pointer;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;opacity:.6;transition:opacity .25s}
+.mini:hover,.mini.on{opacity:1}
+.mini img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.ctrl{display:flex;align-items:center;gap:18px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ctrl button{font-size:14px;color:var(--ink);min-width:24px;min-height:32px}
+.ctrl button:hover{color:var(--mute)}
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,9vh,110px);font-size:13px;line-height:1.4}
 .info p{margin:0;max-width:62ch}
 .info .lab{font-weight:600;margin-bottom:14px}
 .info span{color:var(--mute)}
 .piede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,9vh,110px);font-size:13px;align-items:end}
-.piede .back{font-size:13px;text-transform:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.piede .back{font-size:13px;text-transform:none;color:var(--ink)}
+.piede .back:hover{color:var(--mute)}
 .piede .next{margin:0;border:0;padding:0}
-@media(max-width:900px){.viewer{grid-template-columns:1fr;height:auto}.grande{height:62svh}.miniature{overflow:visible;gap:8px;margin-top:8px}.info,.piede{grid-template-columns:1fr}}
+@media(max-width:900px){.viewer{grid-template-columns:1fr;height:auto}.grande{height:62svh}.lato{padding:0;gap:16px}.miniature{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}.info,.piede{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -126,8 +130,11 @@ body.lock{overflow:hidden}
 
 <main>
   <section class="viewer">
-    <div class="grande"><button class="ph-big" id="bigBtn" data-finder="Apri" aria-label="Apri la foto a schermo intero"><img id="bigImg" alt=""></button></div>
-    <div class="miniature" id="photos"></div>
+    <div class="grande" id="grande"><div class="track" id="track"></div></div>
+    <div class="lato">
+      <div class="miniature" id="photos"></div>
+      <div class="ctrl"><button id="vPrev" aria-label="Foto precedente">←</button><span id="conta"></span><button id="vNext" aria-label="Foto successiva">→</button></div>
+    </div>
   </section>
 
   <section class="info">
@@ -142,7 +149,7 @@ body.lock{overflow:hidden}
   </section>
 
   <div class="piede">
-    <a class="back" href="index.html#lavori">(Torna ai progetti)</a>
+    <a class="back" href="index.html#lavori">← Torna ai progetti</a>
     <a class="next" id="next" href="index.html"></a>
   </div>
 </main>
@@ -178,39 +185,45 @@ body.lock{overflow:hidden}
   };
   $('dett').innerHTML = `${p.t}<br>${p.sub}<br>${p.y}<br><span>${N} fotografie</span>`;
   $('testo').innerHTML = TESTI[p.k] || '<span>Testo da scrivere.</span>';
-  $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" aria-label="Mostra foto ${j+1}" data-r="${(f[1]/f[2]).toFixed(4)}"><img src="${thumb(f[0])}" alt="${p.t}, foto ${j+1}" loading="lazy"></button>`).join('');
-  let vis = 0, timer = null;
+  const pad = n => String(n).padStart(2, '0');
+  $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" aria-label="Mostra foto ${j+1}"><img src="${thumb(f[0])}" alt="" loading="lazy"></button>`).join('');
+  $('photos').style.setProperty('--c', N <= 12 ? 4 : N <= 20 ? 5 : 6);
+  // slide laterale: tutte le foto in fila, più una copia della prima per ripartire senza salto
+  const slides = [...p.ph, p.ph[0]];
+  $('track').innerHTML = slides.map((f, j) => `<button class="slide" data-finder="Apri" aria-label="Apri la foto a schermo intero" tabindex="${j ? -1 : 0}"><img src="${src(f[0])}" alt="${p.t}, foto ${(j % N) + 1}" loading="${j < 2 ? 'eager' : 'lazy'}"></button>`).join('');
+  let vis = 0, pos = 0, timer = null;
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mostra = j => {
-    vis = (j + N) % N; const im = $('bigImg');
-    im.classList.add('via');
-    setTimeout(() => { im.src = src(p.ph[vis][0]); im.alt = `${p.t}, foto ${vis+1}`; }, fermo ? 0 : 250);
+  const tr = $('track');
+  const vai = (k, anima = true) => { tr.style.transition = anima && !fermo ? 'transform .8s cubic-bezier(.65,0,.25,1)' : 'none'; pos = k; tr.style.transform = `translateX(${-k * 100}%)`; };
+  const segna = () => {
     document.querySelectorAll('.mini').forEach((m, k) => m.classList.toggle('on', k === vis));
-    const nx = new Image(); nx.src = src(p.ph[(vis+1)%N][0]);
+    $('conta').textContent = `${pad(vis + 1)} / ${pad(N)}`;
+    [1, 2].forEach(d => { const im = tr.children[(pos + d) % slides.length]?.querySelector('img'); if (im) im.loading = 'eager'; });
   };
-  $('bigImg').addEventListener('load', () => $('bigImg').classList.remove('via'));
-  const avvia = () => { clearInterval(timer); if (!fermo) timer = setInterval(() => mostra(vis + 1), 3500); };
-  // altezza delle miniature: la più grande che fa stare tutte le foto nella colonna
-  const adatta = () => {
-    const box = $('photos'), W = box.clientWidth, Hmax = box.clientHeight, g = innerWidth > 900 ? 12 : 8;
-    const rs = p.ph.map(f => f[1] / f[2]);
-    const righe = h => { let n = 1, x = 0; for (const r of rs) { const w = r * h; if (x && x + w > W) { n++; x = 0; } x += w + g; } return n; };
-    let h = innerWidth > 900 ? 190 : 90;
-    if (innerWidth > 900) while (h > 40 && righe(h) * (h + g) - g > Hmax) h -= 2;
-    box.querySelectorAll('.mini').forEach(m => { m.style.height = h + 'px'; m.style.width = Math.floor(+m.dataset.r * h) + 'px'; });
+  const mostra = j => {
+    if (j === N && pos === N - 1) { vis = 0; vai(N); }           // dall'ultima scorre avanti sulla copia della prima
+    else if (j < 0) { vai(N, false); tr.offsetWidth; vis = N - 1; vai(N - 1); } // dalla prima torna indietro all'ultima
+    else { vis = (j + N) % N; vai(vis); }
+    segna();
   };
-  adatta(); addEventListener('resize', adatta);
+  tr.addEventListener('transitionend', () => { if (pos === N) vai(0, false); });
+  const avvia = () => { clearInterval(timer); if (!fermo) timer = setInterval(() => mostra(vis + 1), 4000); };
   mostra(0); avvia();
   $('photos').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mostra(+b.dataset.m); avvia(); } });
-  $('bigBtn').addEventListener('mouseenter', () => clearInterval(timer));
-  $('bigBtn').addEventListener('mouseleave', avvia);
+  $('vPrev').addEventListener('click', () => { mostra(vis - 1); avvia(); });
+  $('vNext').addEventListener('click', () => { mostra(vis + 1); avvia(); });
+  $('grande').addEventListener('mouseenter', () => clearInterval(timer));
+  $('grande').addEventListener('mouseleave', avvia);
+  tr.addEventListener('click', () => { clearInterval(timer); open(vis); });
+  let sx = null;
+  $('grande').addEventListener('touchstart', e => { sx = e.touches[0].clientX; clearInterval(timer); }, {passive:true});
+  $('grande').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { mostra(vis + (dx < 0 ? 1 : -1)); } avvia(); });
 
   let cur = 0;
   const show = () => { $('big').src = src(p.ph[cur][0]); $('big').alt = `${p.t}, foto ${cur+1}`; $('lbCount').textContent = `${cur+1} / ${p.ph.length}`; };
   const open = i => { cur = i; show(); $('lb').classList.add('on'); document.body.classList.add('lock'); $('lbClose').focus(); };
-  const close = () => { $('lb').classList.remove('on'); document.body.classList.remove('lock'); mostra(cur); avvia(); $('bigBtn').focus(); };
+  const close = () => { $('lb').classList.remove('on'); document.body.classList.remove('lock'); mostra(cur); avvia(); };
   const step = d => { cur = (cur + d + p.ph.length) % p.ph.length; show(); };
-  $('bigBtn').addEventListener('click', () => { clearInterval(timer); open(vis); });
   $('lbClose').addEventListener('click', close);
   $('lbPrev').addEventListener('click', () => step(-1));
   $('lbNext').addEventListener('click', () => step(1));
