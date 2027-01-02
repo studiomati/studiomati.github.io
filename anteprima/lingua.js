@@ -4,6 +4,7 @@
   const EN = {
     'Fotografa': 'Photographer',
     'Lavori': 'Work',
+    'Vai ai progetti': 'Go to projects',
     'Mostre': 'Exhibitions',
     'Bio': 'Bio',
     'Contatti': 'Contact',

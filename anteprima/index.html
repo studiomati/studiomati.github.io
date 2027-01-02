@@ -131,41 +131,25 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .scrivimi .mail:hover{color:var(--mute)}
 .apertura .alto .tl{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:125%;font-weight:600;text-transform:uppercase;font-size:clamp(20px,1.9vw,28px);letter-spacing:.03em;line-height:1}
 
-/* PROVA MENU (solo anteprima): varianti scelte dal selettore */
-.apertura .menu{display:none;position:absolute;pointer-events:none;gap:6px 24px;justify-self:auto;justify-content:flex-start;font-size:13.5px;color:inherit}
+/* menu: tutto in alto a destra */
+.apertura .menu{position:absolute;top:22px;right:20px;display:flex;align-items:baseline;gap:6px 24px;justify-self:auto;justify-content:flex-start;font-size:13.5px;color:inherit;pointer-events:none}
 .apertura .menu .v{position:static;transform:none}
-.apertura[data-menu]:not([data-menu="a"]) .ml,.apertura[data-menu]:not([data-menu="a"]) .mr,.apertura[data-menu]:not([data-menu="a"]) .bl,.apertura[data-menu]:not([data-menu="a"]) .br{display:none}
-.apertura[data-menu]:not([data-menu="a"]) .menu{display:flex}
-/* B: tutto in alto, a destra */
-.apertura .alto .tr{grid-column:3}
-.apertura[data-menu="b"] .alto .tr{display:none}
-.apertura[data-menu="b"] .menu{top:22px;right:20px;align-items:baseline}
-.apertura[data-menu="b"] .menu .lang{margin-left:14px}
-/* C: colonna sinistra sotto il nome */
-.apertura[data-menu="c"] .alto .tc{position:absolute;left:0;top:40px;transform:none}
-.apertura[data-menu="c"] .menu{top:100px;left:20px;flex-direction:column;gap:5px}
-.apertura[data-menu="c"] .menu .lang{display:none}
-/* D: colonna sinistra grande, a metà */
-.apertura[data-menu="d"] .menu{top:50%;left:20px;transform:translateY(-50%);flex-direction:column;gap:4px;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:125%;font-weight:600;text-transform:uppercase;font-size:clamp(22px,2.4vw,36px);line-height:1.05;letter-spacing:.02em}
-.apertura[data-menu="d"] .menu .lang{display:none}
-/* E: riga in basso, distribuita su tutta la larghezza */
-.apertura[data-menu="e"] .menu{left:20px;right:20px;bottom:18px;justify-content:space-between}
-.apertura[data-menu="e"] .menu .lang{display:none}
-/* F: riga sotto STUDIOMATI, a sinistra */
-.apertura[data-menu="f"] .menu{top:52px;left:20px}
-.apertura[data-menu="f"] .menu .lang{display:none}
+.apertura .menu .lang{margin-left:14px}
+.apertura .solo-tel{display:none}
+/* freccia: si può scorrere */
+.apertura .giu{left:50%;bottom:22px;transform:translateX(-50%);font-size:22px;line-height:1;padding:6px 10px;animation:giu 2.2s ease-in-out infinite;transition:opacity .4s}
+.apertura .giu.via{opacity:0;pointer-events:none}
+@keyframes giu{0%,100%{translate:0 0}50%{translate:0 7px}}
+@media(prefers-reduced-motion:reduce){.apertura .giu{animation:none}}
+#lavori{scroll-margin-top:clamp(56px,9vh,96px)}
+html{scroll-behavior:smooth}
 @media(max-width:900px){
-.apertura[data-menu] .alto .tc{position:absolute;left:0;top:34px;transform:none}
-.apertura[data-menu="b"] .alto .tc,.apertura[data-menu="f"] .alto .tc{display:none}
-.apertura[data-menu="b"] .menu,.apertura[data-menu="f"] .menu{top:46px;left:14px;right:auto;gap:4px 16px;flex-wrap:wrap}
-.apertura[data-menu="b"] .menu .lang{display:none}.apertura[data-menu="b"] .alto .tr{display:block}
-.apertura[data-menu="b"] .alto .tc,.apertura[data-menu="f"] .alto .tc{display:none}
-.apertura[data-menu="c"] .menu{top:90px;left:14px}
-.apertura[data-menu="d"] .menu{left:14px}
-.apertura[data-menu="e"] .menu{left:14px;right:14px;bottom:14px}}
-.provamenu{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:15;display:flex;align-items:center;gap:4px;background:#fff;color:#111;padding:6px 8px 6px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:13px;white-space:nowrap}
-.provamenu button{border:0;background:none;font:inherit;padding:5px 10px;border-radius:999px;cursor:pointer;color:#111}
-.provamenu button[aria-pressed="true"]{background:#111;color:#fff}
+.apertura .menu{top:46px;left:14px;right:auto;gap:4px 16px;flex-wrap:wrap}
+.apertura .menu .lang{display:none}
+.apertura .alto .solo-tel{display:block}
+.apertura .alto .tc{display:none}
+.apertura .alto{grid-template-columns:auto 1fr}
+.apertura .giu{bottom:14px}}
 </style>
 </head>
 <body>
@@ -176,18 +160,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
       <div class="alto">
         <a class="v tl" href="index.html">studiomati</a>
         <span class="v tc"><b>Matilde Brioschi</b> <span>Fotografa</span></span>
-        <span class="v tr lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
+        <span class="v tr lang solo-tel"><a class="on" href="#">IT</a> / <a href="#">EN</a></span>
+        
       </div>
-      <a class="v ml" href="#lavori" aria-current="page">Lavori</a>
-      <a class="v mr" href="mostre.html">Mostre</a>
-      <a class="v bl" href="bio.html">Bio</a>
-      <a class="v br" href="contatti.html">Contatti</a>
       <nav class="menu" aria-label="Menu"><a class="v" href="#lavori">Lavori</a><a class="v" href="mostre.html">Mostre</a><a class="v" href="bio.html">Bio</a><a class="v" href="contatti.html">Contatti</a><span class="v lang"><a class="on" href="#">IT</a> / <a href="#">EN</a></span></nav>
+      <a class="v giu" href="#lavori" aria-label="Vai ai progetti">↓</a>
     </div>
   </div>
 </section>
 
-<div class="provamenu" id="provamenu" role="group" aria-label="Prova il menu">Menu <button data-m="a">A</button><button data-m="b">B</button><button data-m="c">C</button><button data-m="d">D</button><button data-m="e">E</button><button data-m="f">F</button></div>
 <main id="main">
   <h1 id="lavori"><i>↳</i>Tutti i progetti</h1>
   <div class="bar">
@@ -313,13 +294,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
     }catch(e){box.querySelectorAll('.v').forEach(v=>v.style.color='')}
   }
   img.addEventListener('load',tinte); addEventListener('resize',tinte);
-  /* prova menu (solo anteprima) */
-  const q=(location.search.match(/[?&]menu=([a-f])/)||[])[1];
-  const scegli=m=>{box.dataset.menu=m;try{localStorage.setItem('menu',m)}catch(e){}
-    document.querySelectorAll('#provamenu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));tinte()};
-  document.querySelectorAll('#provamenu button').forEach(b=>b.onclick=()=>scegli(b.dataset.m));
-  let m0='a';try{m0=q||localStorage.getItem('menu')||'a'}catch(e){m0=q||'a'}
-  scegli(m0);
+  /* la freccia sparisce quando si scorre */
+  const giu=box.querySelector('.giu');
+  addEventListener('scroll',()=>giu.classList.toggle('via',scrollY>60),{passive:true});
   metti(0); if(img.complete)tinte();
 })();
 </script>
