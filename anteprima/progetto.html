@@ -99,8 +99,8 @@ body.lock{overflow:hidden}
 .track{display:flex;height:100%;will-change:transform}
 .slide{flex:0 0 100%;height:100%;padding:0;background:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
 .slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.lato{display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:0;padding-left:clamp(0px,3vw,56px)}
-.miniature{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,76px));gap:16px 14px;align-items:end}
+.lato{display:flex;flex-direction:column;justify-content:center;gap:min(24px,2.6vh);min-height:0;padding-left:clamp(0px,3vw,56px)}
+.miniature{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,min(76px,8vh)));gap:min(16px,1.6vh) 14px;align-items:end}
 .mini{position:relative;padding:0;background:none;cursor:pointer;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;transition:opacity .25s}
 .mini:hover{opacity:.8}
 .mini.on img{outline:1px solid var(--ink);outline-offset:3px}
@@ -183,6 +183,7 @@ body.lock{overflow:hidden}
   const src = n => `foto/${p.dir}/${n}.jpg`, thumb = n => `foto/${p.dir}/${n}-s.jpg`;
   const N = p.ph.length;
   const TESTI = {
+    'quarto-di-luna': 'La mia idea nasce da un ricordo d’infanzia: un libro illustrato pieno di principesse dimenticate. Una mi è rimasta impressa più delle altre, Quarto di Luna, quarta figlia di Luna Piena e Orso Solitario, che vive nelle grandi pianure dove riecheggia l’ululato del coyote.<br><br>Non è una principessa da fiaba: passava le ore a mandare segnali di fumo agli amici e ballava attorno al totem al suono dei tamburi. Lunare, selvatica e silenziosa.<br><br>Con queste fotografie vorrei farla rinascere, con i capelli neri al vento, il turbante rosso e i collari di perline. Come la luna al quarto, mostra solo una parte di sé: il resto rimane in ombra.',
     'reincanto': 'Con le mie fotografie vorrei dar voce a questa vita silenziosa, che spesso attraversiamo distratti, con l’invito a riappropriarsi del proprio sguardo di meraviglia.'
   };
   $('dett').innerHTML = `${p.t}<br>${p.sub}<br>${p.y}<br><span>${N} fotografie</span>`;
