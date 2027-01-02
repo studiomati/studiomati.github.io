@@ -193,7 +193,7 @@ body.lock{overflow:hidden}
   $('testo').innerHTML = TESTI[p.k] ? TESTI[p.k].split('<br><br>').map(x => `<p>${x}</p>`).join('') : '<p><span>Testo da scrivere.</span></p>';
   const pad = n => String(n).padStart(2, '0');
   $('photos').innerHTML = p.ph.map((f, j) => `<button class="mini" data-m="${j}" data-finder="Apri" aria-label="Apri foto ${j+1} a schermo intero"><img src="${thumb(f[0])}" alt="" loading="lazy"></button>`).join('');
-  $('photos').style.setProperty('--c', N <= 12 ? 4 : N <= 20 ? 5 : 6);
+  $('photos').style.setProperty('--c', [4, 5, 6].find(c => N % c === 0) || (N <= 12 ? 4 : N <= 20 ? 5 : 6)); // colonne che chiudono le righe, se possibile
   // slide laterale: tutte le foto in fila, più una copia della prima per ripartire senza salto
   const slides = [...p.ph, p.ph[0]];
   $('track').innerHTML = slides.map((f, j) => `<button class="slide" data-finder="Apri" aria-label="Apri la foto a schermo intero" tabindex="${j ? -1 : 0}"><img src="${src(f[0])}" alt="${p.t}, foto ${(j % N) + 1}" loading="${j < 2 ? 'eager' : 'lazy'}"></button>`).join('');
